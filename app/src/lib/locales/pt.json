@@ -182,7 +182,6 @@
  "The picture is scaled to fit and replaces what is on the display.": "A imagem é redimensionada para caber e substitui o que está no display.",
  "This board stays read-only until its command set is known. A bundle is the first step.": "Este teclado fica somente leitura até seu conjunto de comandos ser conhecido. Um pacote é o primeiro passo.",
  "This board's protocol family reports its switches in a layout sharkfin hasn't decoded, so they're hidden rather than shown wrong.": "A família de protocolo deste teclado informa os switches em um formato que o sharkfin ainda não decodificou, então eles ficam ocultos em vez de aparecer errados.",
- "This device did not answer as a keyboard or as a receiver. Connect the keyboard by cable and it will appear here.": "Este dispositivo não respondeu como teclado nem como receptor. Conecte o teclado por cabo e ele aparecerá aqui.",
  "This keyboard picture is not confirmed yet. Confirm it on the Keys page before binding macros.": "Este desenho do teclado ainda não foi confirmado. Confirme na página Teclas antes de vincular macros.",
  "Toggle": "Alternar",
  "Type or click here. Every press and release is captured.": "Digite ou clique aqui. Cada pressionar e soltar é capturado.",
@@ -369,5 +368,6 @@
  "Rainbow where you picked a colour, or one colour where you asked for the rainbow?": "Arco-íris onde você escolheu uma cor, ou uma cor só onde pediu o arco-íris?",
  "Swap them": "Trocar os dois",
  "Swapped for this board.": "Trocado para este teclado.",
- "This keyboard rewrites its whole keymap for each change, so each one takes a few seconds.": "Este teclado regrava todo o mapa de teclas a cada alteração, por isso cada uma leva alguns segundos."
+ "This keyboard rewrites its whole keymap for each change, so each one takes a few seconds.": "Este teclado regrava todo o mapa de teclas a cada alteração, por isso cada uma leva alguns segundos.",
+ "This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.": "Este dispositivo não respondeu. Se já estiver conectado por cabo, colete um pacote para informar os detalhes USB. Ele pode usar um protocolo que o sharkfin não suporta."
 }

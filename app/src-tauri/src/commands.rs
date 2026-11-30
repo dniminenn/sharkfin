@@ -1810,8 +1810,11 @@ fn unregistered_bundle(state: &tauri::State<AppState>, path: String) -> Result<S
             inner.stalled = true;
             return Err(STALL_MESSAGE.into());
         }
-        Err(_) => {
-            let _ = writeln!(out, "identify: no answer");
+        Err(e) => {
+            let _ = writeln!(out, "identify: {e}");
+            let _ = writeln!(out, "sweep  : skipped because identification failed");
+            let _ = writeln!(out, "```");
+            return Ok(out);
         }
     }
     if let Err(e) = block_on(ops::probe_sweep(&t, &mut out)) {

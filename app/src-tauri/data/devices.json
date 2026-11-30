@@ -53,6 +53,36 @@
     }
   },
   {
+    "id": 149,
+    "name": "gamakay_lk67",
+    "displayName": "LK67",
+    "company": "GamaKay",
+    "vendor": "GamaKay",
+    "vendorId": 1121,
+    "productId": 16386,
+    "internalName": "gamakay_lk67",
+    "keyLayout": "Local67_GamaKay_LK67",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "bulkKeymap": true,
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "MediaPlayPause",
+        "AudioVolumeUp"
+      ],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
     "id": 243,
     "name": "yzw_yz84_dm",
     "displayName": "YZ84",
@@ -207,12 +237,12 @@
     "vendorId": 1121,
     "productId": 16387,
     "internalName": "yc300_t98",
-    "keyLayout": "Unknown",
+    "keyLayout": "Local98_1stPlayer_T98",
     "lightLayout": "",
     "sideLightLayout": "",
     "profiles": 4,
     "magnetic": false,
-    "family": "unknown",
+    "family": "yc500",
     "features": {
       "knob": [],
       "debounce": false,
@@ -44355,7 +44385,7 @@
     "vendorId": 14574,
     "productId": 1,
     "internalName": "ry5088_akko_5087_v5_he_tmr_us_b_3m_8k_8k",
-    "keyLayout": "Common88_5087V5HETMR",
+    "keyLayout": "Local87_Akko_5087V5TMR",
     "lightLayout": "K",
     "sideLightLayout": "",
     "profiles": 4,

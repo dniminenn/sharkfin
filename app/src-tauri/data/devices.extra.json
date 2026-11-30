@@ -9,7 +9,11 @@
     "ledFlagsSwapped": true,
     "sideLightLayout": "owner",
     "features": {
-      "knob": ["AudioVolumeDown", "AudioVolumeMute", "AudioVolumeUp"],
+      "knob": [
+        "AudioVolumeDown",
+        "AudioVolumeMute",
+        "AudioVolumeUp"
+      ],
       "debounce": false,
       "sleep24": true,
       "sleepBT": true,
@@ -7036,7 +7040,7 @@
     "vendorId": 14574,
     "productId": 1,
     "internalName": "ry5088_akko_5087_v5_he_tmr_us_b_3m_8k_8k",
-    "keyLayout": "Common88_5087V5HETMR",
+    "keyLayout": "Local87_Akko_5087V5TMR",
     "lightLayout": "K",
     "sideLightLayout": "",
     "profiles": 4,
@@ -7097,7 +7101,8 @@
         "code": 7,
         "name": "Mechanical Switch"
       }
-    ]
+    ],
+    "_layoutEvidence": "https://github.com/dniminenn/sharkfin/issues/136, reviewed 2026-11-30. Owner-confirmed KLE drawing and gen2 keymap, 87/88 entries match. The unmatched F13 is left without a writable slot. This layout applies only to device 3813."
   },
   {
     "_why": "In Akko's own Cloud Driver tables (web.akkogear.com), not in gearhub, which is the bundle the registry is extracted from. Akko ships the same driver with its own catalogue.",
@@ -11077,7 +11082,11 @@
     "keyLayout": "Local80_Keydous_NJ80_AP500",
     "profiles": 4,
     "features": {
-      "knob": ["AudioVolumeDown", "AudioVolumeMute", "AudioVolumeUp"],
+      "knob": [
+        "AudioVolumeDown",
+        "AudioVolumeMute",
+        "AudioVolumeUp"
+      ],
       "debounce": true,
       "sleep24": true,
       "sleepBT": true,
@@ -11094,7 +11103,11 @@
     "id": 1478,
     "family": "yc500",
     "features": {
-      "knob": ["AudioVolumeDown", "AudioVolumeMute", "AudioVolumeUp"],
+      "knob": [
+        "AudioVolumeDown",
+        "AudioVolumeMute",
+        "AudioVolumeUp"
+      ],
       "debounce": true,
       "sleep24": true,
       "sleepBT": true,
@@ -11122,7 +11135,11 @@
     "magnetic": false,
     "family": "yc500",
     "features": {
-      "knob": ["AudioVolumeDown", "MediaPlayPause", "AudioVolumeUp"],
+      "knob": [
+        "AudioVolumeDown",
+        "MediaPlayPause",
+        "AudioVolumeUp"
+      ],
       "debounce": true,
       "sleep24": true,
       "sleepBT": true,
@@ -14709,5 +14726,43 @@
       "screen": false,
       "sideLight": false
     }
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/134, reviewed 2026-11-30. USB 0461:4002, identify 149, yc500 0x89 keymap and all-FF 0x8A. Owner confirms Common67_HF68 at 70/70 entries and six pressed keys. Four profiles switched and read back. Caps to Esc whole-layer remap read back, pressed and restored. Lighting is reported faulty; no edge command or rainbow flag is established.",
+    "id": 149,
+    "name": "gamakay_lk67",
+    "displayName": "LK67",
+    "company": "GamaKay",
+    "vendor": "GamaKay",
+    "vendorId": 1121,
+    "productId": 16386,
+    "internalName": "gamakay_lk67",
+    "keyLayout": "Local67_GamaKay_LK67",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "bulkKeymap": true,
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "MediaPlayPause",
+        "AudioVolumeUp"
+      ],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "_override": true,
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/129, 2026-11-25. USB 0461:4003, identify 425, yc500 0x89 keymap and all-FF 0x8A. Common100 confirmed at 98/98 keys, six pressed keys, four profiles switched and read back. Static lighting tested, rainbow flag 8 confirmed. No edge lighting or magnetic switches.",
+    "id": 425,
+    "keyLayout": "Local98_1stPlayer_T98",
+    "family": "yc500"
   }
 ]

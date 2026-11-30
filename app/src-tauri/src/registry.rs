@@ -771,6 +771,18 @@ mod tests {
     fn local_layouts_stay_local() {
         static LOCAL: &[(&str, &str)] = &[
             (
+                "Local67_GamaKay_LK67",
+                include_str!("../../src/lib/layouts/vendor/Local67_GamaKay_LK67.json"),
+            ),
+            (
+                "Local98_1stPlayer_T98",
+                include_str!("../../src/lib/layouts/vendor/Local98_1stPlayer_T98.json"),
+            ),
+            (
+                "Local87_Akko_5087V5TMR",
+                include_str!("../../src/lib/layouts/vendor/Local87_Akko_5087V5TMR.json"),
+            ),
+            (
                 "Local68_Ajazz_ALUX68_Plus",
                 include_str!("../../src/lib/layouts/vendor/Local68_Ajazz_ALUX68_Plus.json"),
             ),

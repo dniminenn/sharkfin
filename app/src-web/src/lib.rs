@@ -1768,8 +1768,11 @@ pub async fn unknown_bundle(device: JsHidDevice) -> Result<JsValue, JsValue> {
             let _ = writeln!(out, "identify: device id {id}");
         }
         Err(e) if e.is_stall() => return Err(fail(e).into()),
-        Err(_) => {
-            let _ = writeln!(out, "identify: no answer");
+        Err(e) => {
+            let _ = writeln!(out, "identify: {e}");
+            let _ = writeln!(out, "sweep  : skipped because identification failed");
+            let _ = writeln!(out, "```");
+            return Ok(out.into());
         }
     }
     if let Err(e) = ops::probe_sweep(&t, &mut out).await {

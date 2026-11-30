@@ -52,7 +52,7 @@ export default function ContributePage({
   const { pending, inference, rejected } = useBoardLayout(device);
   // A run of the check has answers to carry, whatever else the bundle says.
   const checked = device ? loadWizard(device.spec.id) : null;
-  // Answered neither as a keyboard nor as a receiver; nothing to report from it.
+  // Silent boards can still report their USB identity and connection error.
   const silent = !device && !!unknown && unknown.deviceId === null;
   // A registered board drawn from its built-in picture has nothing left
   // to report. An inference means the picture was matched at connect or
@@ -169,7 +169,7 @@ export default function ContributePage({
         )}
         {silent && (
           <p className="text-sm text-muted-foreground">
-            {t("This device did not answer as a keyboard or as a receiver. Connect the keyboard by cable and it will appear here.")}
+            {t("This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.")}
           </p>
         )}
         {!device && !unknown && (
@@ -192,51 +192,49 @@ export default function ContributePage({
           </div>
         )}
 
-        {!silent && (
-          <ol className="space-y-3 text-sm">
-            <li className="flex items-center gap-3">
-              {step(1)}
-              <Button size="sm" onClick={collect} disabled={busy || (!device && !unknown)}>
-                <FileDown className="mr-1 h-3.5 w-3.5" />
-                {busy ? t("Reading board…") : t("Collect data bundle")}
-              </Button>
-              {!device && !unknown && (
-                <span className="text-muted-foreground">{t("connect a keyboard")}</span>
+        <ol className="space-y-3 text-sm">
+          <li className="flex items-center gap-3">
+            {step(1)}
+            <Button size="sm" onClick={collect} disabled={busy || (!device && !unknown)}>
+              <FileDown className="mr-1 h-3.5 w-3.5" />
+              {busy ? t("Reading board…") : t("Collect data bundle")}
+            </Button>
+            {!device && !unknown && (
+              <span className="text-muted-foreground">{t("connect a keyboard")}</span>
+            )}
+          </li>
+          <li className="flex items-center gap-3">
+            {step(2)}
+            <Button size="sm" variant="ghost" onClick={copy} disabled={!bundle}>
+              {copied ? (
+                <Check className="mr-1 h-3.5 w-3.5" />
+              ) : (
+                <Copy className="mr-1 h-3.5 w-3.5" />
               )}
-            </li>
-            <li className="flex items-center gap-3">
-              {step(2)}
-              <Button size="sm" variant="ghost" onClick={copy} disabled={!bundle}>
-                {copied ? (
-                  <Check className="mr-1 h-3.5 w-3.5" />
-                ) : (
-                  <Copy className="mr-1 h-3.5 w-3.5" />
-                )}
-                {copied ? t("Copied") : t("Copy")}
-              </Button>
-            </li>
-            <li className="flex flex-wrap items-center gap-3">
-              {step(3)}
-              {wanted && (
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => openUrl(issueUrl(device, unknown, "board-report"))}
-                >
-                  <Keyboard className="mr-1 h-3.5 w-3.5" /> {t("Report this board")}
-                </Button>
-              )}
+              {copied ? t("Copied") : t("Copy")}
+            </Button>
+          </li>
+          <li className="flex flex-wrap items-center gap-3">
+            {step(3)}
+            {wanted && (
               <Button
                 size="sm"
                 variant="ghost"
-                onClick={() => openUrl(issueUrl(device, unknown, "bug"))}
+                onClick={() => openUrl(issueUrl(device, unknown, "board-report"))}
               >
-                <Bug className="mr-1 h-3.5 w-3.5" /> {t("Report a bug")}
+                <Keyboard className="mr-1 h-3.5 w-3.5" /> {t("Report this board")}
               </Button>
-              <span className="text-muted-foreground">{t("then paste")}</span>
-            </li>
-          </ol>
-        )}
+            )}
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => openUrl(issueUrl(device, unknown, "bug"))}
+            >
+              <Bug className="mr-1 h-3.5 w-3.5" /> {t("Report a bug")}
+            </Button>
+            <span className="text-muted-foreground">{t("then paste")}</span>
+          </li>
+        </ol>
       </Section>
 
       {bundle && (

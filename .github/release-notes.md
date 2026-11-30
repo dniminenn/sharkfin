@@ -1,5 +1,11 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.0
+
+- Check the USB connection used by the Akko 5108B Plus ISO in issue #137. Its response still needs confirmation on the keyboard.
+- Let devices that do not answer collect a diagnostic bundle and report the connection error.
+- Add the GamaKay LK67 and confirmed pictures for it, the 1stPlayer Monet T98 and Akko 5087 V5 HE TMR. The LK67 lighting problem remains unresolved.
+
 ## What changed in 0.12.1
 
 - Run the Lighting preview at the keyboard's own speed on most Akko, MonsGeek, Epomaker and Attack Shark boards. (`3bc036a`)

@@ -182,7 +182,6 @@
  "The picture is scaled to fit and replaces what is on the display.": "Gambar diskalakan agar pas dan menggantikan apa yang ada di layar.",
  "This board stays read-only until its command set is known. A bundle is the first step.": "Board ini tetap hanya baca sampai set perintahnya diketahui. Bundel adalah langkah pertamanya.",
  "This board's protocol family reports its switches in a layout sharkfin hasn't decoded, so they're hidden rather than shown wrong.": "Keluarga protokol board ini melaporkan switch-nya dalam layout yang belum didekode sharkfin, jadi disembunyikan daripada ditampilkan salah.",
- "This device did not answer as a keyboard or as a receiver. Connect the keyboard by cable and it will appear here.": "Perangkat ini tidak menjawab sebagai keyboard maupun receiver. Hubungkan keyboard lewat kabel dan keyboard akan muncul di sini.",
  "This keyboard picture is not confirmed yet. Confirm it on the Keys page before binding macros.": "Gambar keyboard ini belum dikonfirmasi. Konfirmasi dulu di halaman Tombol sebelum mem-bind macro.",
  "Toggle": "Toggle",
  "Type or click here. Every press and release is captured.": "Ketik atau klik di sini. Setiap tekanan dan pelepasan direkam.",
@@ -369,5 +368,6 @@
  "Rainbow where you picked a colour, or one colour where you asked for the rainbow?": "Pelangi padahal Anda memilih satu warna, atau satu warna padahal Anda meminta pelangi?",
  "Swap them": "Tukar keduanya",
  "Swapped for this board.": "Ditukar untuk keyboard ini.",
- "This keyboard rewrites its whole keymap for each change, so each one takes a few seconds.": "Keyboard ini menulis ulang seluruh peta tombol untuk setiap perubahan, jadi tiap perubahan memakan beberapa detik."
+ "This keyboard rewrites its whole keymap for each change, so each one takes a few seconds.": "Keyboard ini menulis ulang seluruh peta tombol untuk setiap perubahan, jadi tiap perubahan memakan beberapa detik.",
+ "This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.": "Perangkat ini tidak menjawab. Jika sudah terhubung lewat kabel, kumpulkan bundel untuk melaporkan detail USB-nya. Perangkat mungkin memakai protokol yang belum didukung sharkfin."
 }

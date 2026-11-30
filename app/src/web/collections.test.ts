@@ -64,12 +64,22 @@ describe("settings collection", () => {
       usagePage: 1,
       usage: 6,
     });
-    expect(isSettingsCollection(device(0x3151, 0x4003, 1, 6), [0x3151])).toBe(
+    expect(isSettingsCollection(device(0x3151, 0x4004, 1, 6), [0x3151])).toBe(
       false,
     );
     expect(isSettingsCollection(device(0x3151, 0x4002, 0xffff, 2), [0x3151])).toBe(
       true,
     );
+  });
+
+  it("checks the 5108B Plus ISO descriptor before treating it as settings", () => {
+    const d = device(0x3151, 0x4003, 1, 6);
+    expect(isSettingsCollection(d, [0x3151])).toBe(true);
+    expect(requestFilters([0x3151])).toContainEqual({
+      vendorId: 0x3151, productId: 0x4003, usagePage: 1, usage: 6,
+    });
+    d.collections[0].featureReports = [];
+    expect(isSettingsCollection(d, [0x3151])).toBe(false);
   });
 
   it("rejects settings reports with the wrong ID or length", () => {

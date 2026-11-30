@@ -22,6 +22,8 @@ export const KEYBOARD_COLLECTIONS: HIDDeviceFilter[] = [
   { vendorId: 0x05ac, productId: 0x024f, usagePage: 0x01, usage: 0x06 },
   // 3098B: settings are on the keyboard interface, not its vendor input collection.
   { vendorId: 0x3151, productId: 0x4002, usagePage: 0x01, usage: 0x06 },
+  // 5108B Plus ISO (#137): probe only if its descriptor has the settings report.
+  { vendorId: 0x3151, productId: 0x4003, usagePage: 0x01, usage: 0x06 },
 ];
 
 const hasSettingsReport = (c: HIDCollectionInfo): boolean =>

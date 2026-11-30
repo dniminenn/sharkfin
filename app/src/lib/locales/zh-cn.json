@@ -182,7 +182,6 @@
  "The picture is scaled to fit and replaces what is on the display.": "图片会自动缩放以适应屏幕，并替换屏幕上现有的内容。",
  "This board stays read-only until its command set is known. A bundle is the first step.": "在掌握这把键盘的指令集之前，它只能以只读方式使用。第一步是提交数据包。",
  "This board's protocol family reports its switches in a layout sharkfin hasn't decoded, so they're hidden rather than shown wrong.": "这把键盘所属协议系列上报轴体信息的格式，sharkfin 还没有解析，所以先隐藏，免得显示出错。",
- "This device did not answer as a keyboard or as a receiver. Connect the keyboard by cable and it will appear here.": "这个设备既没有以键盘身份响应，也没有以接收器身份响应。请用数据线连接键盘，它就会出现在这里。",
  "This keyboard picture is not confirmed yet. Confirm it on the Keys page before binding macros.": "这张键盘图片还没有确认。绑定宏之前，请先到「按键」页确认。",
  "Toggle": "切换",
  "Type or click here. Every press and release is captured.": "在这里打字或点击，每一次按下和松开都会被记录。",
@@ -643,5 +642,6 @@
  "{n} replugs.": "重新插拔了 {n} 次。",
  "{n}, keyboard left on another profile": "{n}，键盘停在了另一个配置上",
  "{n}, switch and back read back": "{n}，切换和切回都已读回确认",
- "{n}, switch did not read back": "{n}，切换后没有读回结果"
+ "{n}, switch did not read back": "{n}，切换后没有读回结果",
+ "This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.": "此设备没有响应。如果已经通过数据线连接，请收集数据包以报告其 USB 信息。它可能使用 sharkfin 不支持的协议。"
 }

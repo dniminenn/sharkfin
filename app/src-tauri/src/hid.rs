@@ -66,7 +66,9 @@ fn is_royuan_collection(usage_page: u16, usage: u16) -> bool {
 /// Apple Aluminium Keyboard shares the id and will appear as a stranger.
 /// Karabiner uses the same id on a virtual bus; only USB devices qualify.
 /// The 3098B uses interface 0 at 3151:4002; interface 1 has keyboard and
-/// vendor input collections but no settings report.
+/// vendor input collections but no settings report. The 5108B Plus ISO in
+/// issue #137 enumerates at 3151:4003 with a keyboard and a second HID interface. Both
+/// candidates must expose a 64-byte feature report before any probe.
 fn is_keyboard_collection_board(
     vendor_id: u16,
     product_id: u16,
@@ -77,8 +79,9 @@ fn is_keyboard_collection_board(
 ) -> bool {
     matches!(bus_type, BusType::Usb)
         && ((vendor_id, product_id, usage_page, usage) == (0x05AC, 0x024F, 0x01, 0x06)
-            || (vendor_id, product_id, usage_page, usage, interface)
-                == (0x3151, 0x4002, 0x01, 0x06, 0))
+            || (vendor_id == 0x3151
+                && matches!(product_id, 0x4002 | 0x4003)
+                && (usage_page, usage, interface) == (0x01, 0x06, 0)))
 }
 
 /// Report ID 0 must carry 64 feature bytes. HID global Push/Pop preserves
@@ -185,10 +188,12 @@ impl Transport {
         api.set_open_exclusive(false);
         let dev = api.open_path(&cpath).map_err(api_err)?;
         // This USB id is shared by boards with different interface layouts.
-        // Keep their vendor interfaces, but reject the 3098B's input-only one
+        // Keep their vendor interfaces, but reject an input-only one
         // before sending any commands to it.
         if api.device_list().any(|d| {
-            d.path() == cpath.as_c_str() && (d.vendor_id(), d.product_id()) == (0x3151, 0x4002)
+            d.path() == cpath.as_c_str()
+                && d.vendor_id() == 0x3151
+                && matches!(d.product_id(), 0x4002 | 0x4003)
         }) {
             let mut descriptor = [0u8; 4096];
             let n = dev
@@ -460,7 +465,7 @@ mod tests {
             1,
             BusType::Usb
         ));
-        assert!(!is_keyboard_collection_board(
+        assert!(is_keyboard_collection_board(
             0x3151,
             0x4003,
             0x01,
