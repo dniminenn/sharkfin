@@ -23,6 +23,20 @@ describe("reported hardware keymaps", () => {
         const slot = key.matrixIndex!;
         expect(bytes.slice(slot * 4, slot * 4 + 4), key.code).toEqual(key.matrixEntry);
       }
+      if (report.id === 773) {
+        const key = (code: string) => layout.keys.find((k) => k.code === code)!;
+        expect(layout.keys).toHaveLength(109);
+        expect(key("IntlBackslash").matrixEntry).toEqual([0, 0, 100, 0]);
+        expect(key("IntlHash").matrixEntry).toEqual([0, 0, 50, 0]);
+        expect(key("Enter").h).toBeGreaterThan(key("Enter").w);
+        expect(key("ShiftLeft").w).toBeLessThan(60);
+        expect(layout.keys.some((k) => k.hidUsage === 49)).toBe(false);
+        for (const code of ["LaunchCalculator", "AudioVolumeMute", "AudioVolumeDown", "AudioVolumeUp"]) {
+          expect(key(code).y).toBe(1);
+          expect(key(code).matrixIndex).not.toBeNull();
+        }
+        expect(devices.filter((d) => d.keyLayout === report.layout).map((d) => d.id)).toEqual([773]);
+      }
       if (report.id === 3813) {
         expect(layout.keys.find((k) => k.code === "F13")?.matrixIndex).toBeNull();
         // Other revisions keep their own geometry and mapping.

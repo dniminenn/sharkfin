@@ -137,15 +137,13 @@ export default function DevicePage({
   // echoes the previous reply and comes back null.
   const [screenVersion, setScreenVersion] = useState<number | null>(null);
   useEffect(() => {
-    if (!board) {
-      setScreenVersion(null);
-      return;
-    }
+    setScreenVersion(null);
+    if (!board) return;
     let live = true;
     getScreenVersion()
       .then((v) => live && setScreenVersion(v))
       .catch(() => {
-        // A board that will not answer simply has no display to report.
+        if (live) setScreenVersion(null);
       });
     return () => {
       live = false;
@@ -336,7 +334,7 @@ export default function DevicePage({
           </div>
       </Section>
 
-      {(device.spec.screen || screenVersion !== null) && (
+      {(device.spec.features.screen || device.spec.screen || screenVersion !== null) && (
         <Section title={t("Display")}>
           <div className="space-y-2">
             <div className="flex justify-between text-sm">

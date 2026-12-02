@@ -771,6 +771,18 @@ mod tests {
     fn local_layouts_stay_local() {
         static LOCAL: &[(&str, &str)] = &[
             (
+                "Local109_Akko_5108BPlus_Nordic",
+                include_str!("../../src/lib/layouts/vendor/Local109_Akko_5108BPlus_Nordic.json"),
+            ),
+            (
+                "Local100_Epomaker_RT100_Wired",
+                include_str!("../../src/lib/layouts/vendor/Local100_Epomaker_RT100_Wired.json"),
+            ),
+            (
+                "Local81_Darmoshark_K8",
+                include_str!("../../src/lib/layouts/vendor/Local81_Darmoshark_K8.json"),
+            ),
+            (
                 "Local67_GamaKay_LK67",
                 include_str!("../../src/lib/layouts/vendor/Local67_GamaKay_LK67.json"),
             ),

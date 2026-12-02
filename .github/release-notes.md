@@ -1,5 +1,12 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.1
+
+- Add the Akko 5108B Plus Nordic picture, including ISO keys, calculator, mute and volume. The owner's new report confirms that 0.13.0 fixed its connection. Setup is still required before changes.
+- Add the RT100 Wired revision from issue #138, with its confirmed picture and tested key remapping.
+- Recognise the Darmoshark K8 and use its confirmed picture. Setup is still required before changes.
+- Keep a known display visible when its version cannot be read, and clear the previous board's display version when changing keyboards. K8 and RT100 Wired image uploads remain unavailable because their display dimensions are not recorded.
+
 ## What changed in 0.13.0
 
 - Check the USB connection used by the Akko 5108B Plus ISO in issue #137. Its response still needs confirmation on the keyboard.

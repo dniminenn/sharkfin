@@ -14764,5 +14764,88 @@
     "id": 425,
     "keyLayout": "Local98_1stPlayer_T98",
     "family": "yc500"
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/137, reviewed 2026-12-01. USB 3151:4003, identify 773. Read sweep has a yc500 0x89 keymap and all-FF 0x8A. Nordic ISO geometry from the owner photo and Finnish layout reference, with calculator, mute and volume keys. Common108_5108V5UK geometry corrected to ISO usage 0x32 beside Enter; all 109 entries paired uniquely against the hardware keymap. The ANSI candidate was not confirmed. No setup or write roundtrip: family stays unknown so runtime detection and consent remain required.",
+    "id": 773,
+    "name": "akko_5108b_plus_nordic",
+    "displayName": "5108B Plus Nordic",
+    "company": "Akko",
+    "vendor": "Akko",
+    "vendorId": 12625,
+    "productId": 16387,
+    "internalName": "akko_773",
+    "keyLayout": "Local109_Akko_5108BPlus_Nordic",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 1,
+    "magnetic": false,
+    "family": "unknown",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/138, reviewed 2026-12-01. USB 3151:4010, identify 1386. Read sweep has a yc500 0x89 keymap and all-FF 0x8A. Owner confirms Common98_C98D, all 100 entries matched, six keys pressed. Four profiles switched and read back. Display 0xAD answers a distinct version; dimensions and image writes are not evidenced. Caps to Esc whole-layer remap read back, pressed and undone. Rainbow not tested.",
+    "id": 1386,
+    "name": "epomaker_rt100_wired",
+    "displayName": "RT100 Wired",
+    "company": "Epomaker",
+    "vendor": "Epomaker",
+    "vendorId": 12625,
+    "productId": 16400,
+    "internalName": "epomaker_1386",
+    "keyLayout": "Local100_Epomaker_RT100_Wired",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "MediaPlayPause",
+        "AudioVolumeUp"
+      ],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": true,
+      "sideLight": false
+    },
+    "bulkKeymap": true
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/139, reviewed 2026-12-01. USB 3151:4015, identify 1055. Read sweep has a yc500 0x89 keymap and all-FF 0x8A. Owner confirms Common81_Red75, all 81 entries matched, six keys pressed. Four profiles switched and read back. Display 0xAD answers a distinct version; dimensions and image writes are not evidenced. Static lighting tested, rainbow flag 8 confirmed. Remap not tested; family stays unknown to retain runtime detection and consent. Photo confirms a display.",
+    "id": 1055,
+    "name": "darmoshark_k8",
+    "displayName": "K8",
+    "company": "Darmoshark",
+    "vendor": "Darmoshark",
+    "vendorId": 12625,
+    "productId": 16405,
+    "internalName": "darmoshark_1055",
+    "keyLayout": "Local81_Darmoshark_K8",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "unknown",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": true,
+      "sideLight": false
+    }
   }
 ]

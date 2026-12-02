@@ -1349,6 +1349,31 @@
     "switchTypes": []
   },
   {
+    "id": 773,
+    "name": "akko_5108b_plus_nordic",
+    "displayName": "5108B Plus Nordic",
+    "company": "Akko",
+    "vendor": "Akko",
+    "vendorId": 12625,
+    "productId": 16387,
+    "internalName": "akko_773",
+    "keyLayout": "Local109_Akko_5108BPlus_Nordic",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 1,
+    "magnetic": false,
+    "family": "unknown",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
     "id": 784,
     "name": "yc500_sg8897_soc",
     "displayName": "G08",
@@ -2688,6 +2713,31 @@
     "ledFlagsSwapped": true
   },
   {
+    "id": 1055,
+    "name": "darmoshark_k8",
+    "displayName": "K8",
+    "company": "Darmoshark",
+    "vendor": "Darmoshark",
+    "vendorId": 12625,
+    "productId": 16405,
+    "internalName": "darmoshark_1055",
+    "keyLayout": "Local81_Darmoshark_K8",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "unknown",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": true,
+      "sideLight": false
+    }
+  },
+  {
     "id": 1074,
     "name": "kwumsy_k3",
     "displayName": "K3",
@@ -3977,6 +4027,36 @@
       "screen": true,
       "sideLight": false
     }
+  },
+  {
+    "id": 1386,
+    "name": "epomaker_rt100_wired",
+    "displayName": "RT100 Wired",
+    "company": "Epomaker",
+    "vendor": "Epomaker",
+    "vendorId": 12625,
+    "productId": 16400,
+    "internalName": "epomaker_1386",
+    "keyLayout": "Local100_Epomaker_RT100_Wired",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "MediaPlayPause",
+        "AudioVolumeUp"
+      ],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": true,
+      "sideLight": false
+    },
+    "bulkKeymap": true
   },
   {
     "id": 1395,
