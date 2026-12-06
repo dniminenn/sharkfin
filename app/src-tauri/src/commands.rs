@@ -1026,6 +1026,9 @@ pub fn write_screen_image(
             spec.screen_draw(),
         )
     };
+    if screen.read_only {
+        return Err("image uploads have not been verified for this board".into());
+    }
     let slots = ops::screen_slots(&screen);
     if slot >= slots {
         return Err(format!("this display has {slots} picture slots"));

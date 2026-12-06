@@ -108,6 +108,9 @@ pub struct ScreenSpec {
     pub mode: String,
     #[serde(default)]
     pub layers: u8,
+    /// Geometry is known, but this board's image-upload path lacks evidence.
+    #[serde(default)]
+    pub read_only: bool,
 }
 
 /// `None` is omitted, not zero.
@@ -292,6 +295,9 @@ impl DeviceSpec {
     /// same family and are refused: only ry5088 keyboard firmware was
     /// disassembled, and a shared family is not evidence.
     pub fn screen_draw(&self) -> Option<ScreenDrawRules> {
+        if self.screen.as_ref().is_some_and(|screen| screen.read_only) {
+            return None;
+        }
         match self.family.as_str() {
             "yc500" => Some(ScreenDrawRules {
                 max_frame: usize::from(u16::MAX),
@@ -631,6 +637,19 @@ mod tests {
     /// Drawing is granted per lineage, never per family alone. yc3123 boards
     /// live in gen2 beside ry5088 boards that forward frames to a display
     /// chip, so the prefix test is what keeps those refused.
+    #[test]
+    fn k8_geometry_does_not_authorize_uploads() {
+        let mut k8 = by_id(1055).expect("K8 present");
+        let screen = k8.screen.as_ref().expect("driver records the screen");
+        assert_eq!((screen.w, screen.h, screen.layers), (128, 128, 5));
+        assert_eq!(screen.mode, "16");
+        assert!(screen.read_only);
+        assert!(k8.screen_draw().is_none());
+        // Runtime family detection and owner consent cannot supply firmware evidence.
+        k8.family = "yc500".into();
+        assert!(k8.screen_draw().is_none());
+    }
+
     #[test]
     fn screen_draw_follows_the_lineage() {
         let rt85 = by_id(2895).expect("RT85 present");

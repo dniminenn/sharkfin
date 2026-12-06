@@ -26,7 +26,7 @@ function contains(node: ReactNode, test: (props: Record<string, unknown>) => boo
 
 beforeEach(() => { state.calls = 0; });
 describe("display without recorded dimensions", () => {
-  it.each([1055, 1386])("shows board %i's display without offering image uploads", (id) => {
+  it.each([1386])("shows board %i's display without offering image uploads", (id) => {
     const spec = devices.find((d) => d.id === id)!;
     const page = DevicePage({ device: {
       spec, path: "test", deviceId: id, link: "cable",
@@ -35,6 +35,16 @@ describe("display without recorded dimensions", () => {
     expect(contains(page, (p) => p.type === "file")).toBe(false);
     expect(contains(page, (p) => p.children ===
       "sharkfin reads this display but cannot draw on it: its size is not recorded.")).toBe(true);
+  });
+  it.each(["unknown", "yc500"])("keeps K8 image uploads blocked with family %s", (family) => {
+    const spec = { ...devices.find((d) => d.id === 1055)!, family };
+    const page = DevicePage({ device: {
+      spec, path: "test", deviceId: 1055, link: "cable",
+    } as unknown as ConnectedDevice });
+    expect(contains(page, (p) => p.title === "Display")).toBe(true);
+    expect(contains(page, (p) => p.type === "file")).toBe(false);
+    expect(contains(page, (p) => p.children ===
+      "sharkfin reads this display but cannot draw on it yet.")).toBe(true);
   });
   it("does not invent a display on the Akko", () => {
     const page = DevicePage({ device: {

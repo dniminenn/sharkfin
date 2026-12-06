@@ -66,6 +66,7 @@ function drawRules(
 }
 
 function canDraw(spec: DeviceSpec): boolean {
+  if (spec.screen?.readOnly) return false;
   const rules = drawRules(spec);
   if (!rules || !spec.screen) return false;
   const { w, h, mode } = spec.screen;
@@ -76,6 +77,7 @@ function canDraw(spec: DeviceSpec): boolean {
 
 // No firmware evidence for the draw path, as opposed to a panel we cannot address.
 function drawsElsewhere(spec: DeviceSpec): boolean {
+  if (spec.screen?.readOnly) return false;
   return drawRules(spec) === null;
 }
 

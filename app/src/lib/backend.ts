@@ -36,6 +36,7 @@ export interface ScreenSpec {
   /** `16` is RGB565, `24` is three bytes a pixel. */
   mode: string;
   layers: number;
+  readOnly?: boolean;
 }
 
 export interface DeviceSpec {
