@@ -642,3 +642,31 @@ fn the_clock_sits_past_the_checksum() {
     assert_eq!(&pkt[8..15], &[0x07, 0xD1, 2, 3, 4, 5, 6]);
     assert!(pkt[15..].iter().all(|&b| b == 0));
 }
+
+#[test]
+fn k8_packets_match_the_supplied_drivers_executed_builders() {
+    // tools/k8-driver-probe.cjs executes the vendor methods against mocked
+    // I/O. The fixture covers all 586 pages in each of the five slots.
+    let vectors: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/k8-driver.json")).unwrap();
+    let data: Vec<u8> = (0..32768).map(|i| ((i * 37 + 11) & 255) as u8).collect();
+    let hex = |bytes: &[u8]| bytes.iter().map(|b| format!("{b:02x}")).collect::<String>();
+    for v in vectors.as_array().unwrap() {
+        let slot = v["slot"].as_u64().unwrap() as u8;
+        let mut announce = screen_announce_packet(0xA5, slot, 1, 0, 32768, (0, 0, 128, 128), 0);
+        announce[7] = 0; // Native helper supplies Bit7 after the JS method.
+        assert_eq!(hex(&announce[..18]), v["announce"]["hex"]);
+        let mut pages = screen_page_packets(0x25, slot, 1, 0, &data);
+        assert_eq!(pages.len() as u64, v["pages"].as_u64().unwrap());
+        let mut hash = 0xcbf29ce484222325u64;
+        for page in &mut pages {
+            page[7] = 0;
+            for b in page {
+                hash = (hash ^ u64::from(*b)).wrapping_mul(0x100000001b3);
+            }
+        }
+        assert_eq!(format!("{hash:x}"), v["packetHash"]);
+        assert_eq!(hex(&pages[0]), v["first"]["hex"]);
+        assert_eq!(hex(pages.last().unwrap()), v["last"]["hex"]);
+    }
+}
