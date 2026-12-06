@@ -790,6 +790,10 @@ mod tests {
     fn local_layouts_stay_local() {
         static LOCAL: &[(&str, &str)] = &[
             (
+                "Local108_Siukie_PL108W",
+                include_str!("../../src/lib/layouts/vendor/Local108_Siukie_PL108W.json"),
+            ),
+            (
                 "Local109_Akko_5108BPlus_Nordic",
                 include_str!("../../src/lib/layouts/vendor/Local109_Akko_5108BPlus_Nordic.json"),
             ),

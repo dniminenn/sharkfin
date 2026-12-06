@@ -3643,8 +3643,8 @@
     "lightLayout": "",
     "sideLightLayout": "",
     "profiles": 8,
-    "magnetic": false,
-    "family": "unknown",
+    "magnetic": true,
+    "family": "yc500",
     "features": {
       "knob": [
         "AudioVolumeDown",
@@ -3654,7 +3654,7 @@
       "debounce": false,
       "sleep24": false,
       "sleepBT": false,
-      "magneticSwitches": false,
+      "magneticSwitches": true,
       "screen": false,
       "sideLight": false
     },
@@ -64077,6 +64077,81 @@
       "sleep24": false,
       "sleepBT": false,
       "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "id": 3490,
+    "name": "siukie_pl108w",
+    "displayName": "PL108W",
+    "company": "Siukie",
+    "vendor": "Siukie",
+    "vendorId": 12625,
+    "productId": 20545,
+    "internalName": "siukie_pl108w",
+    "keyLayout": "Local108_Siukie_PL108W",
+    "lightLayout": "",
+    "sideLightLayout": "owner",
+    "profiles": 1,
+    "magnetic": false,
+    "family": "gen2",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": true
+    }
+  },
+  {
+    "id": 922,
+    "name": "yc500_k75rgb_soc",
+    "displayName": "K75 RGB",
+    "company": "AttackShark",
+    "vendor": "AttackShark",
+    "vendorId": 12625,
+    "productId": 16405,
+    "internalName": "yc500_k75rgb_soc",
+    "keyLayout": "Unknown",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 3,
+    "magnetic": false,
+    "family": "unknown",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "id": 166,
+    "name": "yzw_940v3",
+    "displayName": "940v3",
+    "company": "rongyuan",
+    "vendor": "rongyuan",
+    "vendorId": 12625,
+    "productId": 16386,
+    "internalName": "yzw_940v3",
+    "keyLayout": "Unknown",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 1,
+    "magnetic": false,
+    "family": "unknown",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
       "screen": false,
       "sideLight": false
     }

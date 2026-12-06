@@ -827,6 +827,26 @@ on every magnetic yc500 board (`0x89` reads `base + byte1 * 512`, the
 switch block is `slot >> 2`), and `0x85` answers the same number. The Fn
 layer opcodes take the profile as is.
 
+#### MOD007PC-CX 1304, v1.18
+
+`1304_v118_mledv102.pkg`, `firmwareFile.bin`, SHA-256
+`354026e9a119833c5c37bfe6084248ee4425774076c30d41f61a53bf1034e135`.
+Addresses include the `0x01000000` image base.
+
+| path | address | operation |
+|---|---|---|
+| dispatch | `0x010206C0` | `0x1A` reaches `0x0101FF6A`; no `0x65` or `0xE5` column access |
+| settings `0x1A` | `0x0101FF6A` | copies bytes 1..6, 8..16 and 25 to RAM `0x22F83`; queues apply and selects preset 3 |
+| apply | `0x0101EDD8` | byte 5 chooses all keys or the slot in byte 6; copies mode, travel, release, rapid-trigger steps, key actions and dead zone into the 126-slot block |
+| evaluator | `0x01019644` | compares current travel with the stored actuation byte; the existing tenths scale applies |
+| save | `0x0101F1DC` | erases and writes 1536 bytes at `0x01080000 + (profile >> 2) * 0x5000` |
+| preset SET/GET | `0x0101FEBC` / `0x0101FE9A` | preset at RAM `0x228C6`, GET returns it at byte 1 |
+| load/defaults | `0x0101D864` | factory travel byte 15, release 0, steps 2, first point 2, actions/time 0, dead zone 39 |
+
+The existing board-wide writer matches this packet. Settings cannot be read
+back on this revision. The registry's missing magnetic flag hid the controls.
+Hardware writes have not been tested on this board.
+
 #### NJ98-CP 1259, v1.30
 
 `1259_v130_oledv112_mledv109.pkg`, `firmwareFile.bin`, 282912 bytes,

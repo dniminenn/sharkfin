@@ -94,7 +94,7 @@ const EVENTS = (): string[] => [
 
 /** What the yc500 firmware applies with no saved block; shown on boards
  *  that cannot report their settings. */
-export const yc500Default = (slot: number): KeySwitch => ({
+export const yc500Default = (slot: number, deviceId?: number): KeySwitch => ({
   slot,
   kind: KIND_PLAIN,
   rapidTrigger: false,
@@ -108,6 +108,7 @@ export const yc500Default = (slot: number): KeySwitch => ({
   mtTimeMs: 300,
   snapPartner: NO_PARTNER,
   switchType: 0,
+  ...(deviceId === 1304 ? { travel: 1.6, lift: 0.1, deadBottom: 0, mtTimeMs: 0 } : {}),
 });
 
 const range = (
@@ -456,7 +457,7 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
         ? {
             format: "yc500",
             unitMm: 0.1,
-            keys: Array.from({ length: YC500_SLOTS }, (_, i) => sent.get(i) ?? yc500Default(i)),
+            keys: Array.from({ length: YC500_SLOTS }, (_, i) => sent.get(i) ?? yc500Default(i, device?.spec.id)),
           }
         : await getSwitches();
       setSettings(s);
