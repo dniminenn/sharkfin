@@ -897,6 +897,17 @@ LED matrices, not a panel). Nothing may assume a default size.
 
 ### Drawing, yc500 [FW]
 
+Device 1055 (Darmoshark K8) remains read-only for image uploads. The
+[K8 driver package](https://darmoshark.cn/uploads/DarmosharkK8.zip),
+`Darmoshark_setup_2.1.66(WIN20240723).exe`, identifies it as
+`yc500_k72_1_soc`. Its `otherSetting` record specifies 128×128, RGB565
+and five picture slots. This is geometry evidence only. The package
+contains no firmware, and the update service returned no firmware for
+1055 on 2026-12-06. `screen.readOnly` keeps the upload blocked after
+runtime family detection and owner consent.
+
+ZIP SHA-256: `01ddd5f762262edf05c2c34145958bd0ce83dd5a47464e95e42ce62d1bf48554`.
+
 Evidenced against two images, one per pixel mode: RT100 (device 1379,
 `v108_oledv104`, mode `16`) and Dynatab75X-UK (device 1723,
 `v102_oledv103`, mode `24`, a 60×9 matrix). The RT100's dispatch is a

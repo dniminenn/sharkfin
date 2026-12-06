@@ -2720,7 +2720,7 @@
     "vendor": "Darmoshark",
     "vendorId": 12625,
     "productId": 16405,
-    "internalName": "darmoshark_1055",
+    "internalName": "yc500_k72_1_soc",
     "keyLayout": "Local81_Darmoshark_K8",
     "lightLayout": "",
     "sideLightLayout": "",
@@ -2735,6 +2735,13 @@
       "magneticSwitches": false,
       "screen": true,
       "sideLight": false
+    },
+    "screen": {
+      "w": 128,
+      "h": 128,
+      "mode": "16",
+      "layers": 5,
+      "readOnly": true
     }
   },
   {
