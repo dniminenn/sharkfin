@@ -1123,6 +1123,8 @@ pub async fn write_screen_image(rgb: Vec<u8>, slot: u8) -> Result<(), JsValue> {
         return Err(JsValue::from_str("the display did not accept the picture"));
     }
     outcome.accepted = true;
+    // Match the still-image uploader's post-acceptance settling time.
+    sleep_ms(SCREEN_READY_GAP_MS).await;
     let mut sent = Ok(());
     for page in protocol::screen_page_packets(page_op, slot, 1, 0, &data) {
         if let Err(e) = t.send(&page).await {

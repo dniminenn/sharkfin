@@ -1122,6 +1122,8 @@ pub fn write_screen_image(
             ));
         }
         outcome.accepted = true;
+        // Vendor still-image uploads wait after acceptance before sending pages.
+        std::thread::sleep(SCREEN_READY_GAP);
         for page in crate::protocol::screen_page_packets(page_op, slot, 1, 0, &data) {
             t.send(&page)?;
             outcome.pages += 1;

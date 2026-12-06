@@ -908,6 +908,44 @@ runtime family detection and owner consent.
 
 ZIP SHA-256: `01ddd5f762262edf05c2c34145958bd0ce83dd5a47464e95e42ce62d1bf48554`.
 
+The K8 factory instantiates `gct`, which inherits the display methods from
+`TDe`. The RT100 factory instantiates `szt`, with the same inherited methods.
+Executing those K8 methods with a mocked transport gives:
+
+| field | driver result [JS] |
+|---|---|
+| still image | zero-based slot 0..4, frame count 1, delay 0 |
+| RGB565 order | column-major, high byte first |
+| announce | `0xA5`, 32768 bytes, rectangle `(0,0,128,128)` |
+| data | `0x25`, 56 bytes per page, 586 pages, final page 8 bytes |
+| checksum | Bit7, receiver relay 0 |
+| timing | 100 ms after the ready reply, 1 ms between pages, 500 ms after upload |
+
+Both sharkfin transports retain the 100 ms post-ready pause and use a
+5 ms page gap. These mocked packets establish driver compatibility, not a
+K8 hardware round-trip or its firmware parser. The K8 upload gate remains.
+
+`tools/k8-driver-probe.cjs` executes those methods with mocked I/O. The
+fixture in `protocol/fixtures/k8-driver.json` records the announce, first
+and last page, and an FNV-1a hash over every page for each slot. The Rust
+packet builder matches all five complete streams before native checksums.
+
+The included `iot_driver.exe` has SHA-256
+`dfae0efd59bbb0197c097083cb60f4f3ae2cc79ee11072864e41be0031da6486`.
+Ghidra decompilation establishes the wired host transport:
+
+| native address | operation |
+|---|---|
+| `0x0059E230` | prepends report ID 0 to the caller's bytes |
+| `0x007633A0` | calls `hid_send_feature_report`; rejects failed and short sends |
+| `0x00917570` | pads to the HID feature-report length and calls `HidD_SetFeature` |
+
+The PE resources contain icons, version information and a certificate.
+They do not contain the keyboard or display firmware. The 2023 installer
+uses the same OTA service; its legacy `downloadDevUpgradeFile` route now
+returns 404. The current service has no 1055 entry. These host-side
+functions do not establish how the K8's on-board firmware handles writes.
+
 Evidenced against two images, one per pixel mode: RT100 (device 1379,
 `v108_oledv104`, mode `16`) and Dynatab75X-UK (device 1723,
 `v102_oledv103`, mode `24`, a 60×9 matrix). The RT100's dispatch is a
