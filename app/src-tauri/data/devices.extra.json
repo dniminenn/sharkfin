@@ -15450,5 +15450,103 @@
       "screen": true,
       "sideLight": true
     }
+  },
+  {
+    "id": 3490,
+    "name": "siukie_pl108w",
+    "displayName": "PL108W",
+    "company": "Siukie",
+    "vendor": "Siukie",
+    "vendorId": 12625,
+    "productId": 20545,
+    "internalName": "siukie_pl108w",
+    "keyLayout": "Local108_Siukie_PL108W",
+    "lightLayout": "",
+    "sideLightLayout": "owner",
+    "profiles": 1,
+    "magnetic": false,
+    "family": "gen2",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": true
+    },
+    "_evidence": "2026-12-06: https://github.com/dniminenn/sharkfin/issues/140. USB identity and protocol read replies from the owner. Owner confirms 108/108 keys against Common108_PL108W and edge lighting. No profile count was tested; one profile exposed."
+  },
+  {
+    "id": 922,
+    "name": "yc500_k75rgb_soc",
+    "displayName": "K75 RGB",
+    "company": "AttackShark",
+    "vendor": "AttackShark",
+    "vendorId": 12625,
+    "productId": 16405,
+    "internalName": "yc500_k75rgb_soc",
+    "keyLayout": "Unknown",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 3,
+    "magnetic": false,
+    "family": "unknown",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    },
+    "_evidence": "2026-12-06: https://github.com/dniminenn/sharkfin/issues/131. USB identity and protocol read replies from the owner. Picture not confirmed. Keep Unknown for owner matching. Vendor catalogue names yc500_k75rgb_soc, three layers. No write round-trip in the report."
+  },
+  {
+    "id": 166,
+    "name": "yzw_940v3",
+    "displayName": "940v3",
+    "company": "rongyuan",
+    "vendor": "rongyuan",
+    "vendorId": 12625,
+    "productId": 16386,
+    "internalName": "yzw_940v3",
+    "keyLayout": "Unknown",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 1,
+    "magnetic": false,
+    "family": "unknown",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    },
+    "_evidence": "2026-12-06: https://github.com/dniminenn/sharkfin/issues/144. USB identity and protocol read replies from the owner. Picture not confirmed. Keep Unknown for owner matching. No write round-trip in the report. Internal name from Darmoshark 2.1.66 vendor catalogue; 940v3 report uses 3151:4002 rather than the catalogue 0461:4002."
+  },
+  {
+    "_override": true,
+    "_evidence": "2026-12-06 issue 132. Own v118_mledv102 firmware: 0x1A handler 0x0101FF6A, apply 0x0101EDD8, save 0x0101F1DC. See docs/PROTOCOL.md. Vendor catalogue marks magnetism true. Owner keymap confirms yc500 and revision 1.18. Geometry remains Unknown pending owner confirmation.",
+    "id": 1304,
+    "magnetic": true,
+    "family": "yc500",
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "AudioVolumeMute",
+        "AudioVolumeUp"
+      ],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
   }
 ]
