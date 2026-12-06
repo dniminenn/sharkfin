@@ -16089,6 +16089,35 @@
     }
   },
   {
+    "id": 2778,
+    "name": "yc3121_k266_soc",
+    "displayName": "OG87",
+    "company": "腹灵",
+    "vendor": "腹灵",
+    "vendorId": 12625,
+    "productId": 16405,
+    "internalName": "yc3121_k266_soc",
+    "keyLayout": "Common84_K266",
+    "lightLayout": "pe",
+    "sideLightLayout": "",
+    "profiles": 3,
+    "magnetic": false,
+    "family": "unknown",
+    "screen": null,
+    "travel": null,
+    "switchReplaceable": false,
+    "switchTypes": [],
+    "features": {
+      "knob": [],
+      "debounce": true,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
     "id": 2780,
     "name": "ry5088_sg8948j_dm_8k_002",
     "displayName": "N-J100",
@@ -63239,6 +63268,164 @@
     }
   },
   {
+    "id": 4466,
+    "name": "ry5088_akko_akko_5075_v5_he_iso_d_3m_8k_8k",
+    "displayName": "5075 V5 HE ISO",
+    "company": "akko",
+    "vendor": "akko",
+    "vendorId": 14574,
+    "productId": 64,
+    "internalName": "ry5088_akko_akko_5075_v5_he_iso_d_3m_8k_8k",
+    "keyLayout": "Common82_5075_v5",
+    "lightLayout": "akko_20261206_Rn",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "unknown",
+    "screen": null,
+    "travel": {
+      "travel": {
+        "min": 0.1,
+        "max": 3.3,
+        "step": 0.001,
+        "default": 2
+      },
+      "firePress": {
+        "min": 0.001,
+        "max": 2,
+        "step": 0.001,
+        "default": null
+      },
+      "fireLift": {
+        "min": 0.001,
+        "max": 2,
+        "step": 0.001,
+        "default": null
+      },
+      "deadzone": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001,
+        "default": 0.3
+      }
+    },
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 0,
+        "name": "Prism"
+      },
+      {
+        "code": 15,
+        "name": "Aurora"
+      },
+      {
+        "code": 72,
+        "name": "Double Star"
+      },
+      {
+        "code": 95,
+        "name": "Starlight"
+      },
+      {
+        "code": 118,
+        "name": "White Deer Switch"
+      }
+    ],
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "LEDONOFF",
+        "AudioVolumeUp"
+      ],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "id": 4467,
+    "name": "ry5088_akko_akko_5075_v5_he_iso_c_3m_8k_8k",
+    "displayName": "5075 V5 HE ISO",
+    "company": "akko",
+    "vendor": "akko",
+    "vendorId": 14574,
+    "productId": 64,
+    "internalName": "ry5088_akko_akko_5075_v5_he_iso_c_3m_8k_8k",
+    "keyLayout": "Common82_5075_v5",
+    "lightLayout": "akko_20261206_Rn",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "unknown",
+    "screen": null,
+    "travel": {
+      "travel": {
+        "min": 0.1,
+        "max": 3.3,
+        "step": 0.001,
+        "default": 2
+      },
+      "firePress": {
+        "min": 0.001,
+        "max": 2,
+        "step": 0.001,
+        "default": null
+      },
+      "fireLift": {
+        "min": 0.001,
+        "max": 2,
+        "step": 0.001,
+        "default": null
+      },
+      "deadzone": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001,
+        "default": 0.3
+      }
+    },
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 0,
+        "name": "Prism"
+      },
+      {
+        "code": 15,
+        "name": "Aurora"
+      },
+      {
+        "code": 72,
+        "name": "Double Star"
+      },
+      {
+        "code": 95,
+        "name": "Starlight"
+      },
+      {
+        "code": 118,
+        "name": "White Deer Switch"
+      }
+    ],
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "LEDONOFF",
+        "AudioVolumeUp"
+      ],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
     "id": 4468,
     "name": "ry6602_kk_al21_3m_1k_1k",
     "displayName": "K19",
@@ -63315,6 +63502,89 @@
     },
     "switchReplaceable": false,
     "switchTypes": [],
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "id": 4476,
+    "name": "ry5088_mhx_cnc60_1m_8k",
+    "displayName": "CNC60",
+    "company": "rongyuan",
+    "vendor": "rongyuan",
+    "vendorId": 14724,
+    "productId": 1004,
+    "internalName": "ry5088_mhx_cnc60_1m_8k",
+    "keyLayout": "Common61_CNC60",
+    "lightLayout": "K",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "unknown",
+    "screen": null,
+    "travel": {
+      "travel": {
+        "min": 0.1,
+        "max": 3.3,
+        "step": 0.005,
+        "default": null
+      },
+      "firePress": {
+        "min": 0.005,
+        "max": 2,
+        "step": 0.005,
+        "default": null
+      },
+      "fireLift": {
+        "min": 0.005,
+        "max": 2,
+        "step": 0.005,
+        "default": null
+      },
+      "deadzone": {
+        "min": 0,
+        "max": 1,
+        "step": 0.1,
+        "default": 0.3
+      }
+    },
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 120,
+        "name": "Outemu Silent Peach"
+      },
+      {
+        "code": 87,
+        "name": "8.0 Magnetic Crystal Switch"
+      },
+      {
+        "code": 1,
+        "name": "Magnetic Jade"
+      },
+      {
+        "code": 2,
+        "name": "Magnetic Jade Pro"
+      },
+      {
+        "code": 3,
+        "name": "Magnetic Jade Gaming"
+      },
+      {
+        "code": 4,
+        "name": "Heavenly King"
+      },
+      {
+        "code": 5,
+        "name": "Magneto"
+      }
+    ],
     "features": {
       "knob": [],
       "debounce": false,
@@ -63492,6 +63762,323 @@
       "magneticSwitches": false,
       "screen": false,
       "sideLight": true
+    }
+  },
+  {
+    "id": 4485,
+    "name": "ry5088_sg9077_3m_8k_8k",
+    "displayName": "SG9077",
+    "company": "rongyuan",
+    "vendor": "rongyuan",
+    "vendorId": 12625,
+    "productId": 20528,
+    "internalName": "ry5088_sg9077_3m_8k_8k",
+    "keyLayout": "Common104_GV10M",
+    "lightLayout": "K",
+    "sideLightLayout": "H",
+    "profiles": 2,
+    "magnetic": true,
+    "family": "unknown",
+    "screen": {
+      "w": 320,
+      "h": 172,
+      "mode": "16",
+      "layers": 5,
+      "readOnly": true
+    },
+    "travel": null,
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 0,
+        "name": "Outemu"
+      },
+      {
+        "code": 1,
+        "name": "Magnetic Jade"
+      },
+      {
+        "code": 2,
+        "name": "Magnetic Jade Pro"
+      },
+      {
+        "code": 3,
+        "name": "Magnetic Jade Gaming"
+      },
+      {
+        "code": 4,
+        "name": "Heavenly King"
+      },
+      {
+        "code": 5,
+        "name": "Magneto"
+      }
+    ],
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "AudioVolumeMute",
+        "AudioVolumeUp"
+      ],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": true,
+      "screen": true,
+      "sideLight": true
+    }
+  },
+  {
+    "id": 4494,
+    "name": "ry5088_jc_gk8640gw_c_3m_8k_8k",
+    "displayName": "VGN Neon75 Turbo",
+    "company": "VGN",
+    "vendor": "VGN",
+    "vendorId": 14621,
+    "productId": 8227,
+    "internalName": "ry5088_jc_gk8640gw_c_3m_8k_8k",
+    "keyLayout": "Common82_GK8640GW",
+    "lightLayout": "K",
+    "sideLightLayout": "ei",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "unknown",
+    "screen": null,
+    "travel": {
+      "travel": {
+        "min": 0.1,
+        "max": 3.3,
+        "step": 0.005,
+        "default": 2
+      }
+    },
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 122,
+        "name": "Tianba AIR Axis"
+      },
+      {
+        "code": 44,
+        "name": "精灵王轴"
+      },
+      {
+        "code": 5,
+        "name": "Magneto"
+      },
+      {
+        "code": 2,
+        "name": "Magnetic Jade Pro"
+      },
+      {
+        "code": 0,
+        "name": "Outemu"
+      },
+      {
+        "code": 1,
+        "name": "Magnetic Jade"
+      }
+    ],
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "AudioVolumeMute",
+        "AudioVolumeUp"
+      ],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": true
+    }
+  },
+  {
+    "id": 4505,
+    "name": "ry5088_lux75_dm_8k",
+    "displayName": "LUX75 HE",
+    "company": "akko",
+    "vendor": "akko",
+    "vendorId": 14574,
+    "productId": 64,
+    "internalName": "ry5088_lux75_dm_8k",
+    "keyLayout": "Common82_lux75",
+    "lightLayout": "akko_20261206_fe",
+    "sideLightLayout": "akko_20261206_Ys",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "unknown",
+    "screen": {
+      "w": 128,
+      "h": 128,
+      "mode": "16",
+      "layers": 5,
+      "readOnly": true
+    },
+    "travel": {
+      "travel": {
+        "min": 0.1,
+        "max": 3.3,
+        "step": 0.005,
+        "default": 2
+      }
+    },
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 168,
+        "name": "Octagonal Magnetic Switch"
+      },
+      {
+        "code": 0,
+        "name": "Prism"
+      },
+      {
+        "code": 118,
+        "name": "White Deer Switch"
+      }
+    ],
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": true,
+      "screen": true,
+      "sideLight": true
+    }
+  },
+  {
+    "id": 4518,
+    "name": "ry5088_fl_k232_e_1m_8k_8k",
+    "displayName": "HK560",
+    "company": "Hawkgaming",
+    "vendor": "Hawkgaming",
+    "vendorId": 14505,
+    "productId": 35,
+    "internalName": "ry5088_fl_k232_e_1m_8k_8k",
+    "keyLayout": "Common82_K232_uk",
+    "lightLayout": "K",
+    "sideLightLayout": "",
+    "profiles": 3,
+    "magnetic": true,
+    "family": "unknown",
+    "screen": null,
+    "travel": {
+      "travel": {
+        "min": 0.1,
+        "max": 3.3,
+        "step": 0.005,
+        "default": null
+      },
+      "firePress": {
+        "min": 0.005,
+        "max": 2,
+        "step": 0.005,
+        "default": null
+      },
+      "fireLift": {
+        "min": 0.005,
+        "max": 2,
+        "step": 0.005,
+        "default": null
+      },
+      "deadzone": {
+        "min": 0,
+        "max": 1,
+        "step": 0.005,
+        "default": 0.3
+      }
+    },
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 107,
+        "name": "Cloud Cyan Switch"
+      },
+      {
+        "code": 1,
+        "name": "Magnetic Jade"
+      },
+      {
+        "code": 2,
+        "name": "Magnetic Jade Pro"
+      },
+      {
+        "code": 3,
+        "name": "Magnetic Jade Gaming"
+      },
+      {
+        "code": 4,
+        "name": "Heavenly King"
+      },
+      {
+        "code": 5,
+        "name": "Magneto"
+      }
+    ],
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "id": 4521,
+    "name": "ry5088_sg9027_us_ry1049es",
+    "displayName": "TIGO Muninn",
+    "company": "NOSHUB",
+    "vendor": "NOSHUB",
+    "vendorId": 12625,
+    "productId": 20521,
+    "internalName": "ry5088_sg9027_us_ry1049es",
+    "keyLayout": "Common68_K80X68",
+    "lightLayout": "K",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "unknown",
+    "screen": null,
+    "travel": null,
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 0,
+        "name": "Outemu"
+      },
+      {
+        "code": 1,
+        "name": "Magnetic Jade"
+      },
+      {
+        "code": 2,
+        "name": "Magnetic Jade Pro"
+      },
+      {
+        "code": 3,
+        "name": "Magnetic Jade Gaming"
+      },
+      {
+        "code": 4,
+        "name": "Heavenly King"
+      },
+      {
+        "code": 5,
+        "name": "Magneto"
+      }
+    ],
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
     }
   }
 ]

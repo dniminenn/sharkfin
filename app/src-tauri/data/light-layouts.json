@@ -2262,5 +2262,289 @@
     "rgb": true
    }
   ]
+ },
+ "akko_20261206_Rn": {
+  "rgb": true,
+  "brightnessMax": 4,
+  "effects": [
+   {
+    "mode": 1,
+    "speedMax": 0,
+    "rgb": true
+   },
+   {
+    "mode": 18,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 2,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 5,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 8,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 7,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     "Zigzag",
+     "Spiral"
+    ]
+   },
+   {
+    "mode": 6,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 3,
+    "speedMax": 4
+   },
+   {
+    "mode": 4,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     null,
+     null,
+     "Down",
+     "Up"
+    ]
+   },
+   {
+    "mode": 24,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     "Right",
+     "Left"
+    ]
+   },
+   {
+    "mode": 11,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     "Outward",
+     "Inward"
+    ]
+   },
+   {
+    "mode": 15,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     "CCW",
+     "CW"
+    ]
+   },
+   {
+    "mode": 12,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 23,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 10,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 17,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 16,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 19,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 9,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 14,
+    "speedMax": 4,
+    "rgb": true
+   }
+  ]
+ },
+ "akko_20261206_fe": {
+  "rgb": true,
+  "brightnessMax": 4,
+  "effects": [
+   {
+    "mode": 1,
+    "speedMax": 0,
+    "rgb": true
+   },
+   {
+    "mode": 2,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 18,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 5,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 23,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 17,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 9,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 7,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     "Zigzag",
+     "Spiral"
+    ]
+   },
+   {
+    "mode": 3,
+    "speedMax": 4
+   },
+   {
+    "mode": 4,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     null,
+     null,
+     "Down",
+     "Up"
+    ]
+   },
+   {
+    "mode": 6,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 8,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 10,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 11,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     "Outward",
+     "Inward"
+    ]
+   },
+   {
+    "mode": 12,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 14,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 15,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     "CCW",
+     "CW"
+    ]
+   },
+   {
+    "mode": 16,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 19,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 24,
+    "speedMax": 4,
+    "rgb": true,
+    "options": [
+     "Right",
+     "Left"
+    ]
+   }
+  ]
+ },
+ "akko_20261206_Ys": {
+  "rgb": true,
+  "brightnessMax": 4,
+  "effects": [
+   {
+    "mode": 4,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 7,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 1,
+    "speedMax": 0,
+    "rgb": true
+   },
+   {
+    "mode": 2,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 3,
+    "speedMax": 4
+   }
+  ]
  }
 }
