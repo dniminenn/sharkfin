@@ -1235,6 +1235,35 @@ Stay in app mode. Bit7 on the command reports, no checksum on the data.
 | Bootloader is kept | The host never sends the file prefix above. A board that can still enter boot can be written again. The 1724 write base is `0x01010200`, which is not either skip. |
 | `0x30` | Display-chip boot, not USB boot. |
 
+### Standalone updater resources
+
+`tools/decode_upgrade.py` extracts the padded resources shipped with the
+[TK75 US TMR 6.3 updater](https://cdn.shopify.com/s/files/1/0589/2508/8957/files/TK75_US_TMR_6.3.zip?v=1780562412).
+It does not run the updater or communicate with hardware. The archive
+labels this package ID3590, USB V404H, LCD V102, flash V100.
+
+| Evidence | Value |
+|---|---|
+| Archive SHA-256 | `6155340582b2e85a1d2e960024c74c00a13aae5fae40c1f6843aa39f2a65a3b8` |
+| `ry_upgrade.exe` SHA-256 | `bdc3f78e1ee55526339f07a8ad5a9c3161df1136030d1e702e44d534d0418bc0` |
+| Resource selection | Function `0x0076A100`: x1 USB, x5 OLED, x7 flash |
+| Resource decoding | Function `0x00769540`: retain first byte, remove next 202 bytes; retain last byte, remove preceding 202 bytes; inflate raw DEFLATE |
+| Identity checks | `tool_config.json` sets `unlimited` and `unlimited_boot`, ID -1 and no version check |
+
+| Resource | Decoded bytes | Decoded SHA-256 |
+|---|---:|---|
+| x1 | 136128 | `3d86ae77ff93b5c260e3601b02e92128a0e3c808b4316537908fd0e10ddb2b9f` |
+| x5 | 349260 | `41a5aac48098e9a7ef14844c228bccfd4e86888ac256f3af47540771b66a918e` |
+| x7 | 36812 | `18fcfbd699066e0a93a713d04a94d5ceb2cdebdbc0f3f242f51200afc5ae82f0` |
+
+These are vendor payloads, not hardware readbacks. The package does not
+establish a safe transition from ID4226 firmware to ID3590.
+
+```sh
+python3 tools/decode_upgrade.py /path/to/resources/x1 /tmp/tk75-keyboard.bin
+python3 -m unittest discover -s tools -p 'test_decode_upgrade.py'
+```
+
 ## Battery
 
 No command on the keyboard's own collection. Over 2.4 GHz the receiver's

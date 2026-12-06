@@ -59,6 +59,9 @@ jobs:
       - name: Layout and registry lint
         run: python3 tools/lint_layouts.py
 
+      - name: Updater resource parser
+        run: python3 -m unittest discover -s tools -p 'test_decode_upgrade.py'
+
       - name: Frontend typecheck & build
         working-directory: app
         run: |
