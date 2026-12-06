@@ -1,5 +1,15 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.2
+
+- Remember the last switch settings sent from this app on older magnetic keyboards that cannot read them back. Settings changed elsewhere are not reflected in this history.
+- Correct magnetic switch support and initial values for the Akko MOD007PC-CX, using its firmware.
+- Add the confirmed Siukie PL108W picture and recognise the reported Attack Shark K75 RGB and 940v3 revisions. The latter two still need Setup to confirm their pictures and allow changes.
+- Add nine boards from the latest vendor catalogues, bringing the registry to 1523 boards.
+- Record the Darmoshark K8's 128 × 128 display and five image slots. Its driver supplies the packet format; image uploads remain blocked pending firmware or hardware verification.
+- Wait 100 ms after a display accepts an image transfer before sending its first page.
+- Add an offline tool to extract the keyboard, display and flash payloads from the TK75 TMR vendor update package.
+
 ## What changed in 0.13.1
 
 - Add the Akko 5108B Plus Nordic picture, including ISO keys, calculator, mute and volume. The owner's new report confirms that 0.13.0 fixed its connection. Setup is still required before changes.
