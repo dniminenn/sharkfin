@@ -24,6 +24,7 @@ import { t } from "@/lib/i18n";
 import { GROUPS, entryLabel } from "@/lib/hid-usages";
 import { decodeDks, encodeDks, type DksAction } from "@/lib/dks";
 import { useBoardLayout, type LayoutKey } from "@/lib/layout-loader";
+import { loadSwitchHistory, saveSwitchHistory, switchHistoryKey } from "@/lib/switch-history";
 import { useBoardProfile } from "@/lib/use-profile";
 import KeyboardView from "@/components/KeyboardView";
 import Waiting from "@/components/Waiting";
@@ -442,17 +443,20 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
   // or every edit in progress is thrown away.
   const board = device ? `${device.spec.id}:${device.path}` : null;
 
+  const historyKey = device ? switchHistoryKey(device, profile) : null;
+
   const load = useCallback(async () => {
     if (!board || access === "none") {
       setSettings(null);
       return;
     }
     try {
+      const sent = new Map((global && historyKey ? loadSwitchHistory(historyKey) : []).map((k) => [k.slot, k]));
       const s: SwitchSettings = global
         ? {
             format: "yc500",
             unitMm: 0.1,
-            keys: Array.from({ length: YC500_SLOTS }, (_, i) => yc500Default(i)),
+            keys: Array.from({ length: YC500_SLOTS }, (_, i) => sent.get(i) ?? yc500Default(i)),
           }
         : await getSwitches();
       setSettings(s);
@@ -464,7 +468,7 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
     } catch (e) {
       toast.error(t("Could not read switch settings: {e}", { e: String(e) }));
     }
-  }, [board, access, global]);
+  }, [board, access, global, historyKey]);
 
   const loadLayers = useCallback(async () => {
     if (!board || access === "none") {
@@ -664,6 +668,9 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
     for (const k of keys) next.set(k.slot, k);
     setSettings({ ...settings, keys: [...next.values()].sort((a, b) => a.slot - b.slot) });
     setPreset(3);
+    if (historyKey && !saveSwitchHistory(historyKey, keys)) {
+      toast.error(t("Settings were written, but this app could not remember them for next time."));
+    }
   };
 
   const applyAll = async () => {
@@ -792,7 +799,7 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
         {global && (
           <p className="mt-1 text-sm text-muted-foreground">
             {t(
-              "This board's firmware takes switch settings but cannot report them. The values shown are its defaults until you write.",
+              "This board cannot report switch settings. Values shown are the last sent from this app for this profile, or defaults for keys you have not written. Changes made elsewhere are not shown.",
             )}
           </p>
         )}

@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: JR Lanteigne <root@dnim.dev>
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { clearSwitchHistory } from "@/lib/switch-history";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
@@ -235,6 +236,7 @@ export default function DevicePage({
   const doReset = async () => {
     try {
       await factoryReset();
+      if (device) clearSwitchHistory(device.spec.id);
       toast.success(t("Factory reset sent. The board reboots its settings."));
       setS(null);
       setTimeout(load, 4500);
