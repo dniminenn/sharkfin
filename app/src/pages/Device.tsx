@@ -56,6 +56,8 @@ const DEEP_MIN = 600;
 function drawRules(
   spec: DeviceSpec,
 ): { maxFrame: number; maxDim: number; mode24: boolean } | null {
+  if (spec.family === "yc500" && spec.id === 1195)
+    return { maxFrame: 240 * 240 * 2, maxDim: 255, mode24: false };
   if (spec.family === "yc500")
     return { maxFrame: 65535, maxDim: 255, mode24: true };
   if (spec.family !== "gen2") return null;

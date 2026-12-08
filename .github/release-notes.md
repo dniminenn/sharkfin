@@ -1,5 +1,13 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.3
+
+- Add FEKER IK75 PRO device 333, including its tested whole-layer remapping and edge lighting.
+- Add FEKER K75 device 1195, its key picture and 240 × 240 display image uploads. Its firmware supports the larger frames this display needs.
+- Add EPOMAKER Shadow-X device 938, its confirmed keymap and 96 × 160 display image uploads.
+- Stop showing saved Custom actuation values while Comfort, Sensitive or Gaming is selected on older magnetic boards, including the Darmoshark K85.
+- Extract embedded firmware from the K75 vendor updaters and document the separate TK75 ID4226 package supplied in issue #141.
+
 ## What changed in 0.13.2
 
 - Remember the last switch settings sent from this app on older magnetic keyboards that cannot read them back. Settings changed elsewhere are not reflected in this history.

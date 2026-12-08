@@ -670,3 +670,23 @@ fn k8_packets_match_the_supplied_drivers_executed_builders() {
         assert_eq!(hex(pages.last().unwrap()), v["last"]["hex"]);
     }
 }
+
+#[test]
+fn k75_full_frame_survives_length_and_page_boundaries() {
+    let data: Vec<u8> = (0..115200).map(|i| (i * 37 + 11) as u8).collect();
+    let announce = screen_announce_packet(0xA5, 0, 1, 0, 115200, (0, 0, 240, 240), 0);
+    // K75 V110 0x23B72 reads these four bytes, not adjacent u32 bytes.
+    assert_eq!(
+        [announce[4], announce[5], announce[16], announce[17]],
+        [0, 0xC2, 1, 0]
+    );
+    let pages = screen_page_packets(0x25, 0, 1, 0, &data);
+    assert_eq!(pages.len(), 2058);
+    assert_eq!(pages.last().unwrap()[6], 8);
+    let mut received = Vec::new();
+    for (index, packet) in pages.iter().enumerate() {
+        assert_eq!(u16::from_le_bytes([packet[4], packet[5]]) as usize, index);
+        received.extend_from_slice(&packet[8..8 + usize::from(packet[6])]);
+    }
+    assert_eq!(received, data);
+}

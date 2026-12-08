@@ -53,3 +53,10 @@ describe("display without recorded dimensions", () => {
     expect(contains(page, (p) => p.title === "Display")).toBe(false);
   });
 });
+
+  it.each([1195, 938])("offers firmware-evidenced image uploads for board %i", (id) => {
+    const page = DevicePage({ device: {
+      spec: devices.find((d) => d.id === id)!, path: "test", deviceId: id, link: "cable",
+    } as unknown as ConnectedDevice });
+    expect(contains(page, (p) => p.type === "file")).toBe(true);
+  });

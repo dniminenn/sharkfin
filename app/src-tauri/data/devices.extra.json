@@ -15548,5 +15548,106 @@
       "screen": false,
       "sideLight": false
     }
+  },
+  {
+    "_why": "Issue #149: a separate IK75 PRO revision, absent from the current catalogues.",
+    "_evidence": "2026-12-07: https://github.com/dniminenn/sharkfin/issues/149. Owner reports id 333 on 3151:4003. The read sweep identifies yc500 despite the legacy yc200 vendor name. Local82_Feker_IK75_Pro matches 85/85; picture confirmed and 6/6 keys pressed. Caps to Esc at slot 3 was written through the whole-layer path, read back, felt and undone. Four profiles switched and read back. Rainbow flag 8, static lighting and edge lighting confirmed. Debounce 0x91 and sleep 0x92 return the same fields as id 762.",
+    "_unknown": "The firmware channel has no record for 333. No display.",
+    "id": 333,
+    "name": "yc200_feker_ik75",
+    "displayName": "IK75 PRO",
+    "company": "FEKER",
+    "vendor": "FEKER",
+    "vendorId": 12625,
+    "productId": 16387,
+    "internalName": "yc200_feker_ik75",
+    "keyLayout": "Local82_Feker_IK75_Pro",
+    "lightLayout": "",
+    "sideLightLayout": "owner",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "MediaPlayPause",
+        "AudioVolumeUp"
+      ],
+      "debounce": true,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": true
+    },
+    "bulkKeymap": true
+  },
+  {
+    "id": 938,
+    "name": "yc500_shadowX_soc",
+    "displayName": "Shadow-X",
+    "company": "EPOMAKER",
+    "vendor": "EPOMAKER",
+    "vendorId": 12625,
+    "productId": 16405,
+    "internalName": "yc500_shadowX_soc",
+    "keyLayout": "Local70_Epomaker_ShadowX",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "screen": {
+      "w": 96,
+      "h": 160,
+      "mode": "16",
+      "layers": 5
+    },
+    "features": {
+      "knob": [],
+      "debounce": true,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": true,
+      "sideLight": false
+    },
+    "_evidence": "2026-12-07: owner report https://github.com/dniminenn/sharkfin/issues/151. USB identity, yc500 read sweep, photo and base keymap. Entire owner keymap matches its own firmware at 0x35158 in v108_oledv107. Owner confirmed single-key Caps to Esc round-trip, four profiles and rainbow flag 8. Screen 96x160 RGB565 from the vendor nc record; own firmware announce 0x229e4 and page handler 0x22a94."
+  },
+  {
+    "id": 1195,
+    "name": "yc500_fekerk75_soc",
+    "displayName": "K75",
+    "company": "FEKER",
+    "vendor": "FEKER",
+    "vendorId": 12625,
+    "productId": 16405,
+    "internalName": "yc500_fekerk75_soc",
+    "keyLayout": "Local83_Feker_K75",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "screen": {
+      "w": 240,
+      "h": 240,
+      "mode": "16",
+      "layers": 5
+    },
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "MediaPlayPause",
+        "AudioVolumeUp"
+      ],
+      "debounce": true,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": true,
+      "sideLight": false
+    },
+    "_evidence": "2026-12-07: owner report https://github.com/dniminenn/sharkfin/issues/150. USB identity, yc500 read sweep, photo and base keymap. Entire owner keymap matches its own firmware at 0x368c0 in official K75 YC3121 ID1195 V110. Vendor fc record specifies 240x240 RGB565. Own firmware announce 0x23b72 reads length as u32; page handler 0x23c94 streams through 4 KiB banks. Knob press maps Play/Pause, matching the owner matrix and vendor manual."
   }
 ]

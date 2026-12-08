@@ -362,7 +362,7 @@ impl SledParam {
 // it the block sits in RAM. docs/PROTOCOL.md, Magnetic switches.
 pub mod hall;
 // Displays. Registry mode picks the announce/page opcode pair (16 vs 24).
-// yc500 length is a u16; refuse frames past 65535 bytes. yc3123 (gen2,
+// Most yc500 lengths are u16; K75 V110 reads u32. yc3123 (gen2,
 // internalName prefix) reads length as u32; `registry::screen_draw` has the
 // split. Do not send the flash erase (yc500 0x2C, gen2 0xAC). One frame,
 // currently showing. docs/PROTOCOL.md, Displays.

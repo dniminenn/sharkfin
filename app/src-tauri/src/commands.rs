@@ -1069,7 +1069,7 @@ pub fn write_screen_image(
         return Err("this display is larger than sharkfin can address on this board".into());
     }
     let data = crate::protocol::screen_pixels(&rgb, screen.w, screen.h, &screen.mode)?;
-    // The frame limit is per lineage: yc500 and ry5088 images read the
+    // The frame limit is firmware-specific: most yc500 and ry5088 images read the
     // length as a u16 and nothing wider, yc3123 images read a u32. A frame
     // past what the firmware can count would truncate silently, so it is
     // refused instead.

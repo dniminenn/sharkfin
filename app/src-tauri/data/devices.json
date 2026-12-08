@@ -64155,5 +64155,101 @@
       "screen": false,
       "sideLight": false
     }
+  },
+  {
+    "id": 333,
+    "name": "yc200_feker_ik75",
+    "displayName": "IK75 PRO",
+    "company": "FEKER",
+    "vendor": "FEKER",
+    "vendorId": 12625,
+    "productId": 16387,
+    "internalName": "yc200_feker_ik75",
+    "keyLayout": "Local82_Feker_IK75_Pro",
+    "lightLayout": "",
+    "sideLightLayout": "owner",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "MediaPlayPause",
+        "AudioVolumeUp"
+      ],
+      "debounce": true,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": true
+    },
+    "bulkKeymap": true
+  },
+  {
+    "id": 938,
+    "name": "yc500_shadowX_soc",
+    "displayName": "Shadow-X",
+    "company": "EPOMAKER",
+    "vendor": "EPOMAKER",
+    "vendorId": 12625,
+    "productId": 16405,
+    "internalName": "yc500_shadowX_soc",
+    "keyLayout": "Local70_Epomaker_ShadowX",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "screen": {
+      "w": 96,
+      "h": 160,
+      "mode": "16",
+      "layers": 5
+    },
+    "features": {
+      "knob": [],
+      "debounce": true,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": true,
+      "sideLight": false
+    }
+  },
+  {
+    "id": 1195,
+    "name": "yc500_fekerk75_soc",
+    "displayName": "K75",
+    "company": "FEKER",
+    "vendor": "FEKER",
+    "vendorId": 12625,
+    "productId": 16405,
+    "internalName": "yc500_fekerk75_soc",
+    "keyLayout": "Local83_Feker_K75",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "screen": {
+      "w": 240,
+      "h": 240,
+      "mode": "16",
+      "layers": 5
+    },
+    "features": {
+      "knob": [
+        "AudioVolumeDown",
+        "MediaPlayPause",
+        "AudioVolumeUp"
+      ],
+      "debounce": true,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": true,
+      "sideLight": false
+    }
   }
 ]

@@ -990,8 +990,8 @@ the pair.
 - Bytes 12 to 18 are never read, in either image: the box exists only as
   its low bytes, the length only as its u16, and the `layer` byte is
   ignored. A frame past 65535 bytes does not fit that field.
-- The u16 is a yc3121 trait. Device 1996 (`v113_oledv102`) reads the
-  announce the same way. yc3123 reads a u32; see below.
+- Device 1996 (`v113_oledv102`) also reads a u16. This is not universal
+  across yc3121: K75 V110 reads a u32; see December 2026 board reports.
 - The announce erases nothing. It resets counters.
 - Page handlers check `[1]` against the announced frame and count bytes
   against the announced length. A disagreeing page is dropped.
@@ -1282,3 +1282,60 @@ status reply carries it, byte 1. See Transport. **[HW]**
   on a boot PID. `0x7F` belongs in app mode, and only with the trailer.
 - **Shared opcode is not shared payload.** USERPIC and FN are the
   examples. Sending the yc500 header on gen2 is a live write.
+
+## December 2026 board reports
+
+### K75 and Shadow-X display evidence [FW]
+
+| Board | Source | Announce | Pages |
+|---|---|---|---|
+| FEKER K75, 1195 | [Official K75 upgrade bundle](https://www.fekergaming.com/download/k75/), YC3121 V110 | `0x23B72` | `0x23C94` |
+| EPOMAKER Shadow-X, 938 | OTA `938_v108_oledv107`, `firmwareFile.bin` | `0x229E4` | `0x22A94` |
+
+Addresses are raw-image offsets. Both dispatch `0xA5` and `0x25`.
+Shadow-X reads a u16 length; its 96×160 RGB565 frame fits.
+K75 reads bytes 4, 5, 16 and 17 as a u32 and stores the result at
+state offset 8. Its page handler uses a u16 page index, 56-byte pages,
+and ten rotating 4 KiB buffers. The 240×240 frame is 115200 bytes.
+The larger upload limit applies only to device 1195, not its siblings.
+These paths send still pictures. Animated GIF uploads are not implemented.
+
+The owner keymaps match their firmware at `0x368C0` (K75) and
+`0x35158` (Shadow-X). The K75 knob press is consumer usage `0xCD`,
+Play/Pause. The Shadow-X selector has no keymap slots; the generic
+picture's volume controls and Page Up are omitted.
+
+`tools/decode_upgrade.py --embedded` extracts the K75 updaters without
+running them. Each PE32 file has three identical ARM payloads. Their
+pointer and length come from the updater's copy calls.
+
+| Payload | Bytes | First PE file offset | SHA-256 |
+|---|---:|---|---|
+| Keyboard V110 | 282912 | `0xF76B22` | `223ef7a912785b6ac5e3562852b368149e0bbdf2d780aa8cf1a42ea6db51e3ac` |
+| Display V109 | 341972 | `0xF76B22` | `315e3476c361d8c74c27b8379426b691312b1fbfac72f580bba2d6897e904ba2` |
+
+### TK75 ID4226 attachment [FW]
+
+[Issue #141's ID4226 package](https://github.com/user-attachments/files/35997441/ID4226_RY5088_JK_TK75-V6-US-A_V400H_LCD_V100_FLASH_V100_UP_2.zip)
+has archive SHA-256
+`580d858b371493813d9987a5cfbe0b6282e06ab2d8b08e500c42b862294e0634`.
+The same padded-resource decoder extracts all three payloads.
+
+| Resource | Bytes | SHA-256 |
+|---|---:|---|
+| x1 keyboard | 136172 | `8a6368eaced57d727006634fc3e72e4d678dddf795d3743da1fe2adea54b4bf7` |
+| x5 display | 349268 | `b33917f6917fa03a13e64006cce12d39b958a73b3bd3287528f665f9aec2cc56` |
+| x7 flash | 36812 | `18fcfbd699066e0a93a713d04a94d5ceb2cdebdbc0f3f242f51200afc5ae82f0` |
+
+The dated readme (2026-08-12) says ID4226 branches from ID3590 V404H,
+replaces automatic OS detection with holding Fn+A for three seconds,
+and defaults to Windows. It does not describe V404 without H or V405.
+The flash payload is byte-identical to the public ID3590 package.
+The keyboard and display payloads differ.
+
+In the ID4226 display image, glyph renderer `0x12394` adds a store of
+1 to RAM `0x2A183` at `0x1242E..0x12432`, after updating the pixel buffer.
+That store is absent from the public ID3590 image's corresponding routine.
+This is a rendering change, not evidence that the reported green pixels
+are fixed on hardware. The attachment does not establish safe cross-ID
+flashing. OTA returned no record for ID4226 on 2026-12-07.

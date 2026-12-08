@@ -278,7 +278,7 @@ impl DeviceSpec {
     ///
     /// Three lineages qualify (docs/PROTOCOL.md, "Screens"):
     ///
-    /// - The yc500 family. Its images read the frame length as a u16 and
+    /// - The yc500 family, except K75 V110. These images read length as u16 and
     ///   never the high bytes, so frames past 65535 bytes are refused.
     ///   Modes 16 and 24 each have a firmware image behind them.
     /// - yc3123-lineage gen2 boards, named by the `internalName` prefix.
@@ -299,6 +299,12 @@ impl DeviceSpec {
             return None;
         }
         match self.family.as_str() {
+            // K75 V110 reads the high length bytes and streams 4 KiB banks.
+            "yc500" if self.id == 1195 => Some(ScreenDrawRules {
+                max_frame: 240 * 240 * 2,
+                max_dim: 255,
+                mode24: false,
+            }),
             "yc500" => Some(ScreenDrawRules {
                 max_frame: usize::from(u16::MAX),
                 max_dim: 255,
@@ -651,6 +657,22 @@ mod tests {
     }
 
     #[test]
+    fn k75_wide_frames_are_device_specific() {
+        let k75 = by_id(1195).unwrap();
+        let rules = k75.screen_draw().unwrap();
+        assert_eq!(rules.max_frame, 115200);
+        assert_eq!(rules.max_dim, 255);
+        assert!(!rules.mode24);
+        let mut other = k75.clone();
+        other.id = 1196;
+        assert_eq!(other.screen_draw().unwrap().max_frame, 65535);
+        other.family = "unknown".into();
+        assert!(other.screen_draw().is_none());
+        assert!(by_id(333).unwrap().bulk_keymap);
+        assert_eq!(by_id(938).unwrap().screen.unwrap().w, 96);
+    }
+
+    #[test]
     fn screen_draw_follows_the_lineage() {
         let rt85 = by_id(2895).expect("RT85 present");
         assert_eq!(rt85.family, "gen2");
@@ -789,6 +811,14 @@ mod tests {
     #[test]
     fn local_layouts_stay_local() {
         static LOCAL: &[(&str, &str)] = &[
+            (
+                "Local70_Epomaker_ShadowX",
+                include_str!("../../src/lib/layouts/vendor/Local70_Epomaker_ShadowX.json"),
+            ),
+            (
+                "Local83_Feker_K75",
+                include_str!("../../src/lib/layouts/vendor/Local83_Feker_K75.json"),
+            ),
             (
                 "Local108_Siukie_PL108W",
                 include_str!("../../src/lib/layouts/vendor/Local108_Siukie_PL108W.json"),

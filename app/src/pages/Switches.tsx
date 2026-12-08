@@ -622,6 +622,7 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
   }
 
   const writable = canWriteSwitches(device);
+  const customActive = settings.format !== "yc500" || preset === 3;
   const models = device.spec.switchTypes ?? [];
   const unit = settings.unitMm;
   const decimals = unit >= 0.1 ? 1 : unit >= 0.01 ? 2 : 3;
@@ -797,7 +798,7 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
             )}
           </p>
         )}
-        {global && (
+        {global && customActive && (
           <p className="mt-1 text-sm text-muted-foreground">
             {t(
               "This board cannot report switch settings. Values shown are the last sent from this app for this profile, or defaults for keys you have not written. Changes made elsewhere are not shown.",
@@ -826,7 +827,7 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
             </SelectContent>
           </Select>
           <span className="text-xs text-muted-foreground">
-            {t("The built-in presets ignore the per-key values. Writing a key switches the board to Custom.")}
+            {t("Built-in presets use their own switch settings. Select Custom to view and edit per-key values.")}
           </span>
         </div>
       )}
@@ -841,12 +842,13 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
         layout={layout}
         selected={selected?.matrixIndex ?? null}
         entries={new Map()}
-        modified={new Set(settings.keys.filter((k) => k.kind !== KIND_PLAIN).map((k) => k.slot))}
+        modified={new Set(customActive ? settings.keys.filter((k) => k.kind !== KIND_PLAIN).map((k) => k.slot) : [])}
         depth={depthMap}
         labelFor={(k) => {
           if (live && depth && k.matrixIndex !== null && depth[k.matrixIndex] > 0) {
             return (depth[k.matrixIndex] * unit).toFixed(decimals);
           }
+          if (!customActive) return k.text ?? k.code;
           const s = k.matrixIndex === null ? undefined : bySlot.get(k.matrixIndex);
           if (!s) return k.text ?? k.code;
           const kind = KINDS.find((x) => x.value === s.kind);
@@ -859,7 +861,9 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
       <p className="text-center text-xs text-muted-foreground">
         {live
           ? t("Press keys: each cap shows how far it is pressed, in millimetres.")
-          : t(
+          : !customActive
+            ? t("Preset actuation points are not reported by this board. Select Custom to edit per-key settings.")
+            : t(
               "Each key shows its actuation point, or its kind when it is not a plain key. Click a key to edit it alone.",
             )}
       </p>
@@ -888,7 +892,7 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {draftAll && (
+        {customActive && draftAll && (
           <Section title={t("All keys")} hint={t("Written to every key at once. Keys with a kind keep it.")}>
             <div className="space-y-4">
               {models.length > 0 && (
@@ -904,7 +908,7 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
             </div>
           </Section>
         )}
-        {draftKey && selected && (
+        {customActive && draftKey && selected && (
           <Section title={<span className="font-mono">{selected.text ?? selected.code}</span>}>
             <div className="space-y-4">
               {models.length > 0 && (
