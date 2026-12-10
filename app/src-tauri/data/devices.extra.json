@@ -15649,5 +15649,13 @@
       "sideLight": false
     },
     "_evidence": "2026-12-07: owner report https://github.com/dniminenn/sharkfin/issues/150. USB identity, yc500 read sweep, photo and base keymap. Entire owner keymap matches its own firmware at 0x368c0 in official K75 YC3121 ID1195 V110. Vendor fc record specifies 240x240 RGB565. Own firmware announce 0x23b72 reads length as u32; page handler 0x23c94 streams through 4 KiB banks. Knob press maps Play/Pause, matching the owner matrix and vendor manual."
+  },
+  {
+    "_override": true,
+    "_evidence": "2026-12-08: owner report https://github.com/dniminenn/sharkfin/issues/152. USB 3151:4015, identify 909, yc500 0x89 keymap and all-FF 0x8A. Entire owner keymap matches its own v109 firmware at 0x32700. Owner drawing baked at 98/98 keys with no twin keys, six pressed keys. Caps to Esc remap read back, pressed and undone. Four profiles switched and read back. Static lighting tested, rainbow flag 8 confirmed. No edge lighting or magnetic switches.",
+    "id": 909,
+    "keyLayout": "Local98_RoyalAxe_Y98",
+    "profiles": 4,
+    "family": "yc500"
   }
 ]

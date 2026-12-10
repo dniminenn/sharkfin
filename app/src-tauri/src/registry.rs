@@ -844,6 +844,10 @@ mod tests {
                 include_str!("../../src/lib/layouts/vendor/Local98_1stPlayer_T98.json"),
             ),
             (
+                "Local98_RoyalAxe_Y98",
+                include_str!("../../src/lib/layouts/vendor/Local98_RoyalAxe_Y98.json"),
+            ),
+            (
                 "Local87_Akko_5087V5TMR",
                 include_str!("../../src/lib/layouts/vendor/Local87_Akko_5087V5TMR.json"),
             ),
