@@ -560,6 +560,9 @@ stream.
 Read `0x8B`: `[slot, page]`, pages 0..3, raw 64-byte replies. Read-back
 is faithful **[HW]**.
 
+An unused slot reads as zeros **[HW]**. Clearing a slot writes page 0 as
+zeros with the final-page flag.
+
 Bind with keymap slot value `[0x09, mode, index, 0]`.
 
 ## Per-key colour

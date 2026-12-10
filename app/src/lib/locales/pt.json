@@ -97,6 +97,7 @@
  "Looks right": "Está certo",
  "Loop": "Loop",
  "Lower reacts faster; raise it if a switch starts chattering.": "Valores menores reagem mais rápido; aumente se um switch começar a duplicar toques.",
+ "Macro {slot} cleared": "Macro {slot} apagada",
  "Macro {slot} moves the cursor {dir}. Now click a key.": "A macro {slot} move o cursor na direção {dir}. Agora clique em uma tecla.",
  "Macro {slot} sent": "Macro {slot} enviada",
  "Macros": "Macros",

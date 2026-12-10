@@ -97,6 +97,7 @@
  "Looks right": "沒問題",
  "Loop": "循環",
  "Lower reacts faster; raise it if a switch starts chattering.": "數值越小回應越快；如果某個軸出現連擊，就調大一點。",
+ "Macro {slot} cleared": "巨集 {slot} 已清除",
  "Macro {slot} moves the cursor {dir}. Now click a key.": "巨集 {slot} 會讓游標向{dir}移動。現在請點選一個按鍵。",
  "Macro {slot} sent": "巨集 {slot} 已傳送",
  "Macros": "巨集",
