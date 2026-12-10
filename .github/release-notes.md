@@ -1,5 +1,10 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.4
+
+- Add RoyalAxe Y98 device 909, its owner-confirmed key picture and four profiles.
+- Clear on the Macros page now erases the macro stored on the keyboard. It only emptied the list on screen, so the macro came back.
+
 ## What changed in 0.13.3
 
 - Add FEKER IK75 PRO device 333, including its tested whole-layer remapping and edge lighting.
