@@ -13,8 +13,8 @@ blank is a plain grid of key slots. All three work the same.
 | | count |
 |---|---:|
 | total | 1526 |
-| writable | 1321 |
-| drawn | 401 |
+| writable | 1322 |
+| drawn | 402 |
 | drawn after confirmation | 882 |
 
 | board | id | usb | family | write | draw |
@@ -1194,7 +1194,7 @@ blank is a plain grid of key slots. All three work the same.
 | ROYALAXE Y87 | 631 | 3151:4007 | unknown |  |  |
 | ROYALAXE Y87 | 850 | 3151:4015 | unknown |  |  |
 | ROYALAXE Y98 | 634 | 3151:4007 | unknown |  |  |
-| ROYALAXE Y98 | 909 | 3151:4015 | unknown |  |  |
+| ROYALAXE Y98 | 909 | 3151:4015 | yc500 | yes | yes |
 | ROYUAN Sky100Pro | 1951 | 3151:4015 | yc500 | yes |  |
 | RXSTORM RX980 | 671 | 3151:4010 | unknown |  |  |
 | SALPIDO SHOT209 | 2932 | 3151:502c | gen2 | yes | auto |
