@@ -141,7 +141,7 @@ npm run tauri build
 
 The browser build needs the wasm toolchain
 (`rustup target add wasm32-unknown-unknown`, plus
-[wasm-pack](https://rustwasm.github.io/wasm-pack/)):
+[wasm-pack](https://drager.github.io/wasm-pack/)):
 
 ```sh
 cd app

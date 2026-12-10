@@ -32,7 +32,7 @@ from `src-tauri` by path rather than copying them, so neither the wire
 format nor what a board is allowed to do can drift between the two builds.
 Only the state plumbing differs. It needs
 `rustup target add wasm32-unknown-unknown` and
-[wasm-pack](https://rustwasm.github.io/wasm-pack/).
+[wasm-pack](https://drager.github.io/wasm-pack/).
 
 With a keyboard plugged in, `app/src-tauri/examples/` has a few tools that
 talk to it directly. `smoke` checks it answers at all, `probe` shows which
