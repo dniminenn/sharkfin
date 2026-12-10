@@ -81,6 +81,8 @@ export default function MacrosPage({ device }: { device: ConnectedDevice | null 
   const [recording, setRecording] = useState(false);
   const [reading, setReading] = useState(false);
   const [busy, setBusy] = useState(false);
+  // Whether the slot on the keyboard holds a sequence.
+  const [stored, setStored] = useState(false);
   const [layer, setLayer] = useState<"base" | "fn">("base");
   const [dir, setDir] = useState<(typeof DIRECTIONS)[number][0]>("right");
   const [speed, setSpeed] = useState(5);
@@ -94,10 +96,12 @@ export default function MacrosPage({ device }: { device: ConnectedDevice | null 
     if (!connected) return;
     setEvents([]);
     setRepeat(1);
+    setStored(false);
     setReading(true);
     readMacro(slot)
       .then((m) => {
         setEvents(m.events);
+        setStored(m.events.length > 0);
         setRepeat(Math.max(1, m.repeat));
       })
       .catch((e) => toast.error(t("Failed to read macro: {error}", { error: String(e) })))
@@ -168,6 +172,7 @@ export default function MacrosPage({ device }: { device: ConnectedDevice | null 
     setBusy(true);
     try {
       await writeMacro(slot, { repeat: 1, events: next });
+      setStored(true);
       toast.success(t("Macro {slot} moves the cursor {dir}. Now click a key.", { slot: slot + 1, dir }));
     } catch (e) {
       toast.error(t("Send failed: {error}", { error: String(e) }));
@@ -183,7 +188,28 @@ export default function MacrosPage({ device }: { device: ConnectedDevice | null 
     setBusy(true);
     try {
       await writeMacro(slot, { repeat, events });
+      setStored(true);
       toast.success(t("Macro {slot} sent", { slot: slot + 1 }));
+    } catch (e) {
+      toast.error(t("Send failed: {error}", { error: String(e) }));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // An all-zero slot is how the keyboard stores an empty macro.
+  const clear = async () => {
+    if (!stored) {
+      setEvents([]);
+      return;
+    }
+    setBusy(true);
+    try {
+      await writeMacro(slot, { repeat: 0, events: [] });
+      setEvents([]);
+      setRepeat(1);
+      setStored(false);
+      toast.success(t("Macro {slot} cleared", { slot: slot + 1 }));
     } catch (e) {
       toast.error(t("Send failed: {error}", { error: String(e) }));
     } finally {
@@ -263,8 +289,8 @@ export default function MacrosPage({ device }: { device: ConnectedDevice | null 
             <Button
               size="sm"
               variant="ghost"
-              disabled={events.length === 0 || recording}
-              onClick={() => setEvents([])}
+              disabled={(events.length === 0 && !stored) || recording || busy}
+              onClick={clear}
             >
               <Trash2 className="mr-1 h-3.5 w-3.5" /> {t("Clear")}
             </Button>

@@ -384,6 +384,22 @@ fn macro_pages_minimum_one() {
 }
 
 #[test]
+fn cleared_macro_is_one_zero_page() {
+    let blob = Macro {
+        repeat: 0,
+        events: vec![],
+    }
+    .to_blob()
+    .unwrap();
+    assert_eq!(blob, [0u8; MACRO_BYTES]);
+    assert_eq!(macro_pages(&blob), 1);
+    let pkt = macro_write_packet(cmd::SET_MACRO, 3, 0, true, &blob);
+    assert_eq!(&pkt[..5], &[cmd::SET_MACRO, 3, 0, 56, 1]);
+    assert_eq!(&pkt[8..], &[0u8; 56]);
+    assert!(Macro::from_blob(&blob).events.is_empty());
+}
+
+#[test]
 fn macro_overflow_and_range_errors() {
     let too_long = Macro {
         repeat: 1,

@@ -97,6 +97,7 @@
  "Looks right": "没问题",
  "Loop": "循环",
  "Lower reacts faster; raise it if a switch starts chattering.": "数值越小响应越快；如果某个轴出现连击，就调大一点。",
+ "Macro {slot} cleared": "宏 {slot} 已清除",
  "Macro {slot} moves the cursor {dir}. Now click a key.": "宏 {slot} 会让光标向{dir}移动。现在请点击一个按键。",
  "Macro {slot} sent": "宏 {slot} 已发送",
  "Macros": "宏",

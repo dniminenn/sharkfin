@@ -97,6 +97,7 @@
  "Looks right": "Sudah cocok",
  "Loop": "Loop",
  "Lower reacts faster; raise it if a switch starts chattering.": "Nilai lebih rendah bereaksi lebih cepat; naikkan kalau ada switch yang mulai chattering.",
+ "Macro {slot} cleared": "Macro {slot} dihapus",
  "Macro {slot} moves the cursor {dir}. Now click a key.": "Macro {slot} menggerakkan kursor ke {dir}. Sekarang klik sebuah tombol.",
  "Macro {slot} sent": "Macro {slot} terkirim",
  "Macros": "Macro",
