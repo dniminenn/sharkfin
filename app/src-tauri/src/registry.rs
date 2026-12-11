@@ -55,6 +55,11 @@ pub struct DeviceSpec {
     /// board whose family is still unknown it waits for the family to settle.
     #[serde(default)]
     pub bulk_keymap: bool,
+    /// The owner set a switch, felt it, restored it and felt it again. An
+    /// explicit true in a hand-added record stands in for the lineage name
+    /// on a board the vendor tables do not carry.
+    #[serde(default)]
+    pub hall_round_trip: bool,
     /// Display size and pixel format. 128x128, 160x80, 240x135 and 320x172
     /// all ship; nothing may assume a default.
     #[serde(default)]
@@ -244,14 +249,16 @@ impl DeviceSpec {
     /// Whether they can be written: the lineages whose handler and save
     /// path were read out of their own images (ry5088 on gen2, three
     /// images; yc3121 on yc500, the ER75's 2.00 image). The other gen2
-    /// lineages share the family, not the evidence.
+    /// lineages share the family, not the evidence. A recorded round trip
+    /// on the board itself counts too.
     pub fn hall_writes(&self, revision: Option<u16>) -> bool {
         self.hall_reads(revision)
-            && match self.family.as_str() {
-                "gen2" => self.internal_name.starts_with("ry5088_"),
-                "yc500" => self.internal_name.starts_with("yc3121_"),
-                _ => false,
-            }
+            && (self.hall_round_trip
+                || match self.family.as_str() {
+                    "gen2" => self.internal_name.starts_with("ry5088_"),
+                    "yc500" => self.internal_name.starts_with("yc3121_"),
+                    _ => false,
+                })
     }
 
     /// Whether `code` is a switch model the vendor offers for this board.
@@ -584,6 +591,13 @@ mod tests {
             .find(|d| d.id == 2268)
             .expect("X65HE present");
         assert!(x65.hall_writes(None));
+        // No vendor name: the owner's recorded round trip (issue #158).
+        let shine = by_id(2744).expect("Shine60 2744 present");
+        assert!(!shine.internal_name.starts_with("ry5088_"));
+        assert!(shine.hall_writes(None));
+        let mut plain = shine.clone();
+        plain.hall_round_trip = false;
+        assert!(!plain.hall_writes(None));
     }
 
     /// The vendor's light table names every layout the registry uses, bar
@@ -830,6 +844,10 @@ mod tests {
             (
                 "Local100_Epomaker_RT100_Wired",
                 include_str!("../../src/lib/layouts/vendor/Local100_Epomaker_RT100_Wired.json"),
+            ),
+            (
+                "Local61_Veekos_Shine60",
+                include_str!("../../src/lib/layouts/vendor/Local61_Veekos_Shine60.json"),
             ),
             (
                 "Local81_Darmoshark_K8",

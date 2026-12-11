@@ -159,6 +159,7 @@ pub fn derive_spec(
         magnetic: false,
         family: family.into(),
         bulk_keymap: false,
+        hall_round_trip: false,
         screen: None,
         travel: None,
         switch_replaceable: false,

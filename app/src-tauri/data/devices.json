@@ -64251,5 +64251,64 @@
       "screen": true,
       "sideLight": false
     }
+  },
+  {
+    "id": 2744,
+    "name": "veekos_shine60_2744",
+    "displayName": "Shine60",
+    "company": "Veekos",
+    "vendor": "Veekos",
+    "vendorId": 12625,
+    "productId": 20521,
+    "internalName": "veekos_shine60_2744",
+    "keyLayout": "Local61_Veekos_Shine60",
+    "lightLayout": "B2",
+    "sideLightLayout": "H",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "gen2",
+    "screen": null,
+    "travel": null,
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 31,
+        "name": "Lightning"
+      },
+      {
+        "code": 0,
+        "name": "Shine"
+      },
+      {
+        "code": 1,
+        "name": "Magnetic Jade"
+      },
+      {
+        "code": 2,
+        "name": "Magnetic Jade Pro"
+      },
+      {
+        "code": 3,
+        "name": "Magnetic Jade Gaming"
+      },
+      {
+        "code": 4,
+        "name": "Heavenly King"
+      },
+      {
+        "code": 5,
+        "name": "Magneto"
+      }
+    ],
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": true
+    },
+    "hallRoundTrip": true
   }
 ]

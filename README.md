@@ -69,7 +69,8 @@ whole board, the per-key kinds: dynamic keystroke, mod-tap, toggle and
 snap, with the keys they act on, and on boards that take more than one
 switch model, which one is fitted. Written only on boards whose own firmware
 has been read for it, which is the ry5088 lineage and the yc3121 magnetic
-lineage from firmware 2.00 today, and shown read-only elsewhere. Older
+lineage from firmware 2.00 today, or whose owner reported a write felt and
+undone, and shown read-only elsewhere. Older
 yc3121 magnetic firmware takes settings but cannot report them; the page
 shows the last values sent from this app for that device and profile. Values
 changed elsewhere cannot be read back. By cable, the page can also show how far each key is pressed as

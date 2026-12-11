@@ -619,7 +619,7 @@ firmware.
 | columns | from every image | from firmware 2.00 (`0x80` reply `02 00`); 1.07 has no `0x65` or `0xE5` |
 | slots a column | 128 | 126 (21 rows of 6) |
 | travel columns | u16 little-endian; one count is 0.1 mm below firmware 3.00, 0.01 mm from 3.00, 0.005 mm from 5.00 **[JS]**. 3708 `v507` doubles 2268 `v309`'s scan constants and travel default **[FW]**; the TK75HE-V2 (`v5`) bottoms out near 810 counts **[HW]** | one byte, tenths, offset by one (below) |
-| write evidenced for | `ry5088_` lineage | `yc3121_` lineage |
+| write evidenced for | `ry5088_` lineage; 2744 Shine60 by owner round trip **[HW]** | `yc3121_` lineage |
 | profiles on the wire | as is | `profile * 4 + sublayer` (below) |
 
 Settings are columns, one per sub-op, indexed like the keymap.

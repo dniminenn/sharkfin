@@ -15657,5 +15657,67 @@
     "keyLayout": "Local98_RoyalAxe_Y98",
     "profiles": 4,
     "family": "yc500"
+  },
+  {
+    "_why": "Issue #158: a Shine60 revision absent from the vendor catalogues. The vendor's name for it is not known.",
+    "_evidence": "2026-12-10: https://github.com/dniminenn/sharkfin/issues/158. USB 3151:5029, identify 2744, gen2 0x8A keymap and opcode echo on 0x89. Common61_gk06 matches 61/61 with no twin keys; the photo shows a 61-key ANSI board with an edge strip. Caps to Esc at slot 3 read back, pressed and undone. Four profiles switched and read back. Rainbow flag 8 and static lighting tested. 0x88 answers with edge settings. 0x91 carries sleep timers. Space at slot 41 was set to 0.1 mm, felt, restored and felt again, which is the hall round trip. Light layouts, switch list and travel are copied from Shine60 2836 on the same USB id.",
+    "_unknown": "The firmware channel has no record for 2744.",
+    "id": 2744,
+    "name": "veekos_shine60_2744",
+    "displayName": "Shine60",
+    "company": "Veekos",
+    "vendor": "Veekos",
+    "vendorId": 12625,
+    "productId": 20521,
+    "internalName": "veekos_shine60_2744",
+    "keyLayout": "Local61_Veekos_Shine60",
+    "lightLayout": "B2",
+    "sideLightLayout": "H",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "gen2",
+    "screen": null,
+    "travel": null,
+    "switchReplaceable": true,
+    "switchTypes": [
+      {
+        "code": 31,
+        "name": "Lightning"
+      },
+      {
+        "code": 0,
+        "name": "Shine"
+      },
+      {
+        "code": 1,
+        "name": "Magnetic Jade"
+      },
+      {
+        "code": 2,
+        "name": "Magnetic Jade Pro"
+      },
+      {
+        "code": 3,
+        "name": "Magnetic Jade Gaming"
+      },
+      {
+        "code": 4,
+        "name": "Heavenly King"
+      },
+      {
+        "code": 5,
+        "name": "Magneto"
+      }
+    ],
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": true
+    },
+    "hallRoundTrip": true
   }
 ]
