@@ -920,14 +920,14 @@ LED matrices, not a panel). Nothing may assume a default size.
 
 ### Drawing, yc500 [FW]
 
-Device 1055 (Darmoshark K8) remains read-only for image uploads. The
+Device 1055 (Darmoshark K8) draws under the yc500 rules. The
 [K8 driver package](https://darmoshark.cn/uploads/DarmosharkK8.zip),
 `Darmoshark_setup_2.1.66(WIN20240723).exe`, identifies it as
 `yc500_k72_1_soc`. Its `otherSetting` record specifies 128×128, RGB565
-and five picture slots. This is geometry evidence only. The package
-contains no firmware, and the update service returned no firmware for
-1055 on 2026-12-06. `screen.readOnly` keeps the upload blocked after
-runtime family detection and owner consent.
+and five picture slots. The package contains no firmware, and the update
+service returned no firmware for 1055 on 2026-12-11. The evidence is the
+driver's own packets for this id and the RT100 image below, whose driver
+class shares the K8's display methods. **[JS]** **[FW]**
 
 ZIP SHA-256: `01ddd5f762262edf05c2c34145958bd0ce83dd5a47464e95e42ce62d1bf48554`.
 
@@ -945,8 +945,7 @@ Executing those K8 methods with a mocked transport gives:
 | timing | 100 ms after the ready reply, 1 ms between pages, 500 ms after upload |
 
 Both sharkfin transports retain the 100 ms post-ready pause and use a
-5 ms page gap. These mocked packets establish driver compatibility, not a
-K8 hardware round-trip or its firmware parser. The K8 upload gate remains.
+5 ms page gap. No K8 hardware round-trip is on file.
 
 `tools/k8-driver-probe.cjs` executes those methods with mocked I/O. The
 fixture in `protocol/fixtures/k8-driver.json` records the announce, first

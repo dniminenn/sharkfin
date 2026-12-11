@@ -13,7 +13,7 @@ blank is a plain grid of key slots. All three work the same.
 | | count |
 |---|---:|
 | total | 1527 |
-| writable | 1324 |
+| writable | 1325 |
 | drawn | 404 |
 | drawn after confirmation | 882 |
 
@@ -383,7 +383,7 @@ blank is a plain grid of key slots. All three work the same.
 | DARKALIEN R83 | 1638 | 3151:4015 | unknown |  |  |
 | DARKALIEN R83 | 3506 | 3151:5025 | gen2 | yes | auto |
 | DARKFORCE Fib(68) | 3055 | 3151:5030 | gen2 | yes | auto |
-| Darmoshark K8 | 1055 | 3151:4015 | unknown |  | yes |
+| Darmoshark K8 | 1055 | 3151:4015 | yc500 | yes | yes |
 | Darmoshark Top75 | 957 | 3151:4015 | yc500 | yes | yes |
 | Darmoshark TOP75J | 3795 | 3151:5030 | gen2 | yes | auto |
 | DeadlyInputorDI K1 | 3284 | 3151:5030 | gen2 | yes | yes |

@@ -658,16 +658,20 @@ mod tests {
     /// live in gen2 beside ry5088 boards that forward frames to a display
     /// chip, so the prefix test is what keeps those refused.
     #[test]
-    fn k8_geometry_does_not_authorize_uploads() {
-        let mut k8 = by_id(1055).expect("K8 present");
+    fn k8_draws_under_the_yc500_rules() {
+        let k8 = by_id(1055).expect("K8 present");
+        assert_eq!(k8.family, "yc500");
         let screen = k8.screen.as_ref().expect("driver records the screen");
         assert_eq!((screen.w, screen.h, screen.layers), (128, 128, 5));
         assert_eq!(screen.mode, "16");
-        assert!(screen.read_only);
-        assert!(k8.screen_draw().is_none());
-        // Runtime family detection and owner consent cannot supply firmware evidence.
-        k8.family = "yc500".into();
-        assert!(k8.screen_draw().is_none());
+        assert!(!screen.read_only);
+        let rules = k8.screen_draw().expect("K8 draws");
+        assert_eq!(rules.max_frame, usize::from(u16::MAX));
+        assert!(128 * 128 * 2 <= rules.max_frame);
+        // A read-only record still refuses, whatever the family.
+        let mut held = k8.clone();
+        held.screen.as_mut().unwrap().read_only = true;
+        assert!(held.screen_draw().is_none());
     }
 
     #[test]

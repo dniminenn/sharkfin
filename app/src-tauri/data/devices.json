@@ -2726,7 +2726,7 @@
     "sideLightLayout": "",
     "profiles": 4,
     "magnetic": false,
-    "family": "unknown",
+    "family": "yc500",
     "features": {
       "knob": [],
       "debounce": false,
@@ -2740,8 +2740,7 @@
       "w": 128,
       "h": 128,
       "mode": "16",
-      "layers": 5,
-      "readOnly": true
+      "layers": 5
     }
   },
   {

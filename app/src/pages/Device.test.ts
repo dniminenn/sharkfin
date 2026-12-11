@@ -36,8 +36,9 @@ describe("display without recorded dimensions", () => {
     expect(contains(page, (p) => p.children ===
       "sharkfin reads this display but cannot draw on it: its size is not recorded.")).toBe(true);
   });
-  it.each(["unknown", "yc500"])("keeps K8 image uploads blocked with family %s", (family) => {
-    const spec = { ...devices.find((d) => d.id === 1055)!, family };
+  it("keeps a read-only display blocked", () => {
+    const k8 = devices.find((d) => d.id === 1055)!;
+    const spec = { ...k8, screen: { ...k8.screen!, readOnly: true } };
     const page = DevicePage({ device: {
       spec, path: "test", deviceId: 1055, link: "cable",
     } as unknown as ConnectedDevice });
@@ -54,7 +55,7 @@ describe("display without recorded dimensions", () => {
   });
 });
 
-  it.each([1195, 938])("offers firmware-evidenced image uploads for board %i", (id) => {
+  it.each([1195, 938, 1055])("offers image uploads for board %i", (id) => {
     const page = DevicePage({ device: {
       spec: devices.find((d) => d.id === id)!, path: "test", deviceId: id, link: "cable",
     } as unknown as ConnectedDevice });
