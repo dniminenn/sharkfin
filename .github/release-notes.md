@@ -1,5 +1,12 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.5
+
+- Add Veekos Shine60 device 2744 from issue #158, with its key picture, four profiles, edge lighting and switch settings.
+- The Rongyuan 940v3 (device 166) accepts changes without Setup and draws with its own key picture.
+- The Darmoshark K8 accepts changes without Setup, and its 128 × 128 display takes pictures in all five slots.
+- Paint switches the keyboard to the pattern it writes. Boards that store several patterns got the first one written while they could be showing another.
+
 ## What changed in 0.13.4
 
 - Add RoyalAxe Y98 device 909, its owner-confirmed key picture and four profiles.
