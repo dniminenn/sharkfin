@@ -15512,14 +15512,18 @@
     "vendorId": 12625,
     "productId": 16386,
     "internalName": "yzw_940v3",
-    "keyLayout": "Unknown",
+    "keyLayout": "Local98_Rongyuan_940v3",
     "lightLayout": "",
     "sideLightLayout": "",
     "profiles": 1,
     "magnetic": false,
-    "family": "unknown",
+    "family": "yc500",
     "features": {
-      "knob": [],
+      "knob": [
+        "AudioVolumeDown",
+        "AudioVolumeMute",
+        "AudioVolumeUp"
+      ],
       "debounce": false,
       "sleep24": false,
       "sleepBT": false,
@@ -15527,7 +15531,8 @@
       "screen": false,
       "sideLight": false
     },
-    "_evidence": "2026-12-06: https://github.com/dniminenn/sharkfin/issues/144. USB identity and protocol read replies from the owner. Picture not confirmed. Keep Unknown for owner matching. No write round-trip in the report. Internal name from Darmoshark 2.1.66 vendor catalogue; 940v3 report uses 3151:4002 rather than the catalogue 0461:4002."
+    "_evidence": "2026-12-11: https://github.com/dniminenn/sharkfin/issues/159, earlier report in issue #144. USB 3151:4002, identify 166, yc500 0x89 keymap and all-FF 0x8A. The base keymap matches Common98_C98Pro at 97/97 with no twin keys, on different slots, so the picture is baked as Local98_Rongyuan_940v3. Knob turns are consumer 0xE9 and 0xEA at slots 83 and 96. Internal name from the Darmoshark 2.1.66 vendor catalogue, which lists 0461:4002.",
+    "_unknown": "No photo and no remap round trip in either report. Slot 90 holds Win+D and has no drawn key; the knob press is not placed. Profile count not tested. The firmware channel has no record for 166."
   },
   {
     "_override": true,

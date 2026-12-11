@@ -64140,14 +64140,18 @@
     "vendorId": 12625,
     "productId": 16386,
     "internalName": "yzw_940v3",
-    "keyLayout": "Unknown",
+    "keyLayout": "Local98_Rongyuan_940v3",
     "lightLayout": "",
     "sideLightLayout": "",
     "profiles": 1,
     "magnetic": false,
-    "family": "unknown",
+    "family": "yc500",
     "features": {
-      "knob": [],
+      "knob": [
+        "AudioVolumeDown",
+        "AudioVolumeMute",
+        "AudioVolumeUp"
+      ],
       "debounce": false,
       "sleep24": false,
       "sleepBT": false,

@@ -13,8 +13,8 @@ blank is a plain grid of key slots. All three work the same.
 | | count |
 |---|---:|
 | total | 1527 |
-| writable | 1323 |
-| drawn | 403 |
+| writable | 1324 |
+| drawn | 404 |
 | drawn after confirmation | 882 |
 
 | board | id | usb | family | write | draw |
@@ -958,7 +958,7 @@ blank is a plain grid of key slots. All three work the same.
 | rongyuan 7017 | 4108 | 3151:5030 | gen2 | yes | auto |
 | rongyuan 702 | 3449 | 3151:5030 | gen2 | yes | auto |
 | rongyuan 852 | 4443 | 3151:5030 | unknown |  |  |
-| rongyuan 940v3 | 166 | 3151:4002 | unknown |  |  |
+| rongyuan 940v3 | 166 | 3151:4002 | yc500 | yes | yes |
 | rongyuan AJ68 | 2293 | 3151:5025 | unknown |  |  |
 | rongyuan AK1980W | 3533 | 3151:5056 | gen2 | yes | auto |
 | rongyuan AK8754-CZ | 4136 | 39ab:9016 | gen2 | yes | auto |
