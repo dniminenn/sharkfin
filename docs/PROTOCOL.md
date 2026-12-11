@@ -588,6 +588,25 @@ gen2 (`2268_v309`, handler `0x8010db8`): a page is copied only when byte
 whose byte 2 is not `0xFF` skips the copy but still triggers the commit.
 The firmware bounds-checks neither page nor length.
 
+Four images draw the pattern the same way: slot `column × 6 + row` is an
+RGB triple, read from the pattern slot in the option nibble. **[FW]**
+
+| image | renderer | colour reaching the LED |
+|---|---|---|
+| 2268 X65HE `v309` | `0x800b668` | R, 2/3 G, 1/2 B, scaled by brightness |
+| 2782 TAC75 HE `v502` | `0x800c38c` | same |
+| 2755 X68MAX `v504` | `0x800c484` | same |
+| 3468 H60-Pro `v503` | `0x800c3bc` | each channel squared over the weighted sum (`0x80071b8`), then brightness |
+
+Five slots share one 2 KiB flash page. The 3468 commit (`0x80136c0`)
+indexes its page buffer by `slot × 384` with no bound, so the slot byte
+stays 0..4. sharkfin writes slot 0 only, and sends the mode switch when
+the board is in mode 13 on another slot.
+
+3468 `v503` (handler `0x801337e`): a packet whose byte 2 is not `0xFF`
+writes one key, slot at byte 1, key at byte 2, RGB at 8..10. sharkfin
+does not send it.
+
 `GET_USERPIC 0x8C` returns stable data that does not reflect writes.
 Treat as write-only. **[HW]**
 

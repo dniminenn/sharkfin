@@ -185,8 +185,6 @@ pub struct ScanResult {
     pub keyboard_offline: bool,
 }
 
-const PER_KEY_MODE: u8 = 13;
-
 pub const STALL_MESSAGE: &str =
     "The keyboard stopped responding. Unplug it, wait ten seconds, and plug it back in.";
 
@@ -954,10 +952,12 @@ pub fn write_per_key(
         let fc = need(fc)?;
         // Decide about the mode switch before the upload: asking afterwards
         // means talking to a board that is still writing flash.
-        let needs_mode = activate
-            && block_on(ops::read_led_param(t, wire))
-                .map(|p| p.mode != PER_KEY_MODE)
-                .unwrap_or(true);
+        let switch = if activate {
+            let current = block_on(ops::read_led_param(t, wire)).ok();
+            crate::session::per_key_switch(fc.name, current, wire)
+        } else {
+            None
+        };
 
         if fc.name == "gen2" {
             // Slot 0, matching the option nibble in the mode switch below.
@@ -973,20 +973,8 @@ pub fn write_per_key(
         }
         std::thread::sleep(FLASH_SETTLE);
 
-        if needs_mode {
-            t.send(
-                &LedParam {
-                    mode: PER_KEY_MODE,
-                    speed: 2,
-                    brightness: 4,
-                    option: 0,
-                    dazzle: false,
-                    r: 0,
-                    g: 200,
-                    b: 200,
-                }
-                .to_packet(),
-            )?;
+        if let Some(pkt) = switch {
+            t.send(&pkt)?;
         }
         Ok(())
     });

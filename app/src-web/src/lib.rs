@@ -208,7 +208,6 @@ const FLASH_SETTLE_MS: f64 = 2_000.0;
 const KEY_GAP_MS: f64 = 400.0;
 const LIGHT_GAP_MS: f64 = 1000.0;
 const SETTING_GAP_MS: f64 = 1000.0;
-const PER_KEY_MODE: u8 = 13;
 
 pub const STALL_MESSAGE: &str =
     "The keyboard stopped responding. Unplug it, wait ten seconds, and plug it back in.";
@@ -1155,11 +1154,13 @@ pub async fn write_per_key(colors: Vec<u8>, activate: bool) -> Result<(), JsValu
     let (t, spec) = get_open(true)?;
     // Decide about the mode switch before the upload: asking afterwards
     // means talking to a board that is still writing flash.
-    let needs_mode = activate
-        && ops::read_led_param(&*t, led_wire(&spec))
-            .await
-            .map(|p| p.mode != PER_KEY_MODE)
-            .unwrap_or(true);
+    let wire = led_wire(&spec);
+    let switch = if activate {
+        let current = ops::read_led_param(&*t, wire).await.ok();
+        session::per_key_switch(&spec.family, current, wire)
+    } else {
+        None
+    };
     if spec.family == "gen2" {
         // Slot 0, matching the option nibble in the mode switch below.
         for pkt in protocol::gen2::userpic_packets(0, &colors) {
@@ -1175,22 +1176,8 @@ pub async fn write_per_key(colors: Vec<u8>, activate: bool) -> Result<(), JsValu
         }
     }
     sleep_ms(FLASH_SETTLE_MS).await;
-    if needs_mode {
-        t.send(
-            &LedParam {
-                mode: PER_KEY_MODE,
-                speed: 2,
-                brightness: 4,
-                option: 0,
-                dazzle: false,
-                r: 0,
-                g: 200,
-                b: 200,
-            }
-            .to_packet(),
-        )
-        .await
-        .map_err(fail)?;
+    if let Some(pkt) = switch {
+        t.send(&pkt).await.map_err(fail)?;
     }
     Ok(())
 }
