@@ -1,5 +1,10 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.6
+
+- Add Akko 3068B Plus device 447 from issue #163, with its key picture, four profiles, whole-layer remapping and rainbow lighting.
+- Add AJAZZ ALUX68 MAX device 2403 from issue #166, with the ALUX68 PLUS key picture. Setup's switch check unlocks switch settings.
+
 ## What changed in 0.13.5
 
 - Add Veekos Shine60 device 2744 from issue #158, with its key picture, four profiles, edge lighting and switch settings.
