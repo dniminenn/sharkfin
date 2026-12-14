@@ -64340,5 +64340,30 @@
       "screen": false,
       "sideLight": false
     }
+  },
+  {
+    "id": 2403,
+    "name": "ajazz_alux68_max",
+    "displayName": "ALUX68 MAX",
+    "company": "Ajazz",
+    "vendor": "Ajazz",
+    "vendorId": 12625,
+    "productId": 20525,
+    "internalName": "ajazz_alux68_max",
+    "keyLayout": "Local68_Ajazz_ALUX68_Plus",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 1,
+    "magnetic": true,
+    "family": "gen2",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
   }
 ]

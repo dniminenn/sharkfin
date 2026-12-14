@@ -15753,5 +15753,32 @@
       "screen": false,
       "sideLight": false
     }
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/166, reviewed 2026-12-14. USB 3151:502d, identify 0x0963 = 2403, firmware 0303. Read sweep has a gen2 0x8A keymap; 0x91 answers sleep values from byte 8. All 68 slots match Local68_Ajazz_ALUX68_Plus, the drawing confirmed for the ALUX68 PLUS (2303) on the same USB id, and no other slot is populated. The owner's own tool wrote, read back and restored brightness, a remap, actuation and the rapid trigger bit on this board.",
+    "_unknown": "Profiles not established, so profiles stays 1. No firmware or vendor catalogue record for 2403, so switch writes wait for the owner's felt trial in setup, as on 2303. The owner read switch columns 0 to 3 ending in four FF bytes and column 7 in two; a write that zero-filled them changed column 0's tail. No photo.",
+    "id": 2403,
+    "name": "ajazz_alux68_max",
+    "displayName": "ALUX68 MAX",
+    "company": "Ajazz",
+    "vendor": "Ajazz",
+    "vendorId": 12625,
+    "productId": 20525,
+    "internalName": "ajazz_alux68_max",
+    "keyLayout": "Local68_Ajazz_ALUX68_Plus",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 1,
+    "magnetic": true,
+    "family": "gen2",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
   }
 ]
