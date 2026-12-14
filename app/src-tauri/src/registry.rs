@@ -858,6 +858,10 @@ mod tests {
                 include_str!("../../src/lib/layouts/vendor/Local98_Rongyuan_940v3.json"),
             ),
             (
+                "Local69_Akko_3068BPlus",
+                include_str!("../../src/lib/layouts/vendor/Local69_Akko_3068BPlus.json"),
+            ),
+            (
                 "Local81_Darmoshark_K8",
                 include_str!("../../src/lib/layouts/vendor/Local81_Darmoshark_K8.json"),
             ),

@@ -15724,5 +15724,34 @@
       "sideLight": true
     },
     "hallRoundTrip": true
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/163, reviewed 2026-12-14. USB 3151:4003, identify 447, 0x80 reply 02 03. Read sweep has a yc500 0x89 keymap and all-FF 0x8A; 0x92 answers sleep timers 120, 120, 900 and 600. Owner confirms Common69_MU01UK, 69 of 69 entries matched with no twin keys, eight keys pressed. The keymap carries ISO 0x64 and 0x32, as on the owner's EU board. Local69_Akko_3068BPlus is that picture baked on the owner's slots. Four profiles switched and read back. Whole-layer remap of slot 53, R-Alt to R-Ctrl, read back, pressed and undone. A Static write showed the rainbow on 7, so the flags read swapped.",
+    "_unknown": "No photo. The owner has no edge light although 0x88 answers. Debounce not tested. No firmware or vendor catalogue record for 447.",
+    "id": 447,
+    "name": "akko_3068b_plus",
+    "displayName": "3068B Plus",
+    "company": "Akko",
+    "vendor": "Akko",
+    "vendorId": 12625,
+    "productId": 16387,
+    "internalName": "akko_447",
+    "keyLayout": "Local69_Akko_3068BPlus",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "bulkKeymap": true,
+    "ledFlagsSwapped": true,
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
   }
 ]

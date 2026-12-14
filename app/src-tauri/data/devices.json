@@ -64313,5 +64313,32 @@
       "sideLight": true
     },
     "hallRoundTrip": true
+  },
+  {
+    "id": 447,
+    "name": "akko_3068b_plus",
+    "displayName": "3068B Plus",
+    "company": "Akko",
+    "vendor": "Akko",
+    "vendorId": 12625,
+    "productId": 16387,
+    "internalName": "akko_447",
+    "keyLayout": "Local69_Akko_3068BPlus",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "bulkKeymap": true,
+    "ledFlagsSwapped": true,
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
   }
 ]
