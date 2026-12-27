@@ -478,6 +478,12 @@ export const setClock = (d: Date): Promise<void> =>
 /** Draw one still frame into a display slot, 0-based. `rgb` is w*h*3 bytes in row order. */
 export const writeScreenImage = (rgb: number[], slot: number): Promise<void> =>
   withCore(() => core.write_screen_image(new Uint8Array(rgb), slot));
+/** Send an animation. `rgb` is every frame end to end, `delay` the hold in ms. */
+export const writeScreenAnimation = (
+  rgb: Uint8Array,
+  frames: number,
+  delay: number,
+): Promise<void> => withCore(() => core.write_screen_animation(rgb, frames, delay));
 export const setProfile = (profile: number) => withCore(() => core.set_profile(profile));
 export const readKeymap = (profile: number): Promise<number[]> =>
   withCore(async () => Array.from(await core.read_keymap(profile)));

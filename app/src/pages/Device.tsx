@@ -29,6 +29,7 @@ import {
   exportConfig,
   factoryReset,
   getScreenVersion,
+  writeScreenAnimation,
   writeScreenImage,
   getSettings,
   importConfig,
@@ -44,6 +45,7 @@ import {
   type SleepTimes,
 } from "@/lib/backend";
 import { deviceLabel } from "@/lib/brands";
+import { decodeGif, gifHoldMs, isGif } from "@/lib/gif";
 import { t } from "@/lib/i18n";
 import Waiting from "@/components/Waiting";
 
@@ -66,6 +68,17 @@ function drawRules(
   if (spec.internalName.startsWith("ry5088_"))
     return { maxFrame: 65535, maxDim: 255, mode24: false };
   return null;
+}
+
+// How many frames an animation may hold, 0 where the board takes none.
+// The numbers and the reasoning are anim_frames in registry.rs.
+function animFrames(spec: DeviceSpec): number {
+  const flash = spec.id === 1379 ? 8 : spec.id === 1055 ? 7 : 0;
+  if (!flash || spec.family !== "yc500" || !spec.screen) return 0;
+  const { w, h, mode, readOnly } = spec.screen;
+  if (mode !== "16" || readOnly) return 0;
+  const stride = (Math.floor((w * h * 2) / 4096) + 1) * 4096;
+  return Math.min(250, Math.max(0, Math.floor((flash * 1048576 - 4096) / stride) - 5));
 }
 
 function canDraw(spec: DeviceSpec): boolean {
@@ -159,35 +172,85 @@ export default function DevicePage({
   // and handed over as plain RGB. Everything about the display's byte order
   // lives in the backend, where the pacing is.
   const [drawing, setDrawing] = useState(false);
+  // An animation is minutes, not seconds, and says so while it runs.
+  const [drawingNote, setDrawingNote] = useState<string | null>(null);
   // Which of the display's picture slots the next upload goes to. The
   // keyboard picks which slot it shows from its own keys, so a picture
   // sent to the wrong one looks like nothing happened.
   const [slot, setSlot] = useState(0);
   const slots = Math.max(1, device?.spec.screen?.layers ?? 1);
+  // Cover rather than stretch: a squashed photo looks like a bug. Row-major
+  // RGB, which is what the backend takes.
+  const fitted = (
+    source: CanvasImageSource,
+    sw: number,
+    sh: number,
+    screen: { w: number; h: number },
+    into: Uint8Array,
+    at: number,
+  ) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = screen.w;
+    canvas.height = screen.h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error(t("could not prepare the picture"));
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, screen.w, screen.h);
+    const scale = Math.max(screen.w / sw, screen.h / sh);
+    const w = sw * scale;
+    const h = sh * scale;
+    ctx.drawImage(source, (screen.w - w) / 2, (screen.h - h) / 2, w, h);
+    const { data } = ctx.getImageData(0, 0, screen.w, screen.h);
+    for (let i = 0, j = at; i < data.length; i += 4) {
+      into[j++] = data[i];
+      into[j++] = data[i + 1];
+      into[j++] = data[i + 2];
+    }
+  };
   const drawImage = async (file: File) => {
     const screen = device?.spec.screen;
     if (!screen) return;
     setDrawing(true);
     try {
-      const bitmap = await createImageBitmap(file);
-      const canvas = document.createElement("canvas");
-      canvas.width = screen.w;
-      canvas.height = screen.h;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error(t("could not prepare the picture"));
-      // Cover rather than stretch: a squashed photo looks like a bug.
-      const scale = Math.max(screen.w / bitmap.width, screen.h / bitmap.height);
-      const w = bitmap.width * scale;
-      const h = bitmap.height * scale;
-      ctx.drawImage(bitmap, (screen.w - w) / 2, (screen.h - h) / 2, w, h);
-      const { data } = ctx.getImageData(0, 0, screen.w, screen.h);
-      const rgb = new Array<number>(screen.w * screen.h * 3);
-      for (let i = 0, j = 0; i < data.length; i += 4) {
-        rgb[j++] = data[i];
-        rgb[j++] = data[i + 1];
-        rgb[j++] = data[i + 2];
+      const each = screen.w * screen.h * 3;
+      const cap = animFrames(device.spec);
+      const bytes = cap > 0 ? new Uint8Array(await file.arrayBuffer()) : null;
+      if (bytes && isGif(bytes)) {
+        // One past the cap, so a file that is too long is told apart from
+        // one that just fits.
+        const gif = decodeGif(bytes, cap + 1);
+        if (gif.frames.length > cap)
+          throw new Error(
+            t("this display holds {n} frames and the GIF has more", { n: cap }),
+          );
+        if (gif.frames.length > 1) {
+          const source = document.createElement("canvas");
+          source.width = gif.width;
+          source.height = gif.height;
+          const sctx = source.getContext("2d");
+          if (!sctx) throw new Error(t("could not prepare the picture"));
+          const rgb = new Uint8Array(each * gif.frames.length);
+          gif.frames.forEach((frame, i) => {
+            sctx.putImageData(new ImageData(frame.rgba, gif.width, gif.height), 0, 0);
+            fitted(source, gif.width, gif.height, screen, rgb, i * each);
+          });
+          // Five milliseconds a page plus the send itself.
+          const pages = gif.frames.length * Math.ceil((screen.w * screen.h * 2) / 56);
+          setDrawingNote(
+            t("Writing {n} frames, about {m} min. Leave the keyboard plugged in.", {
+              n: gif.frames.length,
+              m: Math.max(1, Math.round((pages * 0.007) / 60)),
+            }),
+          );
+          await writeScreenAnimation(rgb, gif.frames.length, gifHoldMs(gif));
+          toast.success(t("Animation sent, {n} frames.", { n: gif.frames.length }));
+          return;
+        }
       }
-      await writeScreenImage(rgb, slot);
+      const bitmap = await createImageBitmap(file);
+      const rgb = new Uint8Array(each);
+      fitted(bitmap, bitmap.width, bitmap.height, screen, rgb, 0);
+      await writeScreenImage(Array.from(rgb), slot);
       toast.success(
         slots > 1
           ? t("Picture sent to slot {n} of {m}.", { n: slot + 1, m: slots })
@@ -197,6 +260,7 @@ export default function DevicePage({
       toast.error(t("Could not draw the picture: {e}", { e: String(e) }));
     } finally {
       setDrawing(false);
+      setDrawingNote(null);
     }
   };
 
@@ -407,11 +471,16 @@ export default function DevicePage({
                   {device.link === "receiver"
                     ? t("Connect the keyboard by cable to send a picture.")
                     : drawing
-                      ? t("Writing. Leave the keyboard plugged in.")
+                      ? (drawingNote ?? t("Writing. Leave the keyboard plugged in."))
                       : slots > 1
                         ? t("The picture is scaled to fit and goes to the chosen slot. The keyboard switches between slots from its own keys.")
                         : t("The picture is scaled to fit and replaces what is on the display.")}
                 </p>
+                {!drawing && device.link !== "receiver" && animFrames(device.spec) > 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    {t("An animated GIF is sent as an animation, up to {n} frames. It is kept apart from the slots and replaces the animation already there.", { n: animFrames(device.spec) })}
+                  </p>
+                )}
               </div>
             )}
             {device.spec.screen &&

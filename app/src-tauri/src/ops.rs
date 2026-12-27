@@ -45,27 +45,65 @@ pub struct ScreenOutcome {
     pub device: u32,
     pub slot: u8,
     pub slots: u8,
+    /// 1 for a still. An animation has its own store and no slot.
+    pub frames: usize,
     pub accepted: bool,
     pub pages: usize,
 }
 
 impl ScreenOutcome {
     pub fn note(&self) -> String {
-        if self.accepted {
-            format!(
-                "slot {} of {} accepted, {} pages sent",
-                self.slot + 1,
-                self.slots,
-                self.pages
-            )
+        let what = if self.frames > 1 {
+            format!("animation of {} frames", self.frames)
         } else {
-            format!(
-                "slot {} of {}: the display did not answer the announce",
-                self.slot + 1,
-                self.slots
-            )
+            format!("slot {} of {}", self.slot + 1, self.slots)
+        };
+        if self.accepted {
+            format!("{what} accepted, {} pages sent", self.pages)
+        } else {
+            format!("{what}: the display did not answer the announce")
         }
     }
+}
+
+/// The packets of an animation for this board, or why it takes none.
+/// `rgb` is every frame end to end, each `w * h * 3` row-major, each the
+/// full panel. The wire format is `protocol::screen_animation_packets`.
+pub fn screen_animation(
+    spec: &DeviceSpec,
+    rgb: &[u8],
+    frames: usize,
+    delay: u8,
+) -> Result<([u8; REPORT_LEN], Vec<[u8; REPORT_LEN]>), String> {
+    let screen = spec
+        .screen
+        .as_ref()
+        .ok_or("this board has no display sharkfin knows the size of")?;
+    let cap = spec.screen_draw().map_or(0, |rules| rules.anim_frames);
+    if cap == 0 {
+        return Err("sharkfin cannot send an animation to this board yet".into());
+    }
+    if frames < 2 {
+        return Err("an animation needs at least two frames".into());
+    }
+    if frames > cap {
+        return Err(format!(
+            "this display holds {cap} animation frames and this one has {frames}"
+        ));
+    }
+    let each = usize::from(screen.w) * usize::from(screen.h) * 3;
+    if rgb.len() != each * frames {
+        return Err("the frames do not match the display size".into());
+    }
+    let data = rgb
+        .chunks(each)
+        .map(|frame| crate::protocol::screen_pixels(frame, screen.w, screen.h, &screen.mode))
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(crate::protocol::screen_animation_packets(
+        &data,
+        delay,
+        (0, 0, screen.w, screen.h),
+    ))
 }
 
 /// Whether the board addresses profiles as `profile * 4 + sublayer`.
@@ -471,5 +509,56 @@ mod tests {
         assert_eq!(format_revision(Some(0x0814)), "8.14");
         assert_eq!(format_revision(Some(0x0102)), "1.02");
         assert_eq!(format_revision(None), "unknown");
+    }
+
+    #[test]
+    fn animation_is_refused_before_anything_is_built() {
+        let k8 = crate::registry::by_id(1055).expect("K8 present");
+        let each = 128 * 128 * 3;
+        let go = |spec: &DeviceSpec, frames: usize| {
+            screen_animation(spec, &vec![0; each * frames], frames, 100).map(|(_, p)| p.len())
+        };
+        // 586 pages a frame, as the driver sends them.
+        assert_eq!(go(&k8, 2), Ok(1172));
+        assert!(go(&k8, 1).unwrap_err().contains("at least two"));
+        assert!(go(&k8, 195).unwrap_err().contains("holds 194"));
+        assert_eq!(go(&k8, 194), Ok(194 * 586));
+        assert!(screen_animation(&k8, &vec![0; each * 2 - 1], 2, 100)
+            .unwrap_err()
+            .contains("do not match"));
+        // A still-only board, a board with no display, a held record.
+        let k86 = crate::registry::by_id(2730).expect("K86 present");
+        let frame = usize::from(k86.screen.as_ref().unwrap().w) * 135 * 3;
+        assert!(screen_animation(&k86, &vec![0; frame * 2], 2, 100)
+            .unwrap_err()
+            .contains("cannot send an animation"));
+        let mut held = k8.clone();
+        held.screen.as_mut().unwrap().read_only = true;
+        assert!(go(&held, 2)
+            .unwrap_err()
+            .contains("cannot send an animation"));
+        held.screen = None;
+        assert!(go(&held, 2).unwrap_err().contains("no display"));
+    }
+
+    #[test]
+    fn the_bundle_tells_an_animation_from_a_still() {
+        let mut o = ScreenOutcome {
+            device: 1055,
+            slot: 1,
+            slots: 5,
+            frames: 1,
+            accepted: true,
+            pages: 586,
+        };
+        assert_eq!(o.note(), "slot 2 of 5 accepted, 586 pages sent");
+        o.frames = 3;
+        o.pages = 1758;
+        assert_eq!(o.note(), "animation of 3 frames accepted, 1758 pages sent");
+        o.accepted = false;
+        assert_eq!(
+            o.note(),
+            "animation of 3 frames: the display did not answer the announce"
+        );
     }
 }

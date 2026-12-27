@@ -1,0 +1,37 @@
+{
+  "frames": 3,
+  "delay": 100,
+  "packetHash": "76a7b9f444b1a85c",
+  "pages": 1758,
+  "announce": {
+    "kind": "announce",
+    "hex": "a50003640080000000008080000000000000",
+    "check": 0
+  },
+  "first": [
+    {
+      "kind": "page",
+      "hex": "25000364000038000b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe",
+      "check": 0,
+      "relay": 0
+    },
+    {
+      "kind": "page",
+      "hex": "250103640000380010355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de03",
+      "check": 0,
+      "relay": 0
+    },
+    {
+      "kind": "page",
+      "hex": "2502036400003800153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee308",
+      "check": 0,
+      "relay": 0
+    }
+  ],
+  "last": {
+    "kind": "page",
+    "hex": "2502036449020800ed12375c81a6cbf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "check": 0,
+    "relay": 0
+  }
+}

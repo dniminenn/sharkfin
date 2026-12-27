@@ -302,6 +302,9 @@ export const setClock = (d: Date) =>
 /** Draw one still frame into a display slot, 0-based. `rgb` is w*h*3 bytes in row order. */
 export const writeScreenImage = (rgb: number[], slot: number) =>
   invoke<void>("write_screen_image", { rgb, slot });
+/** Send an animation. `rgb` is every frame end to end, `delay` the hold in ms. */
+export const writeScreenAnimation = (rgb: Uint8Array, frames: number, delay: number) =>
+  invoke<void>("write_screen_animation", { rgb: Array.from(rgb), frames, delay });
 export const setProfile = (profile: number) =>
   invoke<void>("set_profile", { profile });
 export const readKeymap = (profile: number) =>

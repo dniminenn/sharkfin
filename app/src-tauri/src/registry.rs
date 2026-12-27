@@ -311,29 +311,68 @@ impl DeviceSpec {
                 max_frame: 240 * 240 * 2,
                 max_dim: 255,
                 mode24: false,
+                anim_frames: 0,
             }),
             "yc500" => Some(ScreenDrawRules {
                 max_frame: usize::from(u16::MAX),
                 max_dim: 255,
                 mode24: true,
+                anim_frames: self.anim_frames(),
             }),
             "gen2" if self.internal_name.starts_with("yc3123_") => Some(ScreenDrawRules {
                 max_frame: u32::MAX as usize,
                 max_dim: u16::MAX,
                 mode24: false,
+                anim_frames: 0,
             }),
             "gen2" if self.internal_name.starts_with("ry5088_") => Some(ScreenDrawRules {
                 max_frame: usize::from(u16::MAX),
                 max_dim: 255,
                 mode24: false,
+                anim_frames: 0,
             }),
             _ => None,
         }
     }
+
+    /// Frames an animation may hold on this board, 0 where the path has no
+    /// evidence.
+    ///
+    /// The RT100 display chip (1379 `oledv104`) keeps the five stills at
+    /// the top of an 8 MiB flash, from `0x7B7000`, and writes animation
+    /// frames upward from `0x1000`, one 4 KiB block at a time, with no
+    /// bound of its own. Past the cap a frame lands on the stills. The
+    /// vendor's cap, computed here, is the same number: 141 on the RT100.
+    ///
+    /// The update service has no K8 image. Its driver runs the RT100's display
+    /// class and applies this formula. The driver knows two flash sizes, 7
+    /// and 8 MiB, and the K8's record names neither, so the K8 is counted
+    /// against the smaller.
+    fn anim_frames(&self) -> usize {
+        let flash = match self.id {
+            1379 => 8 << 20,
+            1055 => 7 << 20,
+            _ => return 0,
+        };
+        let Some(screen) = self.screen.as_ref().filter(|s| s.mode == "16") else {
+            return 0;
+        };
+        let frame = usize::from(screen.w) * usize::from(screen.h) * 2;
+        let stride = (frame / ANIM_BLOCK + 1) * ANIM_BLOCK;
+        ((flash - ANIM_BLOCK) / stride)
+            .saturating_sub(ANIM_STILLS)
+            .min(ANIM_MAX)
+    }
 }
 
+const ANIM_BLOCK: usize = 4096;
+const ANIM_STILLS: usize = 5;
+/// The vendor's ceiling. The frame index is one byte.
+const ANIM_MAX: usize = 250;
+
 /// Limits `screen_draw` grants: max frame the firmware can count, max panel
-/// the bounding box can address, and whether mode 24 is evidenced.
+/// the bounding box can address, whether mode 24 is evidenced, and how many
+/// frames an animation may hold.
 ///
 /// `max_dim` is not cosmetic. yc500 and ry5088 read the box from its low
 /// bytes and subtract; a 320-wide panel arrives as width 64. yc3123 reads
@@ -342,6 +381,7 @@ pub struct ScreenDrawRules {
     pub max_frame: usize,
     pub max_dim: u16,
     pub mode24: bool,
+    pub anim_frames: usize,
 }
 
 /// What a data bundle calls this build. Version alone is not enough: the
@@ -674,6 +714,25 @@ mod tests {
         assert!(held.screen_draw().is_none());
     }
 
+    /// 141 frames of 0xE000 end exactly where the RT100's stills begin.
+    #[test]
+    fn animation_cap_stays_below_the_stills() {
+        let rt100 = by_id(1379).expect("RT100 present");
+        let cap = rt100.screen_draw().unwrap().anim_frames;
+        assert_eq!(cap, 141);
+        assert_eq!(0x1000 + cap * 0xE000, 0x7B7000);
+        assert_eq!(by_id(1055).unwrap().screen_draw().unwrap().anim_frames, 194);
+        // Same panel and family as the RT100, but no image was read.
+        let grid98 = by_id(4038).expect("Grid98 present");
+        assert_eq!(grid98.screen_draw().unwrap().anim_frames, 0);
+        assert_eq!(by_id(1195).unwrap().screen_draw().unwrap().anim_frames, 0);
+        assert_eq!(by_id(2895).unwrap().screen_draw().unwrap().anim_frames, 0);
+        // Mode 24 has no animation evidence, whatever the id.
+        let mut wide = rt100.clone();
+        wide.screen.as_mut().unwrap().mode = "24".into();
+        assert_eq!(wide.screen_draw().unwrap().anim_frames, 0);
+    }
+
     #[test]
     fn k75_wide_frames_are_device_specific() {
         let k75 = by_id(1195).unwrap();
@@ -862,6 +921,26 @@ mod tests {
                 include_str!("../../src/lib/layouts/vendor/Local69_Akko_3068BPlus.json"),
             ),
             (
+                "Local82_MonsGeek_M1_V5_TMR",
+                include_str!("../../src/lib/layouts/vendor/Local82_MonsGeek_M1_V5_TMR.json"),
+            ),
+            (
+                "Local82_MonsGeek_M1_V5_TMR_V2",
+                include_str!("../../src/lib/layouts/vendor/Local82_MonsGeek_M1_V5_TMR_V2.json"),
+            ),
+            (
+                "Local81_Keydous_NJ81_MAX_CP",
+                include_str!("../../src/lib/layouts/vendor/Local81_Keydous_NJ81_MAX_CP.json"),
+            ),
+            (
+                "Local87_Akko_5087S",
+                include_str!("../../src/lib/layouts/vendor/Local87_Akko_5087S.json"),
+            ),
+            (
+                "Local64_Epomaker_EP64",
+                include_str!("../../src/lib/layouts/vendor/Local64_Epomaker_EP64.json"),
+            ),
+            (
                 "Local81_Darmoshark_K8",
                 include_str!("../../src/lib/layouts/vendor/Local81_Darmoshark_K8.json"),
             ),
@@ -920,26 +999,6 @@ mod tests {
             (
                 "Local82_Akko_5075B_Plus_S",
                 include_str!("../../src/lib/layouts/vendor/Local82_Akko_5075B_Plus_S.json"),
-            ),
-            (
-                "Local82_MonsGeek_M1_V5_TMR",
-                include_str!("../../src/lib/layouts/vendor/Local82_MonsGeek_M1_V5_TMR.json"),
-            ),
-            (
-                "Local82_MonsGeek_M1_V5_TMR_V2",
-                include_str!("../../src/lib/layouts/vendor/Local82_MonsGeek_M1_V5_TMR_V2.json"),
-            ),
-            (
-                "Local81_Keydous_NJ81_MAX_CP",
-                include_str!("../../src/lib/layouts/vendor/Local81_Keydous_NJ81_MAX_CP.json"),
-            ),
-            (
-                "Local87_Akko_5087S",
-                include_str!("../../src/lib/layouts/vendor/Local87_Akko_5087S.json"),
-            ),
-            (
-                "Local64_Epomaker_EP64",
-                include_str!("../../src/lib/layouts/vendor/Local64_Epomaker_EP64.json"),
             ),
             (
                 "Local81_Atas_A75",

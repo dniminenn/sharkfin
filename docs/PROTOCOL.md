@@ -964,7 +964,9 @@ Executing those K8 methods with a mocked transport gives:
 | timing | 100 ms after the ready reply, 1 ms between pages, 500 ms after upload |
 
 Both sharkfin transports retain the 100 ms post-ready pause and use a
-5 ms page gap. No K8 hardware round-trip is on file.
+5 ms page gap. An owner's K8 answered the announce and took all 586 pages
+into slot 1, and pictures show on it
+([#161](https://github.com/dniminenn/sharkfin/issues/161)). **[HW]**
 
 `tools/k8-driver-probe.cjs` executes those methods with mocked I/O. The
 fixture in `protocol/fixtures/k8-driver.json` records the announce, first
@@ -1014,11 +1016,87 @@ the pair.
 - Device 1996 (`v113_oledv102`) also reads a u16. This is not universal
   across yc3121: K75 V110 reads a u32; see December 2026 board reports.
 - The announce erases nothing. It resets counters.
-- Page handlers check `[1]` against the announced frame and count bytes
-  against the announced length. A disagreeing page is dropped.
+- Page handlers count bytes against the announced length. The RT100's
+  takes `[1]` as the slot when the frame count is 1 and checks nothing.
+  With a higher count, a page whose `[1]` differs starts the next frame.
+  See Animation.
 
 Pixel order **[JS]**: column major, sorted by x then y, RGB565 high byte
 first in mode `16`, plain RGB triples in mode `24`.
+
+### Animation, yc500 [FW]
+
+Evidenced against the RT100 (device 1379, `v108_oledv104`): the keyboard
+image `firmwareFile.bin` and the display chip image
+`firmwareOledFile.bin`. Addresses are raw-image offsets.
+
+One announce, then every frame's pages.
+
+| packet | field | value |
+|---|---|---|
+| announce `0xA5` | `[1]` | 0 |
+| | `[2]` | frame count, 2 or more |
+| | `[3]` | hold per frame |
+| | `[4..6]` | length of one frame |
+| pages `0x25` | `[1]` | frame index |
+| | `[2]`, `[3]` | as the announce |
+| | `[4..6]` | page index, from 0 in every frame |
+
+Keyboard firmware:
+
+| address | does |
+|---|---|
+| `0x23F1E`, announce | stores count, hold, length and box, then writes 0 to the stored frame |
+| `0x23FB6`, pages | count above 1 and `[1]` differs from the stored frame: passes on the part-filled 4 KiB bank, reloads the announced length, adopts `[1]` |
+| `0x26012` | sends the display chip `0x23`: count, hold, length u16, box |
+| `0x26130` | sends the display chip each 4 KiB bank as `0x21`, with the frame index |
+
+A second announce would reset the stored frame to 0. The vendor sends one.
+
+Display chip:
+
+| address | does |
+|---|---|
+| `0x11EDE`, `0x23` | blocks per frame is the length over 4096, rounded up |
+| `0x11AD2`, `0x21` | count 1: the frame byte is the slot, 0 to 4. Any other count: store 5, the animation |
+| `0x14362`, writer | erases and writes one 4 KiB block per bank. Slot `s` starts at `0x7B7000 + s × 0xE000`. The animation starts at `0x1000` |
+| `0x10AB6`, reader | animation frame `n` is at `0x1000 + n × blocks × 4096` |
+| `0x11F88`, `0x24` | keeps the box, hold and count of the store just written |
+| `0x10CAE` | steps a frame when a tick counter reaches the hold, wraps at the count |
+
+The animation is a sixth store beside the five slots. Sending one
+replaces the one before it.
+
+The writer has no upper bound. On the RT100, 141 frames of `0xE000` end
+at `0x7B7000`. Frame 142 lands on slot 0. The vendor's cap gives the same
+141 **[JS]**:
+
+    stride = (floor(w × h × 2 / 4096) + 1) × 4096
+    cap    = min(250, floor((flash − 4096) / stride) − 5)
+
+`flash` is 8 MiB, or 7 where the vendor record's `sevenOrEight` says so.
+
+| board | flash | stride | cap | evidence |
+|---|---|---|---|---|
+| RT100, 1379 | 8 MiB | 57344 | 141 | display chip image |
+| K8, 1055 | 7 MiB | 36864 | 194 | driver only |
+
+The update service has no K8 image and its record names no flash size. The
+driver would use 8 MiB. Records of other 128×128 boards say 7, so the K8
+is counted against 7. Its driver class shares the RT100's display
+methods, and `tools/k8-driver-probe.cjs --animation` runs them for three
+frames: `protocol/fixtures/k8-driver-gif.json`. The Rust builder matches
+all 1758 pages. No K8 has played an animation from sharkfin.
+
+sharkfin sends animations to these two boards, full panel, by cable, at
+the still-picture pace. Every other board is refused in the backend.
+
+The hold is one byte. The vendor sends the GIF's first frame delay in
+milliseconds, capped at 255 **[JS]**. The length of the chip's tick is
+not established.
+
+Not traced: what makes the keyboard firmware send `0x24`, animation on a
+mode `24` panel, and any yc500 image other than the RT100's.
 
 ### Drawing, yc3123 [FW]
 
@@ -1319,7 +1397,7 @@ K75 reads bytes 4, 5, 16 and 17 as a u32 and stores the result at
 state offset 8. Its page handler uses a u16 page index, 56-byte pages,
 and ten rotating 4 KiB buffers. The 240×240 frame is 115200 bytes.
 The larger upload limit applies only to device 1195, not its siblings.
-These paths send still pictures. Animated GIF uploads are not implemented.
+Both take still pictures only.
 
 The owner keymaps match their firmware at `0x368C0` (K75) and
 `0x35158` (Shadow-X). The K75 knob press is consumer usage `0xCD`,

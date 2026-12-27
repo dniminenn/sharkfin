@@ -4,8 +4,12 @@
 // Input: main_5c25f3fa.js formatted with prettier --parser babel.
 const fs = require("fs");
 const vm = require("vm");
-if (process.argv.length !== 3)
-  throw Error("Usage: node tools/k8-driver-probe.cjs DRIVER_PRETTY_JS");
+// With --animation it runs the driver's GIF sequence instead of the stills.
+const animation = process.argv[3] === "--animation";
+if (process.argv.length !== (animation ? 4 : 3))
+  throw Error(
+    "Usage: node tools/k8-driver-probe.cjs DRIVER_PRETTY_JS [--animation]",
+  );
 const text = fs.readFileSync(process.argv[2], "utf8");
 const helpers = text.slice(
   text.indexOf("    function xDe(e)"),
@@ -53,7 +57,46 @@ vm.createContext(ctx);
 vm.runInContext(helpers, ctx);
 ctx.announce = vm.runInContext(method("getTFTLCDDataRGBImg"), ctx);
 ctx.pages = vm.runInContext(method("setTFTLCDDataRGBImg"), ctx);
-(async () => {
+// drawFrameToKeyboardGIF: every frame shares one rectangle, the announce is
+// frame 0's with the total count, and the pages follow frame by frame.
+async function gif() {
+  const frames = 3,
+    delay = 100;
+  const args = (frame) => ({
+    currentFrame: frame,
+    frameNum: frames,
+    frameDelay: delay,
+    left: 0,
+    top: 0,
+    right: 128,
+    bottom: 128,
+    imgDataArr: Array.from(
+      { length: 32768 },
+      (_, i) => (i * 37 + 11 + frame * 5) & 255,
+    ),
+  });
+  if (!(await ctx.announce("16", args(0)))) throw Error("failed");
+  const starts = [];
+  for (let frame = 0; frame < frames; frame++) {
+    starts.push(packets.length);
+    if (!(await ctx.pages("16", args(frame)))) throw Error("failed");
+  }
+  let hash = 0xcbf29ce484222325n;
+  for (const p of packets.slice(1))
+    for (const b of Buffer.from(p.hex, "hex"))
+      hash = BigInt.asUintN(64, (hash ^ BigInt(b)) * 0x100000001b3n);
+  const out = {
+    frames,
+    delay,
+    packetHash: hash.toString(16),
+    pages: packets.length - 1,
+    announce: packets[0],
+    first: starts.map((at) => packets[at]),
+    last: packets.at(-1),
+  };
+  console.log(JSON.stringify(out, null, 2));
+}
+async function stills() {
   const out = [];
   for (let slot = 0; slot < 5; slot++) {
     packets.length = 0;
@@ -85,7 +128,8 @@ ctx.pages = vm.runInContext(method("setTFTLCDDataRGBImg"), ctx);
     });
   }
   console.log(JSON.stringify(out, null, 2));
-})().catch((e) => {
+}
+(animation ? gif : stills)().catch((e) => {
   console.error(e);
   process.exit(1);
 });

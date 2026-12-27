@@ -74,6 +74,7 @@ pub fn run() {
             commands::set_clock,
             commands::write_per_key,
             commands::write_screen_image,
+            commands::write_screen_animation,
             commands::read_macro,
             commands::write_macro,
             commands::contribution_bundle,

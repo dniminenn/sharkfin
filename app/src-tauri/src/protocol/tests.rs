@@ -688,6 +688,42 @@ fn k8_packets_match_the_supplied_drivers_executed_builders() {
 }
 
 #[test]
+fn k8_animation_matches_the_supplied_drivers_sequence() {
+    // tools/k8-driver-probe.cjs --animation: three frames, one announce.
+    let v: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/k8-driver-gif.json")).unwrap();
+    let frames: Vec<Vec<u8>> = (0..3)
+        .map(|f| {
+            (0..32768)
+                .map(|i| ((i * 37 + 11 + f * 5) & 255) as u8)
+                .collect()
+        })
+        .collect();
+    let hex = |bytes: &[u8]| bytes.iter().map(|b| format!("{b:02x}")).collect::<String>();
+    let (mut announce, mut pages) = screen_animation_packets(&frames, 100, (0, 0, 128, 128));
+    announce[7] = 0; // Native helper supplies Bit7 after the JS method.
+    assert_eq!(hex(&announce[..18]), v["announce"]["hex"]);
+    // Frame 0, count 3, hold 100, and frame 0's length alone.
+    assert_eq!(&announce[1..6], &[0, 3, 100, 0x00, 0x80]);
+    assert_eq!(pages.len() as u64, v["pages"].as_u64().unwrap());
+    let mut hash = 0xcbf29ce484222325u64;
+    for page in &mut pages {
+        page[7] = 0;
+        for b in page {
+            hash = (hash ^ u64::from(*b)).wrapping_mul(0x100000001b3);
+        }
+    }
+    assert_eq!(format!("{hash:x}"), v["packetHash"]);
+    for (frame, first) in v["first"].as_array().unwrap().iter().enumerate() {
+        let page = &pages[frame * 586];
+        assert_eq!(hex(page), first["hex"]);
+        // The frame index rides in every page and the page index restarts.
+        assert_eq!((page[1], page[4], page[5]), (frame as u8, 0, 0));
+    }
+    assert_eq!(hex(pages.last().unwrap()), v["last"]["hex"]);
+}
+
+#[test]
 fn k75_full_frame_survives_length_and_page_boundaries() {
     let data: Vec<u8> = (0..115200).map(|i| (i * 37 + 11) as u8).collect();
     let announce = screen_announce_packet(0xA5, 0, 1, 0, 115200, (0, 0, 240, 240), 0);

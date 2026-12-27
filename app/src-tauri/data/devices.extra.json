@@ -14823,7 +14823,7 @@
     "bulkKeymap": true
   },
   {
-    "_evidence": "https://github.com/dniminenn/sharkfin/issues/139, reviewed 2026-12-11. USB 3151:4015, identify 1055. Read sweep has a yc500 0x89 keymap and all-FF 0x8A. Owner confirms Common81_Red75, all 81 entries matched, six keys pressed. Four profiles switched and read back. Display 0xAD answers a distinct version. Static lighting tested, rainbow flag 8 confirmed. Driver Darmoshark_setup_2.1.66(WIN20240723).exe from https://darmoshark.cn/uploads/DarmosharkK8.zip: device 1055 is yc500_k72_1_soc, otherSetting Ry. LED kbW/kbH 128/128, isRgb 16, five layers. Its K8 class inherits the display methods of the RT100 class, whose firmware 1379 v108 parses the same 0xA5 and 0x25 packets. The sharkfin builder matches the driver's stream for all five slots (protocol/fixtures/k8-driver.json).",
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/139, reviewed 2026-12-11. USB 3151:4015, identify 1055. Read sweep has a yc500 0x89 keymap and all-FF 0x8A. Owner confirms Common81_Red75, all 81 entries matched, six keys pressed. Four profiles switched and read back. Display 0xAD answers a distinct version. Static lighting tested, rainbow flag 8 confirmed. Driver Darmoshark_setup_2.1.66(WIN20240723).exe from https://darmoshark.cn/uploads/DarmosharkK8.zip: device 1055 is yc500_k72_1_soc, otherSetting Ry. LED kbW/kbH 128/128, isRgb 16, five layers. Its K8 class inherits the display methods of the RT100 class, whose firmware 1379 v108 parses the same 0xA5 and 0x25 packets. The sharkfin builder matches the driver's stream for all five slots (protocol/fixtures/k8-driver.json). https://github.com/dniminenn/sharkfin/issues/161, reviewed 2026-12-27: an owner's board answered the announce, took 586 pages into slot 1 and shows pictures. Animation: the driver sends one announce and then every frame's pages (protocol/fixtures/k8-driver-gif.json); the RT100 keyboard and display chip images 1379 v108_oledv104 parse that sequence, see PROTOCOL.md.",
     "id": 1055,
     "name": "darmoshark_k8",
     "displayName": "K8",
@@ -14853,7 +14853,7 @@
       "mode": "16",
       "layers": 5
     },
-    "_unknown": "No firmware is published for 1055. No remap round trip and no upload round trip on the owner's board."
+    "_unknown": "No firmware is published for 1055. No remap round trip. No K8 has played an animation from sharkfin: that path rests on the RT100 images and the K8 driver, and the frame cap assumes 7 MiB of display flash."
   },
   {
     "_evidence": "OEM catalog inspected 2026-12-06: https://gearhub.top/v4/js/index.3c3a761d.js. Transcribed with tools/extract_vendor_data.py; light tables matched by content, brand-only tables retained with an explicit source prefix. No firmware published for this ID and no hardware write round-trip. Family stays unknown for runtime detection and Setup consent; display uploads, if present, stay read-only. Vendor classifier: yc500.",

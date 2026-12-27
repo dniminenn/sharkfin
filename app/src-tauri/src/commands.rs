@@ -992,10 +992,7 @@ const SCREEN_READY_TRIES: u32 = 10;
 const SCREEN_READY_GAP: Duration = Duration::from_millis(100);
 
 /// One still frame into one of the display's slots. `rgb` is `w * h * 3`
-/// row-major; column order and pixel format are applied here. Flash, so
-/// the cooldown applies. Poll the announce until ready; abandon the pages
-/// if it never is, so a half-written frame does not go out. The outcome
-/// is kept for the bundle.
+/// row-major; column order and pixel format are applied here.
 #[tauri::command(async)]
 pub fn write_screen_image(
     state: tauri::State<AppState>,
@@ -1069,32 +1066,79 @@ pub fn write_screen_image(
         ));
     }
 
-    flash_cooldown(&state);
-    let mut outcome = ops::ScreenOutcome {
+    let announce = crate::protocol::screen_announce_packet(
+        announce,
+        slot,
+        1,
+        0,
+        data.len() as u32,
+        (0, 0, screen.w, screen.h),
+        0,
+    );
+    let pages = crate::protocol::screen_page_packets(page_op, slot, 1, 0, &data);
+    let outcome = ops::ScreenOutcome {
         device,
         slot,
         slots,
+        frames: 1,
         accepted: false,
         pages: 0,
     };
-    let out = with_writable(&state, |t, _| {
-        let bbox = (0, 0, screen.w, screen.h);
-        let pkt = crate::protocol::screen_announce_packet(
-            announce,
-            slot,
-            1,
-            0,
-            data.len() as u32,
-            bbox,
-            0,
-        );
+    screen_upload(&state, &announce, &pages, outcome)
+}
+
+/// An animation into the display's animation store, which is separate from
+/// the picture slots. `rgb` is every frame end to end, each `w * h * 3`
+/// row-major. `delay` is how long each frame is held. Which boards take
+/// one, and how many frames, is `ScreenDrawRules::anim_frames`.
+#[tauri::command(async)]
+pub fn write_screen_animation(
+    state: tauri::State<AppState>,
+    rgb: Vec<u8>,
+    frames: usize,
+    delay: u8,
+) -> Result<(), String> {
+    require_cable(&state)?;
+    let (device, slots, plan) = {
+        let inner = state.inner.lock();
+        let spec = &inner.open.as_ref().ok_or("no keyboard connected")?.spec;
+        (
+            spec.id,
+            spec.screen.as_ref().map_or(1, ops::screen_slots),
+            ops::screen_animation(spec, &rgb, frames, delay),
+        )
+    };
+    let (announce, pages) = plan?;
+    let outcome = ops::ScreenOutcome {
+        device,
+        slot: 0,
+        slots,
+        frames,
+        accepted: false,
+        pages: 0,
+    };
+    screen_upload(&state, &announce, &pages, outcome)
+}
+
+/// The wire half of a display upload: cooldown, announce, pages, settle.
+/// Flash, so the cooldown applies. Poll the announce until ready; abandon
+/// the pages if it never is, so a half-written frame does not go out. The
+/// outcome is kept for the bundle.
+fn screen_upload(
+    state: &tauri::State<AppState>,
+    announce: &[u8; crate::protocol::REPORT_LEN],
+    pages: &[[u8; crate::protocol::REPORT_LEN]],
+    mut outcome: ops::ScreenOutcome,
+) -> Result<(), String> {
+    flash_cooldown(state);
+    let out = with_writable(state, |t, _| {
         let mut ready = false;
         for _ in 0..SCREEN_READY_TRIES {
             // The announce is a write dressed as a read: it answers, but
             // only once the display has room for the frame. Not ready looks
             // like a different answer or none at all; anything else is the
             // transport failing and is reported as that, not as a refusal.
-            match t.roundtrip_packet(&pkt) {
+            match t.roundtrip_packet(announce) {
                 Ok(reply) if reply[1] == 1 => {
                     ready = true;
                     break;
@@ -1110,10 +1154,10 @@ pub fn write_screen_image(
             ));
         }
         outcome.accepted = true;
-        // Vendor still-image uploads wait after acceptance before sending pages.
+        // The vendor waits after acceptance before sending pages.
         std::thread::sleep(SCREEN_READY_GAP);
-        for page in crate::protocol::screen_page_packets(page_op, slot, 1, 0, &data) {
-            t.send(&page)?;
+        for page in pages {
+            t.send(page)?;
             outcome.pages += 1;
             std::thread::sleep(SCREEN_PAGE_GAP);
         }
@@ -1122,7 +1166,7 @@ pub fn write_screen_image(
     });
     state.inner.lock().screen_write = Some(outcome);
     // Spaced from the end of the batch, not from before it began.
-    stamp_write(&state);
+    stamp_write(state);
     out
 }
 

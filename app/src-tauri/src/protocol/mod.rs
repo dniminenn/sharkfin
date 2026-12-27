@@ -472,6 +472,32 @@ pub fn screen_page_packets(
         .collect()
 }
 
+/// The announce and the pages of an animation.
+///
+/// One announce, built from frame 0, carries the frame count and the hold
+/// time. Every frame's pages follow with the frame index in `[1]` and the
+/// page index restarting at 0. The announce handler zeroes the stored frame
+/// and the page handler adopts the index a page carries, so a second
+/// announce would send the board back to frame 0.
+///
+/// Every frame must be as long as the first: the display places frame `n`
+/// at `n` times the announced length, rounded up to a 4 KiB block.
+pub fn screen_animation_packets(
+    frames: &[Vec<u8>],
+    delay: u8,
+    bbox: (u16, u16, u16, u16),
+) -> ([u8; REPORT_LEN], Vec<[u8; REPORT_LEN]>) {
+    let count = frames.len() as u8;
+    let len = frames.first().map_or(0, Vec::len) as u32;
+    let announce = screen_announce_packet(0xA5, 0, count, delay, len, bbox, 0);
+    let pages = frames
+        .iter()
+        .enumerate()
+        .flat_map(|(index, data)| screen_page_packets(0x25, index as u8, count, delay, data))
+        .collect();
+    (announce, pages)
+}
+
 /// Year big-endian at 8..10, then month, day, hour, minute, second, one byte
 /// each: all past the checksum, which covers 0..=6 only. The RT100 image
 /// reads bytes 8 to 14 and nothing else.

@@ -1083,10 +1083,7 @@ pub async fn write_screen_image(rgb: Vec<u8>, slot: u8) -> Result<(), JsValue> {
         ));
     }
 
-    flash_cooldown().await;
-    let _busy = acquire().await;
-    let (t, _) = get_open(true)?;
-    let pkt = protocol::screen_announce_packet(
+    let announce = protocol::screen_announce_packet(
         announce,
         slot,
         1,
@@ -1095,19 +1092,59 @@ pub async fn write_screen_image(rgb: Vec<u8>, slot: u8) -> Result<(), JsValue> {
         (0, 0, screen.w, screen.h),
         0,
     );
-    let mut outcome = ops::ScreenOutcome {
+    let pages = protocol::screen_page_packets(page_op, slot, 1, 0, &data);
+    let outcome = ops::ScreenOutcome {
         device,
         slot,
         slots,
+        frames: 1,
         accepted: false,
         pages: 0,
     };
+    screen_upload(&announce, &pages, outcome).await
+}
+
+/// An animation into the display's animation store. Same rules as
+/// commands.rs: `rgb` is every frame end to end, and the registry decides
+/// which boards take one and how many frames.
+#[wasm_bindgen]
+pub async fn write_screen_animation(rgb: Vec<u8>, frames: usize, delay: u8) -> Result<(), JsValue> {
+    require_cable()?;
+    let (device, slots, plan) = {
+        let (_, spec) = get_open(false)?;
+        (
+            spec.id,
+            spec.screen.as_ref().map_or(1, ops::screen_slots),
+            ops::screen_animation(&spec, &rgb, frames, delay),
+        )
+    };
+    let (announce, pages) = plan?;
+    let outcome = ops::ScreenOutcome {
+        device,
+        slot: 0,
+        slots,
+        frames,
+        accepted: false,
+        pages: 0,
+    };
+    screen_upload(&announce, &pages, outcome).await
+}
+
+/// The wire half of a display upload: cooldown, announce, pages, settle.
+async fn screen_upload(
+    announce: &[u8; protocol::REPORT_LEN],
+    pages: &[[u8; protocol::REPORT_LEN]],
+    mut outcome: ops::ScreenOutcome,
+) -> Result<(), JsValue> {
+    flash_cooldown().await;
+    let _busy = acquire().await;
+    let (t, _) = get_open(true)?;
     let mut ready = false;
     for _ in 0..SCREEN_READY_TRIES {
         // Not ready looks like a different answer or none at all; anything
         // else is the transport failing and is reported as that, not as a
         // refusal.
-        match t.roundtrip_packet(&pkt).await {
+        match t.roundtrip_packet(announce).await {
             Ok(reply) if reply[1] == 1 => {
                 ready = true;
                 break;
@@ -1122,11 +1159,11 @@ pub async fn write_screen_image(rgb: Vec<u8>, slot: u8) -> Result<(), JsValue> {
         return Err(JsValue::from_str("the display did not accept the picture"));
     }
     outcome.accepted = true;
-    // Match the still-image uploader's post-acceptance settling time.
+    // The vendor waits after acceptance before sending pages.
     sleep_ms(SCREEN_READY_GAP_MS).await;
     let mut sent = Ok(());
-    for page in protocol::screen_page_packets(page_op, slot, 1, 0, &data) {
-        if let Err(e) = t.send(&page).await {
+    for page in pages {
+        if let Err(e) = t.send(page).await {
             sent = Err(fail(e));
             break;
         }
