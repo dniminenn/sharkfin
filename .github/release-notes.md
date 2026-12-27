@@ -1,5 +1,13 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.7
+
+- Send animated GIFs to the display of the Darmoshark K8 and the Epomaker RT100 (issue #161). The animation is kept beside the five picture slots: up to 194 frames on the K8 and 141 on the RT100.
+- Add Akko 5087S device 2946 from issue #177, with its key picture, four profiles, whole-layer remapping and the rainbow setting its owner found.
+- Add Epomaker EP64 device 1173 from issue #168, with its key picture. It was reported through its 2.4G receiver, so Setup is still required before changes.
+- Add KeyCool K20 device 2615 from issue #173. It accepts changes without Setup, and the K20 PRO key picture is drawn once it has been matched against the board.
+- Draw the MonsGeek M1 V5 TMR (devices 2247 and 4212, issues #176 and #174) and the Keydous NJ81-MAX CP (device 4207, issue #169) with their own key pictures from the start.
+
 ## What changed in 0.13.6
 
 - Add Akko 3068B Plus device 447 from issue #163, with its key picture, four profiles, whole-layer remapping and rainbow lighting.
