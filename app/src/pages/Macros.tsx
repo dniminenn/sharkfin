@@ -17,6 +17,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import { sharedDelay, withDelay } from "@/lib/macro-delays";
 import Waiting from "@/components/Waiting";
 import KeyboardView from "@/components/KeyboardView";
 import { useBoardLayout } from "@/lib/layout-loader";
@@ -333,6 +334,24 @@ export default function MacrosPage({ device }: { device: ConnectedDevice | null 
             {t("Empty. Hit Record to capture a sequence, or build a mouse key below.")}
           </p>
         ) : (
+          <>
+          {events.length > 1 && !recording && (
+            <div className="flex items-center justify-end gap-3 pb-1 pr-6 text-sm">
+              <label className="flex items-center gap-1 text-xs text-muted-foreground">
+                {t("all delays")}
+                <Input
+                  type="number"
+                  min={0}
+                  max={65535}
+                  value={sharedDelay(events) ?? ""}
+                  onChange={(ev) => setEvents((prev) => withDelay(prev, Number(ev.target.value)))}
+                  className="h-7 w-20"
+                />
+                {t("ms")}
+              </label>
+              <span className="w-3.5" />
+            </div>
+          )}
           <ScrollArea className={cn(events.length > 8 && "h-64")}>
             <div className="space-y-1 pr-3">
               {events.map((e, i) => (
@@ -369,6 +388,7 @@ export default function MacrosPage({ device }: { device: ConnectedDevice | null 
               ))}
             </div>
           </ScrollArea>
+          </>
         )}
 
         <Strip className="flex flex-wrap items-center gap-2 text-sm">

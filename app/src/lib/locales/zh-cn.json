@@ -204,6 +204,7 @@
  "An animated GIF is sent as an animation, up to {n} frames. It is kept apart from the slots and replaces the animation already there.": "动态 GIF 会作为动画发送，最多 {n} 帧。动画与图片槽位分开保存，并会替换原有的动画。",
  "this display holds {n} frames and the GIF has more": "这块屏幕最多存放 {n} 帧，这个 GIF 超出了",
  "Zigzag": "之字形",
+ "all delays": "全部延迟",
  "connect a keyboard": "请连接键盘",
  "could not prepare the picture": "无法处理这张图片",
  "default": "默认",
