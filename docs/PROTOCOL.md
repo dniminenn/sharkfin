@@ -260,7 +260,7 @@ Opcode shared. Packet **[HW]**.
 - Flags nibble: `7` fixed colour, `8` rainbow on most boards. Modes 22/23
   invert it (`0` rainbow, `4` fixed). Some boards read the two the other way
   round, and it splits inside both families, so it is per board and not per
-  family. Every renderer dispatches the nibble the same way, a `cmp #6` for
+  family. Their renderers dispatch the nibble the same way, a `cmp #6` for
   the preset indices and then the two values by exact compare, one branch
   painting the colour the packet carried and the other walking its own, so
   which is which can be read off any image. 33 of the 133 boards whose
@@ -271,6 +271,25 @@ Opcode shared. Packet **[HW]**.
   `NORMAL`); `data/led-flags.vendor.json` lists it for 1074 boards and it
   agrees with every firmware verdict but the X65HE's. Boards without
   published firmware take it from there. **[JS]**
+- A third reading, on the oldest lineage (the vendor's `yzw` records):
+
+  | nibble | MK680 (150, v207) |
+  |---|---|
+  | 0..5 | preset table at `0x0101BC80`: red, green, blue, orange, magenta, yellow |
+  | 6 | rainbow, the palette walk |
+  | 7 | the packet's RGB |
+  | 8 | no branch |
+
+  The renderers are at `0x0101327C` and `0x01014A6E`; the image is linked
+  at `0x01000200`. The SK1 (77, v204), SK3 (119, v206) and MK870 (195 v216,
+  1056 v201) images carry the same dispatch, and the MK680's brightness
+  table has seven levels, 0..6. **[FW]** The vendor's older driver sets the
+  pair on that lineage's base class, 51 boards, and its classes agree with
+  all 86 firmware verdicts it shares with `data/led-flags.json`. **[JS]**
+  `tools/led_flags.py` does not recognise this dispatch. Two registry boards
+  are on it: the GamaKay LK67 (149), by `ledFlagsLow` in its hand-added
+  record, and the Swift68 Knob (4037), by its vendor record. The owner's
+  swap does not apply to them.
 - Akko 3098B (69, firmware 2.11): `7` rainbow, `8` fixed, confirmed by
   the owner. LEDPARAM write/readback and restoration were tested on USB.
   `ledFlagsSwapped: true` in the hand-added record takes precedence over
@@ -325,7 +344,9 @@ speed and brightness ranges, is per board: the vendor's light table
 (`data/light-layouts.json`, keyed by the record's `lightLayout` name) lists
 them **[JS]**. Most boards have 1..19; the Akko V5 HE lineage and its
 siblings have 23 and 24 instead of the host-fed ones and only two wave
-directions; the MK12 and MK14 take speed and brightness 0..7.
+directions; the MK12 and MK14 take speed and brightness 0..7. Tables for
+boards the vendor's current build no longer lists are kept by hand in
+`data/light-layouts.extra.json`: the LK67's, from the vendor's older driver.
 
 Caps LED Swap, key function `[0x0A, 17, 0, 0]`, lights that key white
 while caps lock is active. No command sets the colour. A per-key pattern

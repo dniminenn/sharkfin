@@ -95,6 +95,13 @@ pub struct DeviceSpec {
     /// (docs/PROTOCOL.md).
     #[serde(default)]
     pub led_flags_swapped: bool,
+    /// This board reads 6 as the rainbow and 7 as the packet colour, with
+    /// six preset colours below them; 8 paints nothing defined. Set by a
+    /// firmware or vendor record whose rainbow is 6, or by a hand-added
+    /// record that cites the vendor driver's class for the board. The
+    /// owner's swap does not apply to it (docs/PROTOCOL.md).
+    #[serde(default)]
+    pub led_flags_low: bool,
     /// "hardware", "firmware", "vendor driver", or empty for the default.
     #[serde(default, skip_deserializing)]
     pub led_flags_source: &'static str,
@@ -213,6 +220,7 @@ impl DeviceSpec {
     pub fn led_wire(&self) -> crate::protocol::LedWire {
         crate::protocol::LedWire {
             swapped: self.led_flags_swapped,
+            low: self.led_flags_low,
             speed_max: if self.family == "gen2" { 4 } else { 5 },
             brightness_max: self
                 .light
@@ -396,14 +404,25 @@ pub fn build_id() -> String {
 
 static DEVICES_JSON: &str = include_str!("../data/devices.json");
 static LIGHT_LAYOUTS_JSON: &str = include_str!("../data/light-layouts.json");
+static LIGHT_LAYOUTS_EXTRA_JSON: &str = include_str!("../data/light-layouts.extra.json");
 static LED_FLAGS_JSON: &str = include_str!("../data/led-flags.json");
 static LED_FLAGS_VENDOR_JSON: &str = include_str!("../data/led-flags.vendor.json");
 
 /// One board's LEDPARAM flags reading. `rainbow` is the nibble that paints
-/// the rainbow: 8 on most boards, 7 on the rest.
+/// the rainbow: 8 on most boards, 7 on some, 6 on the oldest lineage.
 #[derive(Deserialize)]
 struct LedFlagRecord {
     rainbow: u8,
+}
+
+fn light_layouts(json: &str, file: &str) -> std::collections::HashMap<String, LightLayoutSpec> {
+    match serde_json::from_str(json) {
+        Ok(v) => v,
+        Err(e) => {
+            log::error!("data/{file} failed to parse: {e}");
+            Default::default()
+        }
+    }
 }
 
 fn led_flag_records(json: &str, file: &str) -> std::collections::HashMap<String, LedFlagRecord> {
@@ -419,16 +438,19 @@ fn led_flag_records(json: &str, file: &str) -> std::collections::HashMap<String,
 /// The bundle's line on how this board's flags nibble is read: the two
 /// values, the evidence, and the owner's override when there is one.
 pub fn led_flags_note(spec: &DeviceSpec, owner: Option<bool>) -> String {
+    let source = if spec.led_flags_source.is_empty() {
+        "default"
+    } else {
+        spec.led_flags_source
+    };
+    if spec.led_flags_low {
+        return format!("6 rainbow, 7 fixed ({source})");
+    }
     let swapped = owner.unwrap_or(spec.led_flags_swapped);
     let pair = if swapped {
         "7 rainbow, 8 fixed"
     } else {
         "7 fixed, 8 rainbow"
-    };
-    let source = if spec.led_flags_source.is_empty() {
-        "default"
-    } else {
-        spec.led_flags_source
     };
     match owner {
         Some(o) if o != spec.led_flags_swapped => {
@@ -448,29 +470,31 @@ pub fn all() -> Vec<DeviceSpec> {
             return Vec::new();
         }
     };
-    let lights: std::collections::HashMap<String, LightLayoutSpec> =
-        match serde_json::from_str(LIGHT_LAYOUTS_JSON) {
-            Ok(v) => v,
-            Err(e) => {
-                log::error!("data/light-layouts.json failed to parse: {e}");
-                Default::default()
-            }
-        };
+    let mut lights = light_layouts(LIGHT_LAYOUTS_JSON, "light-layouts.json");
+    // Tables for boards the vendor's current build no longer lists. The
+    // generated file is keyed by minified names, which these avoid.
+    lights.extend(light_layouts(
+        LIGHT_LAYOUTS_EXTRA_JSON,
+        "light-layouts.extra.json",
+    ));
     let firmware = led_flag_records(LED_FLAGS_JSON, "led-flags.json");
     let vendor = led_flag_records(LED_FLAGS_VENDOR_JSON, "led-flags.vendor.json");
     for d in &mut devices {
         d.light = lights.get(&d.light_layout).cloned();
         let id = d.id.to_string();
-        let (swapped, source) = if d.led_flags_swapped {
-            (true, "hardware")
+        let (rainbow, source) = if d.led_flags_swapped {
+            (FLAGS_SWAPPED_RAINBOW, "hardware")
+        } else if d.led_flags_low {
+            (FLAGS_LOW_RAINBOW, "vendor driver")
         } else {
             match (firmware.get(&id), vendor.get(&id)) {
-                (Some(r), _) => (r.rainbow == FLAGS_SWAPPED_RAINBOW, "firmware"),
-                (None, Some(r)) => (r.rainbow == FLAGS_SWAPPED_RAINBOW, "vendor driver"),
-                (None, None) => (false, ""),
+                (Some(r), _) => (r.rainbow, "firmware"),
+                (None, Some(r)) => (r.rainbow, "vendor driver"),
+                (None, None) => (0, ""),
             }
         };
-        d.led_flags_swapped = swapped;
+        d.led_flags_swapped = rainbow == FLAGS_SWAPPED_RAINBOW;
+        d.led_flags_low = rainbow == FLAGS_LOW_RAINBOW;
         d.led_flags_source = source;
     }
     devices
@@ -479,6 +503,8 @@ pub fn all() -> Vec<DeviceSpec> {
 /// The flags nibble that paints the rainbow on the boards that read it the
 /// other way round.
 const FLAGS_SWAPPED_RAINBOW: u8 = 7;
+/// The rainbow nibble on the lineage that keeps 7 for the packet colour.
+const FLAGS_LOW_RAINBOW: u8 = 6;
 
 pub fn by_id(id: u32) -> Option<DeviceSpec> {
     all().into_iter().find(|d| d.id == id)
@@ -692,6 +718,67 @@ mod tests {
             "the X86 lineage reads 8 as the rainbow"
         );
         assert!(!x86.led_wire().swapped);
+    }
+
+    /// The oldest lineage: 6 is the rainbow, 7 the packet colour, and 8
+    /// paints nothing defined (MK680 `150_v207`). The LK67 is the vendor's
+    /// older driver record for device 149, the Swift68 Knob its current one.
+    #[test]
+    fn the_oldest_lineage_sends_six_for_the_rainbow() {
+        use crate::protocol::LedParam;
+        let reply = |packet: &[u8]| {
+            let mut r = packet.to_vec();
+            r[0] = 0x87;
+            r
+        };
+        for id in [149, 4037] {
+            let d = by_id(id).expect("board present");
+            assert!(d.led_flags_low, "device {id}");
+            assert!(!d.led_flags_swapped, "device {id}");
+            assert_eq!(d.led_flags_source, "vendor driver");
+            let wire = d.led_wire();
+            assert_eq!(wire.brightness_max, 6, "device {id}");
+            let mut led = LedParam {
+                mode: 4,
+                speed: 2,
+                brightness: 6,
+                option: 1,
+                dazzle: true,
+                r: 10,
+                g: 20,
+                b: 30,
+            };
+            let rainbow = led.to_packet_for(wire);
+            assert_eq!(rainbow[3], 6, "brightness is not clamped to 4");
+            assert_eq!(rainbow[4], 0x16, "option 1, rainbow 6");
+            assert!(
+                LedParam::from_reply_for(&reply(&rainbow), wire)
+                    .unwrap()
+                    .dazzle
+            );
+            led.dazzle = false;
+            let fixed = led.to_packet_for(wire);
+            assert_eq!(fixed[4], 0x17, "option 1, packet colour 7");
+            let back = LedParam::from_reply_for(&reply(&fixed), wire).unwrap();
+            assert!(!back.dazzle);
+            assert_eq!((back.r, back.g, back.b), (10, 20, 30));
+            // Preset 3 is this lineage's orange, not the common table's.
+            let mut preset = fixed;
+            preset[4] = 0x03;
+            let back = LedParam::from_reply_for(&reply(&preset), wire).unwrap();
+            assert_eq!((back.r, back.g, back.b), (0xFF, 0x50, 0x00));
+            assert_eq!(
+                led_flags_note(&d, None),
+                "6 rainbow, 7 fixed (vendor driver)"
+            );
+            assert_eq!(
+                led_flags_note(&d, Some(true)),
+                "6 rainbow, 7 fixed (vendor driver)"
+            );
+        }
+        let lk67 = by_id(149).unwrap().light.expect("LK67 table");
+        let modes: Vec<u8> = lk67.effects.iter().map(|e| e.mode).collect();
+        assert_eq!(modes, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16]);
     }
 
     /// Drawing is granted per lineage, never per family alone. yc3123 boards

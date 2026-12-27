@@ -1,0 +1,85 @@
+{
+ "yzw_lk67": {
+  "rgb": true,
+  "brightnessMax": 6,
+  "effects": [
+   {
+    "mode": 1,
+    "rgb": true
+   },
+   {
+    "mode": 2,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 3,
+    "speedMax": 4
+   },
+   {
+    "mode": 4,
+    "speedMax": 4,
+    "options": [
+     "Right",
+     "Left",
+     "Down",
+     "Up"
+    ]
+   },
+   {
+    "mode": 5,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 6,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 7,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 8,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 9,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 10,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 11,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 12,
+    "speedMax": 4
+   },
+   {
+    "mode": 14,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 15,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 16,
+    "speedMax": 4,
+    "rgb": true
+   }
+  ]
+ }
+}

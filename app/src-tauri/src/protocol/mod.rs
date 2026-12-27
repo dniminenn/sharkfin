@@ -839,6 +839,11 @@ pub struct LedWire {
     /// The lineage whose firmware reads the flags nibble the other way round
     /// (`DeviceSpec::led_flags_swapped`).
     pub swapped: bool,
+    /// The lineage whose firmware reads 6 as the rainbow and 7 as the packet
+    /// colour, with six presets below them (`DeviceSpec::led_flags_low`).
+    /// The renderer tests the nibble by exact value and paints nothing
+    /// defined for 8 **[FW]** (MK680, `150_v207`).
+    pub low: bool,
     /// The wire value for host speed 0, the slowest; host speed `s` goes out
     /// as `speed_max - s`. yc500 is 5, so the wire runs 1..5 **[HW]** (X86).
     /// gen2 is 4, so the wire runs 0..4: the 2268 renderer (`0x080083e8`)
@@ -856,12 +861,14 @@ pub struct LedWire {
 impl LedWire {
     pub const YC500: LedWire = LedWire {
         swapped: false,
+        low: false,
         speed_max: 5,
         brightness_max: 4,
         colour_scale: 255,
     };
     pub const GEN2: LedWire = LedWire {
         swapped: false,
+        low: false,
         speed_max: 4,
         brightness_max: 4,
         colour_scale: 255,
@@ -886,6 +893,32 @@ const COMMON_COLORS: [(u8, u8, u8); 7] = [
     (0x00, 0x00, 0xFF),
     (0xFF, 0x00, 0xFF),
 ];
+
+/// Preset colours 0..5 on the lineage that reads 6 as the rainbow: red,
+/// green, blue, orange, magenta, yellow **[FW]** (MK680, `150_v207`).
+const COMMON_COLORS_LOW: [(u8, u8, u8); 6] = [
+    (0xFF, 0x00, 0x00),
+    (0x00, 0xFF, 0x00),
+    (0x00, 0x00, 0xFF),
+    (0xFF, 0x50, 0x00),
+    (0xFF, 0x00, 0xFF),
+    (0xFF, 0xFF, 0x00),
+];
+
+/// The rainbow nibble on that lineage. Its packet colour is 7, as on most
+/// boards.
+const FLAG_DAZZLE_LOW: u8 = 6;
+
+/// `(fixed colour, rainbow, presets)` for a board's flags nibble.
+fn flags_for(wire: LedWire) -> (u8, u8, &'static [(u8, u8, u8)]) {
+    if wire.low {
+        (FLAG_FIXED, FLAG_DAZZLE_LOW, &COMMON_COLORS_LOW)
+    } else if wire.swapped {
+        (FLAG_DAZZLE, FLAG_FIXED, &COMMON_COLORS_SWAPPED)
+    } else {
+        (FLAG_FIXED, FLAG_DAZZLE, &COMMON_COLORS)
+    }
+}
 
 /// Preset colours 0..6 on the swapped-nibble lineage: red, green, blue,
 /// orange, magenta, amber, warm white.
@@ -917,7 +950,7 @@ impl LedParam {
     /// nibble by exact value, so the two constants simply trade places;
     /// nothing else in the packet moves.
     pub fn to_packet_for(self, wire: LedWire) -> [u8; REPORT_LEN] {
-        let (fixed, dazzle) = flags_pair(wire.swapped);
+        let (fixed, dazzle, _) = flags_for(wire);
         let (mut r, mut g, mut b) = floor_black(self.r, self.g, self.b);
         if (r, g, b) == (0xFF, 0xFF, 0xFF) {
             (r, g, b) = (0xFA, 0xFA, 0xFA);
@@ -965,12 +998,7 @@ impl LedParam {
         if reply.len() < 8 || reply[0] != cmd::GET_LEDPARAM {
             return None;
         }
-        let (fixed, dazzle_flag) = flags_pair(wire.swapped);
-        let presets = if wire.swapped {
-            &COMMON_COLORS_SWAPPED
-        } else {
-            &COMMON_COLORS
-        };
+        let (fixed, dazzle_flag, presets) = flags_for(wire);
         let mode = reply[1];
         let flags = reply[4];
         let nibble = flags & 0x0F;

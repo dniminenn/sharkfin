@@ -363,7 +363,7 @@ export default function LightingPage({ device }: { device: ConnectedDevice | nul
             />
           </label>
         </div>
-        {!colorless && (
+        {!colorless && !device?.spec.ledFlagsLow && (
           <p className="text-xs text-muted-foreground">
             {owned ? (
               <>

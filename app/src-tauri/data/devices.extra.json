@@ -14728,7 +14728,8 @@
     }
   },
   {
-    "_evidence": "https://github.com/dniminenn/sharkfin/issues/134, reviewed 2026-11-30. USB 0461:4002, identify 149, yc500 0x89 keymap and all-FF 0x8A. Owner confirms Common67_HF68 at 70/70 entries and six pressed keys. Four profiles switched and read back. Caps to Esc whole-layer remap read back, pressed and restored. Lighting is reported faulty; no edge command or rainbow flag is established.",
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/134, reviewed 2026-12-27. USB 0461:4002, identify 149, yc500 0x89 keymap and all-FF 0x8A. Owner confirms Common67_HF68 at 70/70 entries and six pressed keys. Four profiles switched and read back. Caps to Esc whole-layer remap read back, pressed and restored. Lighting: the vendor's older driver (iotdriver.qmk.top, main_a9c2014d.js) lists device 149 as yzw_lk67 with its own class, whose base sends 6 for the rainbow and 7 for the packet colour, and with the light table kept as yzw_lk67 in light-layouts.extra.json, brightness 0 to 6. The MK680 (device 150, same USB id, same driver base) publishes firmware v207: its renderers at 0x0101327c and 0x01014a6e send 0 to 5 to a six-colour table, 6 to the palette walk and 7 to the packet colour, and 8 reaches no branch. Its brightness table has seven levels. The same dispatch is in the SK1, SK3 and MK870 images.",
+    "_unknown": "No LK67 firmware is published, so the flags and the brightness range rest on the vendor driver and the MK680 image. The owner reported lighting as faulty without naming effects. The owner says the board has edge lighting; no edge command is established. Speed goes out as 1 to 5, inside the six-entry tables of the MK680 image; the vendor sends 0 to 4.",
     "id": 149,
     "name": "gamakay_lk67",
     "displayName": "LK67",
@@ -14738,12 +14739,13 @@
     "productId": 16386,
     "internalName": "gamakay_lk67",
     "keyLayout": "Local67_GamaKay_LK67",
-    "lightLayout": "",
+    "lightLayout": "yzw_lk67",
     "sideLightLayout": "",
     "profiles": 4,
     "magnetic": false,
     "family": "yc500",
     "bulkKeymap": true,
+    "ledFlagsLow": true,
     "features": {
       "knob": [
         "AudioVolumeDown",

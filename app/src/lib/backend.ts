@@ -76,6 +76,9 @@ export interface DeviceSpec {
   /** Firmware lineage that reads the lighting flags nibble the other way
    * round; the backends encode and decode accordingly. */
   ledFlagsSwapped?: boolean;
+  /** Firmware lineage that reads 6 as the rainbow and 7 as the chosen
+   * colour. The swap does not apply to it. */
+  ledFlagsLow?: boolean;
   /** The backlight effects this board's firmware has, from the vendor's
    * per-board table. Absent when the table has no entry. */
   light?: LightLayout | null;

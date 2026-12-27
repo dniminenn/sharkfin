@@ -62,12 +62,13 @@
     "productId": 16386,
     "internalName": "gamakay_lk67",
     "keyLayout": "Local67_GamaKay_LK67",
-    "lightLayout": "",
+    "lightLayout": "yzw_lk67",
     "sideLightLayout": "",
     "profiles": 4,
     "magnetic": false,
     "family": "yc500",
     "bulkKeymap": true,
+    "ledFlagsLow": true,
     "features": {
       "knob": [
         "AudioVolumeDown",
