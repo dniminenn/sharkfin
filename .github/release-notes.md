@@ -1,5 +1,11 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.8
+
+- The Macros page has an "all delays" field that sets every delay in a macro at once, including to 0 (issue #160).
+- The AppImage no longer opens a gray window on systems with a recent Mesa graphics driver (issue #164). It uses the system's Wayland libraries when the system has them.
+- GamaKay LK67 device 149 (issue #134) and PIIFOX Swift68 Knob device 4037: Rainbow is sent the way these boards read it, and brightness runs 0 to 6. The LK67 shows its own list of effects.
+
 ## What changed in 0.13.7
 
 - Send animated GIFs to the display of the Darmoshark K8 and the Epomaker RT100 (issue #161). The animation is kept beside the five picture slots: up to 194 frames on the K8 and 141 on the RT100.
