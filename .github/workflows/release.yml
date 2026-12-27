@@ -143,10 +143,15 @@ jobs:
           # The image carries its own glib, and GIO loads the host's modules
           # into it. A newer host (Debian 13 gvfs, issue #2) fails the symbol
           # lookup and prints two errors per launch. Point GIO at the image.
-          grep -q 'apprun-hooks' "$work/root/AppRun"
+          # AppRun runs only the hooks it names, after the GTK hook sets APPDIR.
+          test -d "$work/root/usr/lib/x86_64-linux-gnu/gio/modules"
           cat > "$work/root/apprun-hooks/sharkfin-gio.sh" <<'HOOK'
-          export GIO_MODULE_DIR="$APPDIR/usr/lib/gio/modules"
+          export GIO_MODULE_DIR="$APPDIR/usr/lib/x86_64-linux-gnu/gio/modules"
           HOOK
+          gtk='source "$this_dir"/apprun-hooks/"linuxdeploy-plugin-gtk.sh"'
+          gio='source "$this_dir"/apprun-hooks/"sharkfin-gio.sh"'
+          grep -q -x -F "$gtk" "$work/root/AppRun"
+          sed -i "\|^${gtk}\$|a ${gio}" "$work/root/AppRun"
           # Mesa comes from the host and links the host's libwayland-client.
           # The image's older copy loads first, a newer Mesa cannot resolve
           # its symbols against it, and the window stays gray (issue #164).
@@ -170,7 +175,11 @@ jobs:
             echo "AppRun.wrapped is mode $mode" >&2
             exit 1
           fi
-          grep -q 'GIO_MODULE_DIR' "$work/check/apprun-hooks/sharkfin-gio.sh"
+          grep -q -x -F 'export GIO_MODULE_DIR="$APPDIR/usr/lib/x86_64-linux-gnu/gio/modules"' \
+            "$work/check/apprun-hooks/sharkfin-gio.sh"
+          grep -q -x -F "$gio" "$work/check/AppRun"
+          unsquashfs -o "$off2" -l "$work/fixed.AppImage" > "$work/listing"
+          grep -q '/usr/lib/x86_64-linux-gnu/gio/modules/libgiognutls\.so$' "$work/listing"
           python3 tools/appimage_wayland.py --check "$work/check"
           if unsquashfs -o "$off2" -l "$work/fixed.AppImage" \
             | grep -q -E '/usr/lib/libwayland-(client|server)\.so\.0$'; then
