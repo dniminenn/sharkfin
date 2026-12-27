@@ -1095,7 +1095,7 @@
   },
   {
     "_why": "In MonsGeek's own Driver tables (app.monsgeek.com), not in gearhub, which is the bundle the registry is extracted from. MonsGeek ships the same driver with its own catalogue.",
-    "_evidence": "Transcribed by tools/extract_vendor_data.py from the MonsGeek web build saved 2026-09-11 under ~/vendor-builds/monsgeek-20260911, family from the factory switch in that build (findRy5088Device is gen2, findYC300Device and findYC3121Device are yc500). Light layout names are minified per brand and mapped onto gearhub's common table: main Ee, we, ut, ml, Wc, Zm, ny, ay, _e, O, MT, R, ET onto S; sides xe, te, ry onto $. No hardware report yet.",
+    "_evidence": "Transcribed by tools/extract_vendor_data.py from the MonsGeek web build saved 2026-09-11 under ~/vendor-builds/monsgeek-20260911, family from the factory switch in that build (findRy5088Device is gen2, findYC300Device and findYC3121Device are yc500). Light layout names are minified per brand and mapped onto gearhub's common table: main Ee, we, ut, ml, Wc, Zm, ny, ay, _e, O, MT, R, ET onto S; sides xe, te, ry onto $. Hardware report: https://github.com/dniminenn/sharkfin/issues/176, reviewed 2026-12-27. USB 3151:5030, identify 0x08c7 = 2247, gen2 0x8A keymap. Owner confirms Common82_M1_V5_TMR and reports everything tried worked. 84 of 84 entries match with no twin keys. Local82_MonsGeek_M1_V5_TMR is that picture baked on the owner's slots.",
     "id": 2247,
     "name": "ry5088_m1w_v5_soc_8k",
     "displayName": "M1 V5 TMR",
@@ -1104,7 +1104,7 @@
     "vendorId": 12625,
     "productId": 20528,
     "internalName": "ry5088_m1w_v5_soc_8k",
-    "keyLayout": "Common82_M1_V5_TMR",
+    "keyLayout": "Local82_MonsGeek_M1_V5_TMR",
     "lightLayout": "K",
     "sideLightLayout": "",
     "profiles": 4,
@@ -1126,7 +1126,7 @@
       "screen": false,
       "sideLight": false
     },
-    "_unknown": "MonsGeek ships no picture for Common82_M1_V5_TMR in the saved web build (no SVG and no ui_info chunk we could extract). The Keys page matches a picture against the board and asks the owner to confirm it, as for Unknown.",
+    "_unknown": "No photo. Individual write round-trips were not reported. The knob press is not placed. Device 4212 shares the picture with Win and Alt one column earlier, so the slots stay with 2247. Devices 594, 1074 and 2679 keep the shared picture.",
     "switchTypes": [
       {
         "code": 0,
@@ -8549,7 +8549,7 @@
   },
   {
     "_why": "In MonsGeek's own Driver tables (app.monsgeek.com), not in gearhub, which is the bundle the registry is extracted from. MonsGeek ships the same driver with its own catalogue.",
-    "_evidence": "Transcribed by tools/extract_vendor_data.py from the MonsGeek web build saved 2026-09-11 under ~/vendor-builds/monsgeek-20260911, family from the factory switch in that build (findRy5088Device is gen2, findYC300Device and findYC3121Device are yc500). Light layout names are minified per brand and mapped onto gearhub's common table: main Ee, we, ut, ml, Wc, Zm, ny, ay, _e, O, MT, R, ET onto S; sides xe, te, ry onto $. No hardware report yet.",
+    "_evidence": "Transcribed by tools/extract_vendor_data.py from the MonsGeek web build saved 2026-09-11 under ~/vendor-builds/monsgeek-20260911, family from the factory switch in that build (findRy5088Device is gen2, findYC300Device and findYC3121Device are yc500). Light layout names are minified per brand and mapped onto gearhub's common table: main Ee, we, ut, ml, Wc, Zm, ny, ay, _e, O, MT, R, ET onto S; sides xe, te, ry onto $. Hardware report: https://github.com/dniminenn/sharkfin/issues/174, reviewed 2026-12-27. USB 38ee:0040, identify 0x1074 = 4212, gen2 0x8A keymap, two photos of a US ANSI board. Owner confirms Common82_M1_V5_TMR and reports everything tried worked. 84 of 84 entries match with no twin keys. Local82_MonsGeek_M1_V5_TMR_V2 is that picture baked on the owner's slots: Win on 11 and Alt on 17, where device 2247 has them on 17 and 23.",
     "id": 4212,
     "name": "ry5088_001_akko_m1_tmr_iso_c_3m_8k_8k_ry1033_dfn4_v400h",
     "displayName": "M1 V5 TMR",
@@ -8558,7 +8558,7 @@
     "vendorId": 14574,
     "productId": 64,
     "internalName": "ry5088_001_akko_m1_tmr_iso_c_3m_8k_8k_ry1033_dfn4_v400h",
-    "keyLayout": "Common82_M1_V5_TMR",
+    "keyLayout": "Local82_MonsGeek_M1_V5_TMR_V2",
     "lightLayout": "K",
     "sideLightLayout": "",
     "profiles": 2,
@@ -8593,7 +8593,7 @@
       "screen": false,
       "sideLight": false
     },
-    "_unknown": "MonsGeek ships no picture for Common82_M1_V5_TMR in the saved web build (no SVG and no ui_info chunk we could extract). The Keys page matches a picture against the board and asks the owner to confirm it, as for Unknown.",
+    "_unknown": "Individual write round-trips were not reported. The knob press is not placed. Slot 92 holds entry 0a 0e, which the picture does not draw.",
     "switchTypes": [
       {
         "code": 24,
@@ -15777,6 +15777,97 @@
       "sleep24": false,
       "sleepBT": false,
       "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "_override": true,
+    "_why": "Reported in issue #169 with an owner-confirmed picture.",
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/169, reviewed 2026-12-27. USB 39ab:9016, identify 0x106f = 4207, gen2 0x8A keymap. Owner confirms Common81_NJ81MAX and reports everything tried worked. 79 of 79 entries match with no twin keys. Local81_Keydous_NJ81_MAX_CP is that picture baked on the owner's slots. 0xAD answers version 04 01 and the board accepted a picture in screen slot 3 of 5.",
+    "_unknown": "No photo. Individual write round-trips were not reported. The knob sits on slots 90 to 92 and is not drawn. Device 4140 keeps the shared picture.",
+    "id": 4207,
+    "keyLayout": "Local81_Keydous_NJ81_MAX_CP"
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/177, reviewed 2026-12-27. USB 3151:4003, identify 0x0b82 = 2946, 0x80 reply 00 03. Read sweep has a yc500 0x89 keymap and all-FF 0x8A; 0x92 answers sleep timers 120, 120, 900 and 600. Owner confirms Common87_FK52A3S87, 87 of 87 entries matched with no twin keys, six keys pressed. Local87_Akko_5087S is that picture baked on the owner's slots. Four profiles switched and read back. Whole-layer remap of slot 3, Caps to Esc, read back, pressed and undone. Painting works. The owner swapped the rainbow flags on the Lighting page.",
+    "_unknown": "No photo. The setup rainbow test saw no change. The owner reports some lighting effects wrong or without effect and does not name them. The keymap carries ISO 0x64 and 0x32 on slots 10 and 75, which the picture does not draw. Debounce not tested. No firmware or vendor catalogue record for 2946; devices 458 and 1436 are the 5087S on 0461:4003.",
+    "id": 2946,
+    "name": "akko_5087s",
+    "displayName": "5087S",
+    "company": "Akko",
+    "vendor": "Akko",
+    "vendorId": 12625,
+    "productId": 16387,
+    "internalName": "akko_2946",
+    "keyLayout": "Local87_Akko_5087S",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "bulkKeymap": true,
+    "ledFlagsSwapped": true,
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/173, reviewed 2026-12-27. USB 3151:5025, identify 0x0a37 = 2615. Read sweep has a gen2 0x8A keymap and an opcode echo on 0x89. Setup switched four profiles with read-back and wrote Static lighting; flag 8 paints the rainbow. The photo shows the 20-key plate of Common20_kaiku_k20pro, the picture of the K20PRO (4126) on the same USB id: two single keys and a double on the top row, a four-column pad, two tall keys on the right and a double on the bottom left.",
+    "_unknown": "The owner remapped the keys with the vendor driver before the sweep, so the keymap is not the factory one and no slots are baked. It fills 21 slots, three to a column over seven columns. Remap not tested. 0x91 answers 120, 120, 65535 and 1680 from byte 8, so sleep stays off. Edge lighting not established. No firmware or vendor catalogue record for 2615.",
+    "id": 2615,
+    "name": "keycool_k20",
+    "displayName": "K20",
+    "company": "KeyCool",
+    "vendor": "KeyCool",
+    "vendorId": 12625,
+    "productId": 20517,
+    "internalName": "keycool_k20",
+    "keyLayout": "Common20_kaiku_k20pro",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "gen2",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/168, reviewed 2026-12-27. Read through the 2.4G receiver on USB 3151:4011, identify 0x0495 = 1173, 0x80 reply 05 01. 0x89 returns a keymap, 0x8A returns all FF and 0x92 answers 120, 120, 1680 and 1680. All 64 populated slots match the 64 keys of Common64_MK1064 with no twin keys, and the photo shows that arrangement: a one-unit right Shift beside Up and Del, then Ctrl, Fn and three arrows. Local64_Epomaker_EP64 is that picture baked on the owner's slots.",
+    "_unknown": "Family stays unknown. The sweep reads as yc500, but the 0xAD and 0xAE reads failed with no reply, no write was reported and setup was not run. The owner did not confirm the picture and the photo is a shop listing. The cable USB id was not seen. 0x85 answers profile index 2; the profile count is not established.",
+    "id": 1173,
+    "name": "epomaker_ep64",
+    "displayName": "EP64",
+    "company": "Epomaker",
+    "vendor": "Epomaker",
+    "vendorId": 12625,
+    "productId": 16401,
+    "internalName": "epomaker_ep64",
+    "keyLayout": "Local64_Epomaker_EP64",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 1,
+    "magnetic": false,
+    "family": "unknown",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": false,
+      "sleepBT": false,
+      "magneticSwitches": false,
       "screen": false,
       "sideLight": false
     }

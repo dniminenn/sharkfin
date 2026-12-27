@@ -922,6 +922,26 @@ mod tests {
                 include_str!("../../src/lib/layouts/vendor/Local82_Akko_5075B_Plus_S.json"),
             ),
             (
+                "Local82_MonsGeek_M1_V5_TMR",
+                include_str!("../../src/lib/layouts/vendor/Local82_MonsGeek_M1_V5_TMR.json"),
+            ),
+            (
+                "Local82_MonsGeek_M1_V5_TMR_V2",
+                include_str!("../../src/lib/layouts/vendor/Local82_MonsGeek_M1_V5_TMR_V2.json"),
+            ),
+            (
+                "Local81_Keydous_NJ81_MAX_CP",
+                include_str!("../../src/lib/layouts/vendor/Local81_Keydous_NJ81_MAX_CP.json"),
+            ),
+            (
+                "Local87_Akko_5087S",
+                include_str!("../../src/lib/layouts/vendor/Local87_Akko_5087S.json"),
+            ),
+            (
+                "Local64_Epomaker_EP64",
+                include_str!("../../src/lib/layouts/vendor/Local64_Epomaker_EP64.json"),
+            ),
+            (
                 "Local81_Atas_A75",
                 include_str!("../../src/lib/layouts/vendor/Local81_Atas_A75.json"),
             ),
