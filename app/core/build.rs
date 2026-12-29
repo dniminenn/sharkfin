@@ -1,13 +1,15 @@
 // SPDX-FileCopyrightText: JR Lanteigne <root@dnim.dev>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// Same build id as src-tauri/build.rs. This crate compiles registry.rs by
-// path, so SHARKFIN_COMMIT has to be set here too. Browser deploys from
-// master; the commit is what identifies a bundle.
+// The build id every program built on this crate reports, the browser
+// build included: it links this crate.
 fn main() {
     if let Some(commit) = git_commit() {
         println!("cargo:rustc-env=SHARKFIN_COMMIT={commit}");
     }
+    // Without this the recorded commit is whatever HEAD was when the build
+    // script last ran. Absent from a tarball build, where there is nothing
+    // to watch.
     for path in ["../../.git/HEAD", "../../.git/index"] {
         if std::path::Path::new(path).exists() {
             println!("cargo:rerun-if-changed={path}");
@@ -15,11 +17,10 @@ fn main() {
     }
 }
 
-/// `None` when git is unavailable or this is not a checkout. A dirty tree
-/// is marked so a local build is not mistaken for the released commit.
 fn git_commit() -> Option<String> {
-    // Only this repo's .git. A tarball inside some other checkout would
-    // otherwise report that repo's commit.
+    // Only this repo's own .git counts. A tarball unpacked inside an unrelated
+    // checkout would otherwise report that repo's commit, which is worse in a
+    // bug report than reporting none.
     if !std::path::Path::new("../../.git").exists() {
         return None;
     }

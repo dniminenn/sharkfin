@@ -57,7 +57,7 @@ The user's board is real hardware and mistakes reach it.
 
 ```sh
 cd app        && npx tsc --noEmit && npx tsc -p tsconfig.web.json --noEmit && npx vitest run
-cd app/src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --lib
+cd app/src-tauri && cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace --lib
 python3 tools/coverage.py --markdown   # regenerates docs/BOARDS.md
 python3 tools/lint_layouts.py          # pictures and registry
 python3 tools/notices.py --check       # after a dependency change

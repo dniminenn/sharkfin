@@ -47,7 +47,7 @@ jobs:
           - os: ubuntu-22.04
             args: ""
           - os: windows-latest
-            args: ""
+            args: "--config src-tauri/tauri.windows-cli.conf.json"
           - os: macos-latest
             args: "--target universal-apple-darwin"
     runs-on: ${{ matrix.os }}
@@ -95,6 +95,14 @@ jobs:
 
       - run: npm ci
         working-directory: app
+
+      # The app has no console on Windows, so a shell gets nothing back
+      # from it. The installers carry the command line beside it instead
+      # (tauri.windows-cli.conf.json), and it has to exist before the bundle.
+      - name: Build the command line
+        if: runner.os == 'Windows'
+        working-directory: app/src-tauri
+        run: cargo build --release -p sharkfin-cli
 
       - uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0.6.2
         env:

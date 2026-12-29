@@ -164,10 +164,15 @@ def fonts() -> list[dict]:
     return out
 
 
-def rust_crates(manifest_dir: Path) -> list[dict]:
+def rust_crates(manifest_dir: Path, platform: str | None = None) -> list[dict]:
     """Crates linked into a binary: normal dependencies reachable from the
-    root, with dev- and build-only crates left out."""
-    meta = json.loads(run(["cargo", "metadata", "--format-version", "1"], manifest_dir))
+    root, with dev- and build-only crates left out. `platform` keeps only
+    what that target links; this repository's own crates are not third
+    party and are left out."""
+    cmd = ["cargo", "metadata", "--format-version", "1"]
+    if platform:
+        cmd += ["--filter-platform", platform]
+    meta = json.loads(run(cmd, manifest_dir))
     by_id = {p["id"]: p for p in meta["packages"]}
     nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
     roots = meta["workspace_members"]
@@ -183,7 +188,7 @@ def rust_crates(manifest_dir: Path) -> list[dict]:
     out = []
     for pid in seen:
         p = by_id[pid]
-        if pid in roots:
+        if pid in roots or p.get("source") is None:
             continue
         out.append({"name": p["name"], "version": p["version"],
                     "license": (p.get("license") or "see source").replace("/", " OR "),
@@ -201,7 +206,9 @@ def inventory() -> dict:
     web = web_packages()
     fnt = fonts()
     tauri = rust_crates(APP / "src-tauri")
-    wasm = rust_crates(APP / "src-web")
+    # The browser build links the core, whose desktop transport is not
+    # built for wasm.
+    wasm = rust_crates(APP / "src-web", "wasm32-unknown-unknown")
     tauri_keys = {(c["name"], c["version"]) for c in tauri}
     wasm = [c for c in wasm if (c["name"], c["version"]) not in tauri_keys]
     return {"fonts": fnt, "web": web, "tauri": tauri, "wasm": wasm}

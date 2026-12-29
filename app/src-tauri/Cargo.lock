@@ -3088,11 +3088,11 @@ dependencies = [
 name = "sharkfin"
 version = "0.13.9"
 dependencies = [
- "hidapi",
  "log",
- "parking_lot",
  "serde",
  "serde_json",
+ "sharkfin-cli",
+ "sharkfin-core",
  "tauri",
  "tauri-build",
  "tauri-plugin-dialog",
@@ -3100,6 +3100,26 @@ dependencies = [
  "tauri-plugin-opener",
  "tauri-plugin-single-instance",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "sharkfin-cli"
+version = "0.13.9"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sharkfin-core",
+]
+
+[[package]]
+name = "sharkfin-core"
+version = "0.13.9"
+dependencies = [
+ "hidapi",
+ "log",
+ "parking_lot",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

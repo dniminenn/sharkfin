@@ -20,7 +20,7 @@ DEVICES = ROOT / "app/src-tauri/data/devices.json"
 VENDOR_LAYOUTS = ROOT / "app/src/lib/layouts/vendor"
 CANONICAL = {"Common80_k72x86"}
 
-# Mirrors KNOWN_FAMILIES in app/src-tauri/src/registry.rs. Anything else is
+# Mirrors KNOWN_FAMILIES in app/core/src/registry.rs. Anything else is
 # read-only. Keep the two in step or this report describes a different app.
 WRITABLE_FAMILIES = ("yc500", "gen2")
 

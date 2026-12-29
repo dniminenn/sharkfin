@@ -281,11 +281,9 @@ pub const MIN_WRITE_GAP: u64 = MIN_WRITE_GAP_MS;
 /// the protocol conversation can be written once, in async, and still be
 /// called from the blocking backend.
 ///
-/// Desktop only, and it must stay that way twice over. `thread::park` does
-/// not block on wasm, so a future that ever returned `Pending` would spin
-/// the browser's main thread. And a desktop primitive that ever yielded
-/// would park a Tauri worker while `commands::run` holds the state lock,
-/// which no timeout would get out of.
+/// Desktop only. `thread::park` does not block on wasm, so a future that
+/// returned `Pending` there would spin the browser's main thread; the
+/// browser build awaits the same futures instead.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn block_on<F: std::future::Future>(mut fut: F) -> F::Output {
     use std::sync::Arc;

@@ -9,6 +9,9 @@ repository = "https://github.com/dniminenn/sharkfin"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
+[workspace]
+members = [".", "../core", "../cli"]
+
 [lib]
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
@@ -24,9 +27,9 @@ tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-hidapi = "2"
 thiserror = "2"
-parking_lot = "0.12"
+sharkfin-core = { path = "../core" }
+sharkfin-cli = { path = "../cli" }
 log = "0.4"
 tauri-plugin-log = "2"
 tauri-plugin-dialog = "2.7.2"

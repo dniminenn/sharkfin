@@ -5,9 +5,9 @@
 //! `--write` to exercise the paths sharkfin actually uses -- keymap, profile
 //! and debounce -- each restored afterwards. Paste the output into an issue.
 
-use sharkfin_lib::hid::{discover, Transport};
-use sharkfin_lib::protocol::{gen2, Checksum, GEN2_CMDS};
-use sharkfin_lib::registry;
+use sharkfin_core::hid::{discover, Transport};
+use sharkfin_core::protocol::{gen2, Checksum, GEN2_CMDS};
+use sharkfin_core::registry;
 use std::thread::sleep;
 use std::time::Duration;
 
@@ -152,7 +152,7 @@ fn main() {
     if let Some(p) = profile {
         let other = if p == 0 { 1 } else { 0 };
         let set = |v: u8| {
-            let pkt = sharkfin_lib::protocol::packet(GEN2_CMDS.set_profile, &[v], Checksum::Bit7);
+            let pkt = sharkfin_core::protocol::packet(GEN2_CMDS.set_profile, &[v], Checksum::Bit7);
             t.send(&pkt).expect("profile write");
             sleep(Duration::from_millis(150));
         };
@@ -169,7 +169,7 @@ fn main() {
         let probe = if deb == 5 { 6 } else { 5 };
         // gen2 takes the value at wire byte 1, with no padding byte
         let setd = |v: u8| {
-            let pkt = sharkfin_lib::protocol::packet(GEN2_CMDS.set_debounce, &[v], Checksum::Bit7);
+            let pkt = sharkfin_core::protocol::packet(GEN2_CMDS.set_debounce, &[v], Checksum::Bit7);
             t.send(&pkt).expect("debounce write");
             sleep(Duration::from_millis(150));
         };

@@ -3,8 +3,8 @@
 //! Hardware round-trip: read LEDPARAM, write a distinct state, read back,
 //! compare, restore the original. Leaves the keyboard as it was found.
 
-use sharkfin_lib::hid::{discover, Transport};
-use sharkfin_lib::protocol::{cmd, Checksum, LedParam};
+use sharkfin_core::hid::{discover, Transport};
+use sharkfin_core::protocol::{cmd, Checksum, LedParam};
 use std::thread::sleep;
 use std::time::Duration;
 

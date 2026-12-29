@@ -3,7 +3,7 @@
 //! Hardware smoke test: discover, identify, read LED state and profile.
 //! Run with a keyboard on USB: `cargo run --example smoke`
 
-use sharkfin_lib::dev::{discover_all, identify_and_read};
+use sharkfin_core::dev::{discover_all, identify_and_read};
 
 fn main() {
     let found = discover_all().expect("hidapi init");

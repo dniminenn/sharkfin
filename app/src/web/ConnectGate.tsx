@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import { Usb } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { grantedDevices, requestDevice } from "./backend";
+import { grantedDevices, requestDevice } from "./bridge";
 
 type GateState = "checking" | "unpaired" | "paired";
 

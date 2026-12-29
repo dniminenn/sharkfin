@@ -49,8 +49,14 @@ fn main() {
         .any(|a| a == "--version" || a == "-V")
     {
         attach_parent_console();
-        println!("sharkfin {}", sharkfin_lib::registry::build_id());
+        println!("sharkfin {}", sharkfin_core::registry::build_id());
         return;
+    }
+    // A word is a command for the shell, not a request for the window.
+    let args: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
+    if sharkfin_cli::wants(&args) {
+        attach_parent_console();
+        std::process::exit(sharkfin_cli::main(&args));
     }
     disable_dmabuf_renderer();
     sharkfin_lib::run()

@@ -29,7 +29,7 @@ DEVICES = ROOT / "app/src-tauri/data/devices.json"
 EXTRA = ROOT / "app/src-tauri/data/devices.extra.json"
 VENDOR_LAYOUTS = ROOT / "app/src/lib/layouts/vendor"
 
-# Mirrors KNOWN_FAMILIES in app/src-tauri/src/registry.rs plus the marker
+# Mirrors KNOWN_FAMILIES in app/core/src/registry.rs plus the marker
 # for boards identified but not yet classified.
 FAMILIES = {"yc500", "gen2", "unknown"}
 

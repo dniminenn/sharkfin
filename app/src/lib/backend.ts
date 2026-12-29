@@ -1,11 +1,25 @@
 // SPDX-FileCopyrightText: JR Lanteigne <root@dnim.dev>
 // SPDX-FileCopyrightText: Shiroki Satsuki <me@shirok1.dev>
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { invoke } from "@tauri-apps/api/core";
+// Every board operation, once, for both builds. Each is a method of the
+// core's table (docs/API.md), sent through the bridge: the desktop app's
+// crosses to the native core, the browser build's calls the same core as
+// wasm. The few things that differ between a desktop and a page are the
+// bridge's, and are passed through here.
+import { call } from "@/lib/bridge";
 
-/** Which build is running. The web backend exports "browser"; data
- * bundles carry it so a report says where it came from. */
-export const BUILD: "app" | "browser" = "app";
+export {
+  BUILD,
+  scan,
+  requestInputMonitoring,
+  openInputMonitoringSettings,
+  revealCurrentApp,
+  travelStream,
+  travelRead,
+  contributionBundle,
+  exportConfig,
+  importConfig,
+} from "@/lib/bridge";
 
 export interface DeviceFeatures {
   knob: string[];
@@ -137,6 +151,9 @@ export interface ScanResult {
   inputMonitoring: InputMonitoringStatus | null;
   /** Firmware stalled; nothing is retried until the board is replugged. */
   stalled: boolean;
+  /** Another sharkfin program has the keyboard: a command from a shell, or
+   *  `sharkfin serve`. Desktop only; nothing was looked for. */
+  busy?: boolean;
   /** A receiver is paired but its keyboard is asleep or off. A key press
    * wakes it; so does the cable. */
   keyboardOffline: boolean;
@@ -234,69 +251,61 @@ export interface DeviceSettings {
   sideLight: SledParam | null;
 }
 
-export const scan = () => invoke<ScanResult>("scan");
-export const requestInputMonitoring = () => invoke<void>("request_input_monitoring");
-export const openInputMonitoringSettings = () => invoke<void>("open_input_monitoring_settings");
-export const revealCurrentApp = () => invoke<void>("reveal_current_app");
 /** The owner allows writes to a board the registry does not know, this session. */
-export const allowUnregistered = () => invoke<void>("allow_unregistered");
+export const allowUnregistered = () => call<void>("allow_unregistered");
 /** What the owner established about this board in the check. Sends nothing;
  * applied on every connect so the board keeps what the check unlocked. */
 export const applyOwnerRecord = (record: OwnerRecord) =>
-  invoke<void>("apply_owner_record", { record });
+  call<void>("apply_owner_record", { record });
 /** Open one slot's switch columns to the check's felt test, or close it. */
 export const setSwitchTrial = (slot: number | null) =>
-  invoke<void>("set_switch_trial", { slot });
-export const getSwitches = () => invoke<SwitchSettings>("get_switches");
-/** Live travel on a gen2 board by cable: the board streams every key's depth. */
-export const travelStream = (on: boolean) => invoke<void>("travel_stream", { on });
-/** The last depth seen per slot, 128 entries in the board's counts (`unitMm` each). */
-export const travelRead = () => invoke<number[]>("travel_read");
-export const setSwitchKey = (key: KeySwitch) => invoke<void>("set_switch_key", { key });
+  call<void>("set_switch_trial", { slot });
+export const getSwitches = () => call<SwitchSettings>("get_switches");
+export const setSwitchKey = (key: KeySwitch) => call<void>("set_switch_key", { key });
 /** One or two keys in one visit; a snap pair goes through here. */
-export const setSwitchKeys = (keys: KeySwitch[]) => invoke<void>("set_switch_keys", { keys });
+export const setSwitchKeys = (keys: KeySwitch[]) => call<void>("set_switch_keys", { keys });
 /** The plain settings on every key; `modes` keeps each key's kind as read. */
 export const setSwitchesAll = (key: KeySwitch, modes: number[], switchType?: number) =>
-  invoke<void>("set_switches_all", { key, modes, switchType: switchType ?? null });
+  call<void>("set_switches_all", { key, modes, switchType: switchType ?? null });
 /** yc500 only: 0 comfort, 1 sensitive, 2 gaming, 3 custom; null elsewhere. */
-export const getSwitchPreset = () => invoke<number | null>("get_switch_preset");
-export const setSwitchPreset = (preset: number) => invoke<void>("set_switch_preset", { preset });
+export const getSwitchPreset = () => call<number | null>("get_switch_preset");
+export const setSwitchPreset = (preset: number) => call<void>("set_switch_preset", { preset });
 /** yc500 below 2.00: the one record, for every key or the record's slot. */
 export const setSwitchesGlobal = (key: KeySwitch, all: boolean) =>
-  invoke<void>("set_switches_global", { key, all });
+  call<void>("set_switches_global", { key, all });
 /** One of the four keymap sub-layers of a profile, 512 bytes. */
 export const readKeymapLayer = (profile: number, sublayer: number) =>
-  invoke<number[]>("read_keymap_layer", { profile, sublayer });
+  call<number[]>("read_keymap_layer", { profile, sublayer });
 export const setKeyLayer = (profile: number, sublayer: number, slot: number, value: number[]) =>
-  invoke<boolean>("set_key_layer", { profile, sublayer, slot, value, fnLayer: false });
+  call<boolean>("set_key_layer", { profile, sublayer, slot, value, fnLayer: false });
 /** Version and commit of this build. */
-export const buildId = () => invoke<string>("build_id");
-export const getSettings = () => invoke<DeviceSettings>("get_settings");
+export const buildId = () => call<string>("build_id");
+export const getSettings = () => call<DeviceSettings>("get_settings");
 export const setDebounce = (value: number) =>
-  invoke<void>("set_debounce", { value });
+  call<void>("set_debounce", { value });
 export const setSleep = (sleep: SleepTimes) =>
-  invoke<void>("set_sleep", { sleep });
+  call<void>("set_sleep", { sleep });
 export const setOptions = (options: KbOptions) =>
-  invoke<void>("set_options", { options });
+  call<void>("set_options", { options });
 export const setSideLight = (param: SledParam) =>
-  invoke<void>("set_side_light", { param });
+  call<void>("set_side_light", { param });
 export const setAutoOs = (enabled: boolean) =>
-  invoke<void>("set_auto_os", { enabled });
-export const factoryReset = () => invoke<void>("factory_reset");
+  call<void>("set_auto_os", { enabled });
+export const factoryReset = () => call<void>("factory_reset");
 export const writePerKey = (colors: number[], activate: boolean) =>
-  invoke<void>("write_per_key", { colors, activate });
-export const getLedParam = () => invoke<LedParam>("get_led_param");
+  call<void>("write_per_key", { colors, activate });
+export const getLedParam = () => call<LedParam>("get_led_param");
 export const setLedParam = (param: LedParam) =>
-  invoke<void>("set_led_param", { param });
+  call<void>("set_led_param", { param });
 /** Which way round this board reads the rainbow flag, from the owner. */
 export const setLedFlagsSwapped = (swapped: boolean) =>
-  invoke<void>("set_led_flags_swapped", { swapped });
-export const getProfile = () => invoke<number>("get_profile");
+  call<void>("set_led_flags_swapped", { swapped });
+export const getProfile = () => call<number>("get_profile");
 /** The display's firmware version, or null on a board without one. */
-export const getScreenVersion = () => invoke<number | null>("get_screen_version");
+export const getScreenVersion = () => call<number | null>("get_screen_version");
 /** Set the display's clock to this computer's local time. */
 export const setClock = (d: Date) =>
-  invoke<void>("set_clock", {
+  call<void>("set_clock", {
     year: d.getFullYear(),
     month: d.getMonth() + 1,
     day: d.getDate(),
@@ -306,22 +315,22 @@ export const setClock = (d: Date) =>
   });
 /** Draw one still frame into a display slot, 0-based. `rgb` is w*h*3 bytes in row order. */
 export const writeScreenImage = (rgb: number[], slot: number) =>
-  invoke<void>("write_screen_image", { rgb, slot });
+  call<void>("write_screen_image", { rgb, slot });
 /** Send an animation. `rgb` is every frame end to end, `delay` the hold in ms. */
 export const writeScreenAnimation = (rgb: Uint8Array, frames: number, delay: number) =>
-  invoke<void>("write_screen_animation", { rgb: Array.from(rgb), frames, delay });
+  call<void>("write_screen_animation", { rgb: Array.from(rgb), frames, delay });
 export const setProfile = (profile: number) =>
-  invoke<void>("set_profile", { profile });
+  call<void>("set_profile", { profile });
 export const readKeymap = (profile: number) =>
-  invoke<number[]>("read_keymap", { profile });
+  call<number[]>("read_keymap", { profile });
 export const readFnKeymap = (layer: number) =>
-  invoke<number[]>("read_fn_keymap", { layer });
+  call<number[]>("read_fn_keymap", { layer });
 export const setKey = (
   profile: number,
   slot: number,
   value: [number, number, number, number],
   fnLayer: boolean,
-) => invoke<boolean>("set_key", { profile, slot, value, fnLayer });
+) => call<boolean>("set_key", { profile, slot, value, fnLayer });
 export type MacroEvent =
   | { kind: "key"; usage: number; pressed: boolean; delayMs: number }
   | { kind: "mouseButton"; button: number; pressed: boolean; delayMs: number }
@@ -332,15 +341,6 @@ export interface Macro {
   events: MacroEvent[];
 }
 
-export const readMacro = (slot: number) => invoke<Macro>("read_macro", { slot });
+export const readMacro = (slot: number) => call<Macro>("read_macro", { slot });
 export const writeMacro = (slot: number, data: Macro) =>
-  invoke<void>("write_macro", { slot, data });
-
-/** `path` reaches a discovered board the registry does not know; without it
- * the open board is used. */
-export const contributionBundle = (path?: string) =>
-  invoke<string>("contribution_bundle", { path });
-export const exportConfig = (path: string) =>
-  invoke<string>("export_config", { path });
-export const importConfig = (path: string) =>
-  invoke<string>("import_config", { path });
+  call<void>("write_macro", { slot, data });
