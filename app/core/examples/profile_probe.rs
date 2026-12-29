@@ -7,8 +7,8 @@
 //! a switch. This cycles through every profile that way and ends where it
 //! started. yc500 opcodes; run with a keyboard on USB.
 
-use sharkfin_lib::hid::{discover, HidError, Transport};
-use sharkfin_lib::protocol::{cmd, packet, Checksum};
+use sharkfin_core::hid::{discover, HidError, Transport};
+use sharkfin_core::protocol::{cmd, packet, Checksum};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 

@@ -5,7 +5,8 @@ import ReactDOM from "react-dom/client";
 import App from "../App";
 import ConnectGate from "./ConnectGate";
 import Unsupported from "./Unsupported";
-import * as backend from "./backend";
+import * as backend from "@/lib/backend";
+import * as bridge from "./bridge";
 import { initColorway } from "@/lib/colorways";
 import { toast } from "sonner";
 import "../index.css";
@@ -13,10 +14,10 @@ import "../index.css";
 // Console escape hatch, the web counterpart of the desktop's dev tools.
 declare global {
   interface Window {
-    sharkfin: typeof backend;
+    sharkfin: typeof backend & typeof bridge;
   }
 }
-window.sharkfin = backend;
+window.sharkfin = { ...backend, ...bridge };
 
 // The colorway is normally applied by the picker inside the app. The
 // unsupported screen never mounts that, and without this it would render in
@@ -55,7 +56,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 
 // A browser with no WebHID can never drive a keyboard, so it gets an
 // explanation instead of an app whose every control is dead.
-const usable = backend.hidAvailable();
+const usable = bridge.hidAvailable();
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>

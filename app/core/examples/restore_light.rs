@@ -4,8 +4,8 @@
 //! Usage: cargo run --example restore_light [mode] [r] [g] [b] [brightness] [speed] [rainbow]
 //! `rainbow` is 0 or 1; with 1 the mode cycles colour and r/g/b are ignored.
 
-use sharkfin_lib::hid::{discover, Transport};
-use sharkfin_lib::protocol::{cmd, Checksum, LedParam};
+use sharkfin_core::hid::{discover, Transport};
+use sharkfin_core::protocol::{cmd, Checksum, LedParam};
 use std::thread::sleep;
 use std::time::Duration;
 

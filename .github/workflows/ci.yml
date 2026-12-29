@@ -83,15 +83,15 @@ jobs:
 
       - name: Rust format
         working-directory: app/src-tauri
-        run: cargo fmt --check
+        run: cargo fmt --all --check
 
       - name: Clippy (warnings are errors)
         working-directory: app/src-tauri
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets -- -D warnings
 
       - name: Unit tests
         working-directory: app/src-tauri
-        run: cargo test --lib
+        run: cargo test --workspace --lib
 
       - name: Install wasm toolchain
         run: |

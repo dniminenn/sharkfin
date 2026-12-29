@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: JR Lanteigne <root@dnim.dev>
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "sharkfin-core"
+version = "0.13.9"
+description = "Everything sharkfin knows about ROYUAN keyboards: finding one, what it may be asked, and asking it"
+authors = ["dniminenn"]
+edition = "2021"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/dniminenn/sharkfin"
+# The window's crate is the workspace root, so one lock file and one target
+# directory serve all three.
+workspace = "../src-tauri"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+parking_lot = "0.12"
+log = "0.4"
+
+# The browser build links this crate too, and has WebHID instead.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+hidapi = "2"

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: JR Lanteigne <root@dnim.dev>
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Browser build. Same app, three swaps: the backend seam goes to the wasm
-// core over WebHID, and the two Tauri plugins get browser shims.
+// Browser build. Same app, three swaps: the bridge goes to the same core
+// built as wasm over WebHID, and the two Tauri plugins get browser shims.
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -15,8 +15,8 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: /^@\/lib\/backend$/,
-        replacement: path.resolve(__dirname, "src/web/backend.ts"),
+        find: /^@\/lib\/bridge$/,
+        replacement: path.resolve(__dirname, "src/web/bridge.ts"),
       },
       {
         find: "@tauri-apps/plugin-dialog",

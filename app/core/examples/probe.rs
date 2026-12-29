@@ -4,8 +4,8 @@
 //! by sending GET commands from both families and seeing which opcodes echo.
 //! Usage: cargo run --example probe
 
-use sharkfin_lib::hid::{discover, Transport};
-use sharkfin_lib::protocol::{packet, Checksum};
+use sharkfin_core::hid::{discover, Transport};
+use sharkfin_core::protocol::{packet, Checksum};
 
 fn probe(t: &Transport, label: &str, opcode: u8, payload: &[u8]) {
     let pkt = packet(opcode, payload, Checksum::Bit7);

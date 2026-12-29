@@ -2,7 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@/lib/backend": ["./src/web/backend.ts"],
+      "@/lib/bridge": ["./src/web/bridge.ts"],
       "@/*": ["./src/*"],
       "@tauri-apps/plugin-dialog": ["./src/web/dialog-shim.ts"],
       "@tauri-apps/plugin-opener": ["./src/web/opener-shim.ts"]

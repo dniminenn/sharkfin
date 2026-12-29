@@ -1,19 +1,26 @@
 // SPDX-FileCopyrightText: JR Lanteigne <root@dnim.dev>
 // SPDX-FileCopyrightText: Shiroki Satsuki <me@shirok1.dev>
 // SPDX-License-Identifier: GPL-3.0-or-later
-mod commands;
-pub mod derive;
-pub mod dev;
-pub mod hid;
-pub mod ops;
-mod permissions;
-pub mod protocol;
-pub mod registry;
-pub mod session;
-pub mod wire;
+//! The window. Everything it does to a keyboard goes through one command,
+//! `call`, into the core's method table (`sharkfin_core::api`): the same
+//! table the command line and `sharkfin serve` expose. What is left here is
+//! what only a window has.
 
-use commands::AppState;
+mod permissions;
+
+use sharkfin_core::AppState;
 use tauri::Manager;
+
+// async so Tauri runs it off the main thread. Cable is ~10 ms; the receiver
+// is ~150 ms per exchange and would freeze the window.
+#[tauri::command(async)]
+fn call(
+    state: tauri::State<AppState>,
+    method: String,
+    params: Option<serde_json::Value>,
+) -> Result<serde_json::Value, String> {
+    sharkfin_core::api::call(&state, &method, params.unwrap_or_default())
+}
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -34,53 +41,21 @@ pub fn run() {
                 .level(log::LevelFilter::Info)
                 .build(),
         )
-        .manage(AppState::default())
+        .manage(AppState::resident())
         .invoke_handler(tauri::generate_handler![
-            commands::scan,
+            call,
             permissions::request_input_monitoring,
             permissions::open_input_monitoring_settings,
             permissions::reveal_current_app,
-            commands::allow_unregistered,
-            commands::apply_owner_record,
-            commands::set_switch_trial,
-            commands::get_switches,
-            commands::travel_stream,
-            commands::travel_read,
-            commands::set_switch_key,
-            commands::set_switch_keys,
-            commands::set_switches_all,
-            commands::get_switch_preset,
-            commands::set_switch_preset,
-            commands::set_switches_global,
-            commands::read_keymap_layer,
-            commands::set_key_layer,
-            commands::build_id,
-            commands::get_led_param,
-            commands::set_led_param,
-            commands::set_led_flags_swapped,
-            commands::get_profile,
-            commands::get_screen_version,
-            commands::set_profile,
-            commands::read_keymap,
-            commands::read_fn_keymap,
-            commands::set_key,
-            commands::get_settings,
-            commands::set_debounce,
-            commands::set_sleep,
-            commands::set_options,
-            commands::set_side_light,
-            commands::set_auto_os,
-            commands::factory_reset,
-            commands::set_clock,
-            commands::write_per_key,
-            commands::write_screen_image,
-            commands::write_screen_animation,
-            commands::read_macro,
-            commands::write_macro,
-            commands::contribution_bundle,
-            commands::export_config,
-            commands::import_config,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn every_crate_carries_one_version() {
+        assert_eq!(sharkfin_core::VERSION, env!("CARGO_PKG_VERSION"));
+    }
 }

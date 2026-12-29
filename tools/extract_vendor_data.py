@@ -29,7 +29,7 @@ The catalogue is not a superset of itself over time: boards get removed, and
 some never appear at all. `data/devices.extra.json` (--extras) holds those by
 hand and is merged in, so the generated registry is still reproducible from
 the bundle plus that file. An extra whose id the bundle now carries is ignored
-and reported, so it can be deleted. A test in app/src-tauri/src/registry.rs
+and reported, so it can be deleted. A test in app/core/src/registry.rs
 fails if a regeneration drops one.
 
 Outputs:
@@ -45,7 +45,7 @@ static dependency preload list). A dep list containing 438d24dc.js
 (CommonKbYc500) => "yc500"; containing 5e635fe2.js (the generic keyboard base)
 => "gen2"; both/neither/no loader entry => "unknown". sharkfin enables writes
 for "yc500" and "gen2". "unknown" is read-only: see KNOWN_FAMILIES in
-app/src-tauri/src/registry.rs.
+app/core/src/registry.rs.
 """
 
 import argparse

@@ -109,6 +109,8 @@ board drawn for everyone who owns one.
   50 onboard slots, then bind a key to one: repeat, toggle, or while-held.
 - **Profiles.** Stored on the board. Most boards have four, some three or two.
 - **Backup.** Export everything to a file and restore it later.
+- **Scripts and other programs.** Every operation the window has, from a
+  shell or over a pipe: `sharkfin lighting --effect wave`.
 - **Device.** Debounce, Windows-key lock, WASD/arrow swap, backlight off,
   host-OS auto-detect, sleep timeouts, factory reset, and the display's
   clock on boards that have one.
@@ -121,6 +123,40 @@ No cloud, no telemetry, no background services. The desktop app is one
 binary and works offline; the browser build is a static page that talks to
 nothing but your keyboard. There's no report-rate setting because this
 hardware doesn't have one.
+
+## From a shell, or from your own program
+
+Everything the window does goes through one table of named operations, and
+the same table is open to a shell, a script or another program.
+
+| Command | Does |
+|---|---|
+| `sharkfin info` | Names the connected keyboard |
+| `sharkfin lighting` | Shows the lighting and lists the board's effects |
+| `sharkfin lighting --effect wave --color ff8800 --brightness 3` | Changes it |
+| `sharkfin profile 2` | Switches profile |
+| `sharkfin export board.json` | Saves keys, settings and lighting |
+| `sharkfin import board.json` | Restores them on the same model of board |
+| `sharkfin methods` | Lists every operation: keys, macros, paint, displays, switches |
+| `sharkfin call set_debounce '{"value": 3}'` | Runs one of them |
+| `sharkfin serve` | Stays open and takes one JSON request per line, for a program that wants to drive a board |
+
+`--json` on `info`, `lighting`, `profile` and `methods` gives output a
+script can read. The exit code is 0 when the command was done, 1 when the
+keyboard or its rules said no, and 2 when the command line was wrong.
+[`docs/API.md`](docs/API.md) is the reference.
+
+The rules do not depend on who is asking. A board with an unknown command
+set is never written, and each change is followed by the pause the keyboard
+needs, so a loop in a script writes no faster than the sliders do. One
+sharkfin program talks to a keyboard at a time: close the window before
+running a command.
+
+| System | The program |
+|---|---|
+| Linux | `sharkfin` |
+| macOS | `/Applications/sharkfin.app/Contents/MacOS/sharkfin` |
+| Windows | `sharkfin-cli.exe`, in the folder the app was installed to |
 
 ## Install
 

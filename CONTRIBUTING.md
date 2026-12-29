@@ -18,19 +18,19 @@ closest picture, and the bundle carries the drawing the same way.
 cd app && npm install
 npm run tauri dev      # the app
 npm run web:build      # the browser build -> app/dist-web
-cargo test --lib       # protocol tests, no hardware needed (app/src-tauri/)
+cargo test --workspace --lib   # protocol tests, no hardware needed (app/src-tauri/)
 ```
 
 macOS bundles are ad-hoc signed by default. An Input Monitoring grant is
 keyed to the signature, so a rebuild needs a new grant; set
 `APPLE_SIGNING_IDENTITY` to a certificate for a build that keeps it.
 
-The browser build is the same frontend with `@/lib/backend` aliased to
-`src/web/backend.ts`, which drives the `app/src-web` wasm crate over WebHID.
-That crate includes the protocol, wire, ops, session and registry modules
-from `src-tauri` by path rather than copying them, so neither the wire
-format nor what a board is allowed to do can drift between the two builds.
-Only the state plumbing differs. It needs
+The browser build is the same frontend and the same core. `app/src-web`
+links `sharkfin-core` and builds it as wasm, with WebHID as the transport,
+and the page calls the same method table the desktop app does. The one
+frontend file that differs is the bridge: `@/lib/bridge` is aliased to
+`src/web/bridge.ts`, which holds what a page has in place of a desktop: the
+device picker, its own input reports, downloads in place of files. It needs
 `rustup target add wasm32-unknown-unknown` and
 [wasm-pack](https://drager.github.io/wasm-pack/).
 
@@ -44,9 +44,9 @@ Before committing, make sure all of these pass. CI runs them on Linux,
 Windows and macOS:
 
 ```sh
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test --lib
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace --lib
 npx tsc --noEmit
 npx tsc -p tsconfig.web.json --noEmit
 (cd src-web && cargo fmt --check \
@@ -65,7 +65,7 @@ Style notes:
 
 ## Boards the registry does not know
 
-A board whose id is in no entry is not refused. `app/src-tauri/src/derive.rs`
+A board whose id is in no entry is not refused. `app/core/src/derive.rs`
 reads the same probes the data bundle collects and settles the family the
 way every hand-added board's was settled: yc500 answers its keymap on
 `0x89` and a fixed all-0xFF table on `0x8A`, gen2 answers options on
@@ -82,33 +82,73 @@ registry", so the report that adds a real entry is unchanged.
 
 Four boards in the registry resolve to no known command family, so
 sharkfin won't write to them. To add one you need the board in hand:
-identify its family with `cargo run --example probe` (read-only, sends
+identify its family with `cargo run -p sharkfin-core --example probe` (read-only, sends
 both families' GET commands), check the replies against
 [`docs/PROTOCOL.md`](docs/PROTOCOL.md), then confirm writes with the
 `*_roundtrip` examples. Adding the family to `KNOWN_FAMILIES` in
-`app/src-tauri/src/registry.rs` is the only code change. Every
+`app/core/src/registry.rs` is the only code change. Every
 family-dependent opcode already routes through the tables in
-`app/src-tauri/src/protocol/`.
+`app/core/src/protocol/`.
 
 ## Where the code lives
 
-There are two backends. The desktop one is `app/src-tauri/src/commands.rs`,
-blocking, over hidapi. The browser one is `app/src-web/src/lib.rs`, async,
-over WebHID. They hold their own state and nothing else: everything they
-both do is written once and shared by `#[path]`.
+| | |
+|---|---|
+| `app/core` | `sharkfin-core`: everything about a board, with no window in it |
+| `app/cli` | `sharkfin-cli`: the commands, `call`, `methods` and `serve` |
+| `app/src-tauri` | the window: one command, `call`, into the core's table |
+| `app/src-web` | the browser build: the same core as wasm, over WebHID |
+| `app/src` | the frontend both the window and the browser build show |
+
+Every operation is one entry of the method table in `app/core/src/api.rs`:
+a name, typed parameters, a result. The window, the browser build,
+`sharkfin call` and `sharkfin serve` all go through it and through nothing
+else, so the window can do nothing another program cannot. The command
+line's named commands (`lighting`, `profile` and the rest) call the same
+`board` functions directly: a check that has to hold for every caller goes
+in the `board` function, not in the table's dispatch. [`docs/API.md`](docs/API.md) is the
+reference; a test fails when a method is missing from it.
+
+Inside the core:
 
 | file | |
 |---|---|
+| `api.rs` | the method table, `dispatch`, and `call` for a desktop program |
+| `board.rs` | every operation, once: the open board, the gates and the pacing, async, over any `Host` |
+| `desktop.rs` | the desktop `Host`: discovery over hidapi, files, the lock, and `block_on` around each call |
+| `lighting.rs` | what a board's lighting takes |
+| `claim.rs` | one sharkfin program on a keyboard at a time |
 | `protocol/` | packets and payloads, a file per area: opcodes, gen2, magnetic switches, receiver |
 | `wire.rs` | `Node` is the four primitives a backend provides, `Wire` every exchange derived from them: relay, roundtrip, identify |
 | `ops.rs` | the conversations a command has with a board |
 | `session.rs` | what a connected board lets the owner do |
 | `registry.rs`, `derive.rs` | which board this is, and what it supports |
 
-A new command is a function in `ops.rs` and a short shim in each backend.
-Writing the conversation twice is how a safety gate once existed in the
-desktop build and not the browser one, so the shim should hold state
-access and nothing else.
+A build brings a `Host` (`board.rs`): its transport, its clock, and the
+few things only it has. The desktop's is `desktop.rs`. The browser's is
+`app/src-web/src/lib.rs`, which is WebHID and nothing about boards.
+
+A new operation is a function in `ops.rs`, a function in `board.rs`, a line
+in the table and a line in `app/src/lib/backend.ts`. Both builds have it
+from that. Nothing about a board is written twice.
+
+An exchange holds a turn (`State::turn`) from its first report to its
+last, so a poll never lands inside a flash batch. A function that already
+holds one must not call another that takes one.
+
+A write says how it is spaced (`Pace`), and `with_writable` settles that
+with the turn in hand: a write that queued behind a long exchange is still
+spaced from its end. A board is adopted (`State::adopt`) only while no call
+is in flight, because a call works from the board that was open when it
+began. `api::dispatch` counts them. A program that calls `board` functions
+from several tasks holds `State::enter` around each, except `scan`. `scan`
+adopts a board, and adoption waits for every call in flight to end: a guard
+held around `scan` would wait for itself.
+
+A command that runs once from a shell takes a turn at the keyboard and
+keeps it until the quiet its write asked for is over; a program that stays
+open, the window or `sharkfin serve`, holds the keyboard until it exits.
+Two lock files in the user's runtime directory carry both (`claim.rs`).
 
 ## Regenerating vendor data
 

@@ -402,11 +402,12 @@ pub fn build_id() -> String {
     }
 }
 
-static DEVICES_JSON: &str = include_str!("../data/devices.json");
-static LIGHT_LAYOUTS_JSON: &str = include_str!("../data/light-layouts.json");
-static LIGHT_LAYOUTS_EXTRA_JSON: &str = include_str!("../data/light-layouts.extra.json");
-static LED_FLAGS_JSON: &str = include_str!("../data/led-flags.json");
-static LED_FLAGS_VENDOR_JSON: &str = include_str!("../data/led-flags.vendor.json");
+static DEVICES_JSON: &str = include_str!("../../src-tauri/data/devices.json");
+static LIGHT_LAYOUTS_JSON: &str = include_str!("../../src-tauri/data/light-layouts.json");
+static LIGHT_LAYOUTS_EXTRA_JSON: &str =
+    include_str!("../../src-tauri/data/light-layouts.extra.json");
+static LED_FLAGS_JSON: &str = include_str!("../../src-tauri/data/led-flags.json");
+static LED_FLAGS_VENDOR_JSON: &str = include_str!("../../src-tauri/data/led-flags.vendor.json");
 
 /// One board's LEDPARAM flags reading. `rainbow` is the nibble that paints
 /// the rainbow: 8 on most boards, 7 on some, 6 on the oldest lineage.
@@ -919,7 +920,7 @@ mod tests {
     /// only the fields it replaces, so each is compared on its own terms.
     #[test]
     fn hand_added_boards_survive_a_regeneration() {
-        static EXTRA_JSON: &str = include_str!("../data/devices.extra.json");
+        static EXTRA_JSON: &str = include_str!("../../src-tauri/data/devices.extra.json");
         let entries: Vec<serde_json::Value> =
             serde_json::from_str(EXTRA_JSON).expect("devices.extra.json parses");
         assert!(!entries.is_empty(), "extras file is empty");

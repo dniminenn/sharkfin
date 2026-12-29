@@ -6,8 +6,8 @@
 //! board holds. yc500 packet shape; `--restore` puts the lighting mode back
 //! to what this tool found.
 
-use sharkfin_lib::hid::{discover, Transport};
-use sharkfin_lib::protocol::{cmd, userpic_write_packet, Checksum, LedParam, PER_KEY_BYTES};
+use sharkfin_core::hid::{discover, Transport};
+use sharkfin_core::protocol::{cmd, userpic_write_packet, Checksum, LedParam, PER_KEY_BYTES};
 use std::thread::sleep;
 use std::time::Duration;
 

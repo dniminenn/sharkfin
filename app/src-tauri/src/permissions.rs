@@ -1,46 +1,13 @@
 // SPDX-FileCopyrightText: Shiroki Satsuki <me@shirok1.dev>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#[cfg(target_os = "macos")]
-const LISTEN_EVENT: u32 = 1;
+//! The window's side of macOS Input Monitoring: asking, and opening the
+//! pane. The status itself is the core's (`sharkfin_core::permissions`).
 
 #[cfg(target_os = "macos")]
-#[link(name = "IOKit", kind = "framework")]
-extern "C" {
-    fn IOHIDCheckAccess(request_type: u32) -> u32;
-    fn IOHIDRequestAccess(request_type: u32) -> bool;
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
-#[serde(rename_all = "camelCase")]
-#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
-pub enum InputMonitoringStatus {
-    Unknown,
-    Denied,
-    Granted,
-}
-
-#[cfg(any(target_os = "macos", test))]
-impl InputMonitoringStatus {
-    fn from_access(value: u32) -> Self {
-        match value {
-            0 => Self::Granted,
-            1 => Self::Denied,
-            _ => Self::Unknown,
-        }
-    }
-}
-
-/// None on platforms without macOS Input Monitoring. Checking never prompts.
-pub fn input_monitoring() -> Option<InputMonitoringStatus> {
-    #[cfg(target_os = "macos")]
-    // SAFETY: IOKit takes an enum value, with no pointers or ownership.
-    return Some(InputMonitoringStatus::from_access(unsafe {
-        IOHIDCheckAccess(LISTEN_EVENT)
-    }));
-    #[cfg(not(target_os = "macos"))]
-    None
-}
+use sharkfin_core::permissions::{
+    input_monitoring, request_input_monitoring_access, InputMonitoringStatus,
+};
 
 /// Only invoked by the permission button, never by the scan loop.
 #[tauri::command(async)]
@@ -49,9 +16,9 @@ pub fn request_input_monitoring(app: tauri::AppHandle) -> Result<(), String> {
     {
         match input_monitoring() {
             Some(InputMonitoringStatus::Unknown) => {
-                // SAFETY: macOS owns the consent dialog. A false result can
-                // mean the prompt is pending; do not open Settings over it.
-                let granted = unsafe { IOHIDRequestAccess(LISTEN_EVENT) };
+                // A false result can mean the prompt is pending; do not
+                // open Settings over it.
+                let granted = request_input_monitoring_access();
                 log::info!("Input Monitoring request: granted={granted}");
                 Ok(())
             }
@@ -107,20 +74,5 @@ pub fn reveal_current_app(app: tauri::AppHandle) -> Result<(), String> {
     {
         let _ = app;
         Err("This action is only available on macOS.".into())
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn preserves_each_macos_permission_state() {
-        for (raw, expected) in [(0, "granted"), (1, "denied"), (2, "unknown")] {
-            assert_eq!(
-                serde_json::to_value(InputMonitoringStatus::from_access(raw)).unwrap(),
-                expected
-            );
-        }
     }
 }
