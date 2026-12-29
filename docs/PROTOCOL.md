@@ -119,8 +119,8 @@ from USB are copied into one buffer and dispatched through one tree, and the
 announce and page handlers exist once each and test no channel. **[FW]**
 
 `SET_KEY_ONE` through the relay lands only when its profile byte names
-the active profile; aimed at another profile it changes nothing. The
-stall cadence over the relay is not measured.
+the active profile; aimed at another profile it changes nothing. **[HW]**
+The stall cadence over the relay is not measured.
 
 ## Checksums
 
@@ -184,6 +184,25 @@ indices 0..7.
 | Fn write `0x15` | `[profile, slot]`, value at bytes 8..12 |
 | bulk `0x09` **[FW]** | `[profile, 0xF8, 1, page]` + 56 bytes at 8, 9 pages, commit on page 8 |
 | Fn bulk `0x10` **[FW]** | same shape |
+
+`0x13` writes the profile the board is on, not the one its profile byte
+names. In the X85PRO image (1724, v104) the commit task at `0x010228A4`
+addresses `0x01040100 + (active << 9) + slot × 4` from the board's own
+state. **[FW]** sharkfin sends it only for the active profile. A restore
+writes the base layer of the active profile and names the other profiles
+that differ from the file; it does not switch profiles. `0x15` honours its
+layer byte. **[FW]**
+
+The same image checks none of these, so sharkfin refuses them before
+sending:
+
+| field | past its range |
+|---|---|
+| `SET_PROFILE` profile | stored and reported back: `05 07` on a 3-profile board answers 7 |
+| `0x13` slot | slot 200 lands in the next profile's table |
+| `SET_LEDPARAM` effect | indexes four 32-entry arrays; 32 and up overrun them into the report buffer |
+
+**[FW]**
 
 The bulk loop sends 9 × 56 = 504 of the 512 bytes; slots 126..127 never
 transmit. `594_v310` stores each page at `page × 56` and sets the commit
@@ -639,6 +658,8 @@ Uploads land in flash. Repeated uploads stall the control endpoint:
 | 7 reports / 3 s | 42 reports, still responsive |
 | 2 uploads / 5 s, pages 40 ms apart, mode switch 600 ms after | stalled on the second |
 | 2 uploads / 10 s, pages 100 ms apart, 2 s settle, no redundant mode switch | survives |
+| a restore with 3 profile switches in 8 s, a key write 1 s after each | stalled within a second of the third switch, which had taken effect |
+| 3 profile switches, each 4.8 s or more after a key write and 7 s or more before the next | survives |
 
 A stalled endpoint fails every report (`ioctl (SFEATURE): Protocol
 error`) and does not recover on reopen. The device needs USB

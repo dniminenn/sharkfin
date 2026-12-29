@@ -83,6 +83,10 @@ impl Board {
             .copied()
             .collect()
     }
+
+    fn key(&self, profile: usize, slot: usize) -> Vec<u8> {
+        self.model.borrow().base[profile][slot * 4..slot * 4 + 4].to_vec()
+    }
 }
 
 impl Node for Board {
@@ -249,6 +253,62 @@ async fn both<A: Future, B: Future>(a: A, b: B) -> (A::Output, B::Output) {
     (ra.unwrap(), rb.unwrap())
 }
 
+#[test]
+fn a_key_is_only_sent_for_the_profile_the_board_is_on() {
+    let (state, board) = bench();
+    let refused = block_on(set_key(&state, 1, 9, [0, 0, 5, 0], false)).unwrap_err();
+    assert!(refused.starts_with("The keyboard is not on that profile"));
+    assert!(board.sent(cmd::SET_KEY_ONE).is_empty());
+
+    block_on(set_profile(&state, 1)).unwrap();
+    assert!(!block_on(set_key(&state, 1, 9, [0, 0, 5, 0], false)).unwrap());
+    assert_eq!(board.key(1, 9), [0, 0, 5, 0]);
+    assert_eq!(board.key(0, 9), [0, 0, 0, 0]);
+}
+
+#[test]
+fn an_fn_key_goes_to_the_layer_it_names() {
+    let (state, board) = bench();
+    assert!(!block_on(set_key(&state, 1, 9, [0, 0, 6, 0], true)).unwrap());
+    let m = board.model.borrow();
+    assert_eq!(m.fn_layers[1][36..40], [0, 0, 6, 0]);
+    assert_eq!(m.fn_layers[0][36..40], [0, 0, 0, 0]);
+}
+
+#[test]
+fn a_profile_past_the_boards_count_is_not_sent() {
+    let (state, board) = bench();
+    assert_eq!(
+        block_on(set_profile(&state, 3)).unwrap_err(),
+        "AttackShark X85PRO has 3 profiles, counted from 0"
+    );
+    assert!(board.sent(cmd::SET_PROFILE).is_empty());
+    block_on(set_profile(&state, 2)).unwrap();
+    assert_eq!(block_on(get_profile(&state)).unwrap(), 2);
+}
+
+#[test]
+fn a_board_found_on_a_higher_profile_can_go_back_to_it() {
+    let (state, board) = bench();
+    board.model.borrow_mut().active = 4;
+    assert_eq!(block_on(get_profile(&state)).unwrap(), 4);
+    block_on(set_profile(&state, 0)).unwrap();
+    block_on(set_profile(&state, 4)).unwrap();
+    assert!(block_on(set_profile(&state, 5)).is_err());
+}
+
+#[test]
+fn an_unlisted_board_is_tried_up_to_four_profiles() {
+    let mut spec = registry::by_id(1724).unwrap();
+    spec.unregistered = true;
+    spec.profiles = 1;
+    assert_eq!(profile_count(&spec, 0), 4);
+    spec.unregistered = false;
+    assert_eq!(profile_count(&spec, 0), 1);
+    assert_eq!(profile_count(&spec, 2), 3);
+    assert_eq!(profile_count(&spec, 200), MAX_PROFILES);
+}
+
 fn saved(profiles: &[Vec<u8>]) -> String {
     serde_json::json!({
         "version": 1, "deviceId": 1724, "family": "yc500", "board": "AttackShark X85PRO",
@@ -315,6 +375,57 @@ fn a_display_without_evidence_is_not_erased() {
     let refused = block_on(clear_screen(&state)).unwrap_err();
     assert!(refused.contains("cannot clear"), "{refused}");
     assert!(board.model.borrow().log.is_empty());
+}
+
+#[test]
+fn a_restore_writes_the_profile_the_board_is_on_and_names_the_rest() {
+    let (state, board) = bench();
+    block_on(set_profile(&state, 1)).unwrap();
+    let mut profiles = vec![vec![0u8; 512]; 3];
+    for (p, layer) in profiles.iter_mut().enumerate() {
+        layer[(p + 1) * 4 + 2] = 10 + p as u8;
+    }
+    let said = block_on(import_text(&state, saved(&profiles))).unwrap();
+    assert!(
+        said.starts_with(
+            "restored 1 keys, settings and lighting from AttackShark X85PRO. Profiles 1 and 3 differ"
+        ),
+        "{said}"
+    );
+    assert_eq!(board.key(1, 2), [0, 0, 11, 0]);
+    for p in 0..3 {
+        for slot in (1..4).filter(|slot| (p, *slot) != (1, 2)) {
+            assert_eq!(board.key(p, slot), [0, 0, 0, 0], "profile {p} slot {slot}");
+        }
+    }
+    assert_eq!(board.sent(cmd::SET_PROFILE).len(), 1, "only the test's own");
+    let m = board.model.borrow();
+    assert_eq!(m.active, 1);
+    assert_eq!(m.debounce, 5);
+}
+
+#[test]
+fn a_restore_of_one_other_profile_names_it() {
+    let (state, _board) = bench();
+    let mut profiles = vec![vec![0u8; 512]; 3];
+    profiles[2][6] = 9;
+    let said = block_on(import_text(&state, saved(&profiles))).unwrap();
+    assert!(
+        said.contains(". Profile 3 differs from the file and was left"),
+        "{said}"
+    );
+}
+
+#[test]
+fn a_restore_with_nothing_to_change_says_only_that() {
+    let (state, board) = bench();
+    let said = block_on(import_text(&state, saved(&vec![vec![0u8; 512]; 3]))).unwrap();
+    assert_eq!(
+        said,
+        "restored 0 keys, settings and lighting from AttackShark X85PRO"
+    );
+    assert!(board.sent(cmd::SET_PROFILE).is_empty());
+    assert!(board.sent(cmd::SET_KEY_ONE).is_empty());
 }
 
 #[test]

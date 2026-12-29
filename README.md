@@ -108,7 +108,9 @@ board drawn for everyone who owns one.
 - **Macros.** Record key and mouse sequences with per-event delays into the
   50 onboard slots, then bind a key to one: repeat, toggle, or while-held.
 - **Profiles.** Stored on the board. Most boards have four, some three or two.
-- **Backup.** Export everything to a file and restore it later.
+- **Backup.** Export everything to a file and restore it later. On some
+  boards a restore changes the keys of the profile the keyboard is on and
+  tells you which other profiles to switch to and restore again.
 - **Scripts and other programs.** Every operation the window has, from a
   shell or over a pipe: `sharkfin lighting --effect wave`.
 - **Device.** Debounce, Windows-key lock, WASD/arrow swap, backlight off,
