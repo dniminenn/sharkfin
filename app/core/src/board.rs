@@ -106,6 +106,9 @@ pub(crate) struct OpenDevice<L> {
     /// The `0x80` reply as a u16, read once at connect. Gates the yc500
     /// switch columns, which arrived with firmware 2.00.
     revision: Option<u16>,
+    /// Highest profile the board has itself reported. A board sitting on a
+    /// profile proves that profile exists, whatever the registry claims.
+    seen_profile: u8,
 }
 
 impl<L> OpenDevice<L> {
@@ -350,6 +353,7 @@ impl<H: Host> State<H> {
             battery,
             usage: found.usage,
             revision,
+            seen_profile: 0,
         };
         let connected = open.connected(false, false);
         loop {
@@ -579,6 +583,21 @@ fn check_profile(profile: u8) -> Result<(), String> {
     Ok(())
 }
 
+/// How many profiles the open board may be switched between: the registry's
+/// count, or one past the highest the board has reported. The picker in the
+/// window offers the same. A board the registry does not list is tried up to
+/// four, which is how Setup finds its count. The firmware is no backstop:
+/// the X85PRO image stores whatever number it is sent.
+fn profile_count(spec: &DeviceSpec, seen: u8) -> u8 {
+    let known = spec.profiles.max(1).max(seen.saturating_add(1));
+    let limit = if spec.unregistered {
+        known.max(4)
+    } else {
+        known
+    };
+    limit.min(MAX_PROFILES)
+}
+
 /// A keymap layer is 128 slots.
 fn check_slot(slot: u8) -> Result<(), String> {
     if slot >= 128 {
@@ -654,13 +673,19 @@ pub async fn set_led_flags_swapped<H: Host>(state: &State<H>, swapped: bool) -> 
 
 pub async fn get_profile<H: Host>(state: &State<H>) -> Result<u8, String> {
     let scaled = scaled_profiles(state);
-    with_open(state, async |t, fc| {
+    let profile = with_open(state, async |t, fc| {
         let reply = t
             .roundtrip(need(fc)?.get_profile, &[], Checksum::Bit7)
             .await?;
         Ok(crate::protocol::yc500_profile_from_slot(scaled, reply[1]))
     })
-    .await
+    .await?;
+    if profile < MAX_PROFILES {
+        if let Some(open) = state.inner.lock().open.as_mut() {
+            open.seen_profile = open.seen_profile.max(profile);
+        }
+    }
+    Ok(profile)
 }
 
 /// Display firmware version, or `None`. `0xAD` is shared across families.
@@ -684,6 +709,17 @@ pub async fn get_screen_version<H: Host>(state: &State<H>) -> Result<Option<u16>
 
 pub async fn set_profile<H: Host>(state: &State<H>, profile: u8) -> Result<(), String> {
     check_profile(profile)?;
+    {
+        let inner = state.inner.lock();
+        let open = inner.open.as_ref().ok_or("no device connected")?;
+        let count = profile_count(&open.spec, open.seen_profile);
+        if profile >= count {
+            return Err(format!(
+                "{} has {count} profiles, counted from 0",
+                open.spec.label()
+            ));
+        }
+    }
     let profile = crate::protocol::yc500_profile_slot(scaled_profiles(state), profile, 0);
     with_writable(state, Pace::Gap(SETTING_GAP), async |t, fc| {
         let fc = need(fc)?;
@@ -780,6 +816,24 @@ pub async fn set_key_layer<H: Host>(
     }
     check_profile(profile)?;
     check_slot(slot)?;
+    // yc500 firmware writes a base-layer key into the profile the board is
+    // on, whatever profile the packet names: the X85PRO image's commit takes
+    // the slot from the report and the profile from its own state, and an
+    // X86 over the receiver drops the write. So the board has to be on the
+    // profile first, and it is asked every time: its own Fn keys switch it.
+    let yc500 = {
+        let inner = state.inner.lock();
+        inner
+            .open
+            .as_ref()
+            .is_some_and(|o| o.spec.family == "yc500")
+    };
+    if yc500 && !fn_layer && get_profile(state).await? != profile {
+        return Err(
+            "The keyboard is not on that profile. Switch to it first: a key change lands on the profile the keyboard is on."
+                .into(),
+        );
+    }
     if sublayer > 0 {
         let inner = state.inner.lock();
         let open = inner.open.as_ref().ok_or("no device connected")?;
@@ -1656,6 +1710,22 @@ fn check_config(cfg: &SavedConfig) -> Result<(), String> {
     Ok(())
 }
 
+/// What a restore says about the profiles it did not write, numbered the
+/// way the window numbers them.
+fn left_said(left: &[usize]) -> String {
+    let names: Vec<String> = left.iter().map(|p| (p + 1).to_string()).collect();
+    match names.as_slice() {
+        [] => String::new(),
+        [one] => format!(
+            ". Profile {one} differs from the file and was left: keys are written to the profile the keyboard is on. Switch to it and restore again."
+        ),
+        [most @ .., last] => format!(
+            ". Profiles {} and {last} differ from the file and were left: keys are written to the profile the keyboard is on. Switch to each and restore again.",
+            most.join(", ")
+        ),
+    }
+}
+
 /// `import_config` from the file's contents.
 pub async fn import_text<H: Host>(state: &State<H>, text: String) -> Result<String, String> {
     let cfg: SavedConfig = serde_json::from_str(&text).map_err(err_str)?;
@@ -1692,7 +1762,19 @@ pub async fn import_text<H: Host>(state: &State<H>, text: String) -> Result<Stri
         // The first write of the import is read back; a drop switches the
         // rest of it to whole layers.
         let mut checked = false;
-        let keys: Result<(), HidError> = async {
+        // A yc500 board writes base-layer keys into the profile it is on,
+        // whatever the packet names (see `set_key_layer`). The import does
+        // not switch profiles to reach the others. X86: a restore that
+        // switched three times, a second from the key writes around each,
+        // stalled within a second of the third. Their base layers are left,
+        // and the answer says so.
+        let on = if fc.name == "yc500" {
+            Some(t.roundtrip(fc.get_profile, &[], Checksum::Bit7).await?[1])
+        } else {
+            None
+        };
+        let mut left: Vec<usize> = Vec::new();
+        {
             for (fn_layer, layers) in [(false, &cfg.profiles), (true, &cfg.fn_layers)] {
                 for (p, target) in layers.iter().enumerate() {
                     let wire = if fn_layer {
@@ -1705,6 +1787,10 @@ pub async fn import_text<H: Host>(state: &State<H>, text: String) -> Result<Stri
                         .filter(|s| current[s * 4..s * 4 + 4] != target[s * 4..s * 4 + 4])
                         .collect();
                     if differ.is_empty() {
+                        continue;
+                    }
+                    if !fn_layer && on.is_some_and(|cur| cur != wire) {
+                        left.push(p);
                         continue;
                     }
                     let whole: [u8; 512] = target.as_slice().try_into().unwrap();
@@ -1750,10 +1836,7 @@ pub async fn import_text<H: Host>(state: &State<H>, text: String) -> Result<Stri
                     layers_uploaded += 1;
                 }
             }
-            Ok(())
         }
-        .await;
-        keys?;
         if let (Some(opts), Some((set, get))) = (cfg.options, fc.kboption) {
             let cur = t.roundtrip(get, &[0], Checksum::Bit7).await?;
             t.send(&opts.to_packet_as(set, cur[2], cur[3], cur[4]))
@@ -1784,8 +1867,9 @@ pub async fn import_text<H: Host>(state: &State<H>, text: String) -> Result<Stri
         }
         t.send(&cfg.led.to_packet_for(wire)).await?;
         Ok(format!(
-            "restored {keys_written} keys, settings and lighting from {}",
-            cfg.board
+            "restored {keys_written} keys, settings and lighting from {}{}",
+            cfg.board,
+            left_said(&left)
         ))
     })
     .await;

@@ -225,7 +225,7 @@ methods! {
 
     /// The active profile, counted from 0.
     Read get_profile() -> u8;
-    /// Switches profile, counted from 0, and confirms the board took it.
+    /// Switches profile, counted from 0, and confirms the board took it. Refused past the board's count.
     Write set_profile(profile: u8) -> ();
 
     /// A profile's base layer: 512 bytes, four per key slot.
@@ -234,9 +234,9 @@ methods! {
     Read read_keymap_layer(profile: u8, sublayer: u8) -> Vec<u8>;
     /// An Fn layer.
     Read read_fn_keymap(layer: u8) -> Vec<u8>;
-    /// Sets one key. True when the board needed its whole layer rewritten.
+    /// Sets one key. On a yc500 board a base-layer key has to be on the profile the keyboard is on: switch first. True when the board needed its whole layer rewritten.
     Write set_key(profile: u8, slot: u8, value: [u8; 4], fn_layer: bool) -> bool;
-    /// Sets one key on a sub-layer. True when the board needed its whole layer rewritten.
+    /// Sets one key on a sub-layer, under the same rule. True when the board needed its whole layer rewritten.
     Write set_key_layer(profile: u8, sublayer: u8, slot: u8, value: [u8; 4], fn_layer: bool) -> bool;
 
     /// Debounce, sleep times, options, firmware revision and edge lighting.
@@ -291,7 +291,7 @@ methods! {
     Read export_config(path: String) -> String;
     /// The same, as the file's contents.
     Read export_text() -> String;
-    /// Restores a file made by `export_config` on the same model of board.
+    /// Restores a file made by `export_config` on the same model of board. On a yc500 board the keys of profiles the keyboard is not on are left, and the answer names them.
     Flash import_config(path: String) -> String;
     /// Restores from the contents of such a file.
     Flash import_text(text: String) -> String;

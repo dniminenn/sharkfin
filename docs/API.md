@@ -25,14 +25,16 @@ the app has no console. Anywhere, `cargo build -p sharkfin-cli` in
 | Pacing | Settings land in the board's flash. After one, the board is left alone for a second; batches into flash are ten seconds apart. The core waits; a caller cannot shorten it. |
 | One program | One sharkfin program talks to a keyboard at a time. A second one gets `busy` from `scan`, or a refusal. The quiet after one program's last write is waited out by the next. |
 | Stalls | A board that stops answering is dropped and `scan` reports `stalled` until it is replugged. Nothing is retried. |
+| Keys and profiles | A yc500 board writes a base-layer key to the profile it is on, whatever profile the request names. On those boards `set_key` refuses a profile the keyboard is not on: `set_profile` first. `import_config` restores the keys of the profile the keyboard is on and names the other profiles that differ from the file: switch to each and run it again. A gen2 board is sent each key for the profile the request names. |
 
 A value no board's field can hold is refused before anything is sent: a
 profile past 7, a key slot past 127, an effect past 25, an edge light effect
 past 5. A file to restore is checked whole the same way. Inside that, sending
 is not checking. `set_led_param` sends the effect it is given;
 `light_options` says which effects, directions and ranges the board has.
-`set_profile` reads the profile back and fails when the board did not take
-it. Profiles, slots and layers count from 0.
+`set_profile` refuses a profile past the board's count, reads the profile
+back and fails when the board did not take it. Profiles, slots and layers
+count from 0.
 
 ## One method per run
 
@@ -121,12 +123,12 @@ The crate lives in `app/core` and is not published separately.
 | `set_side_light` | write | `param`: SledParam | null | Sets the edge lighting, on a board that has it. |
 | `write_per_key` | flash | `colors`: array of numbers, `activate`: boolean | null | Paints every key: 384 bytes, 128 slots of red, green, blue. `activate` switches the board to the mode that shows it. |
 | `get_profile` | read | none | number | The active profile, counted from 0. |
-| `set_profile` | write | `profile`: number | null | Switches profile, counted from 0, and confirms the board took it. |
+| `set_profile` | write | `profile`: number | null | Switches profile, counted from 0, and confirms the board took it. Refused past the board's count. |
 | `read_keymap` | read | `profile`: number | array of numbers | A profile's base layer: 512 bytes, four per key slot. |
 | `read_keymap_layer` | read | `profile`: number, `sublayer`: number | array of numbers | One sub-layer of a profile, on boards that have them. |
 | `read_fn_keymap` | read | `layer`: number | array of numbers | An Fn layer. |
-| `set_key` | write | `profile`: number, `slot`: number, `value`: array of 4 numbers, `fnLayer`: boolean | boolean | Sets one key. True when the board needed its whole layer rewritten. |
-| `set_key_layer` | write | `profile`: number, `sublayer`: number, `slot`: number, `value`: array of 4 numbers, `fnLayer`: boolean | boolean | Sets one key on a sub-layer. True when the board needed its whole layer rewritten. |
+| `set_key` | write | `profile`: number, `slot`: number, `value`: array of 4 numbers, `fnLayer`: boolean | boolean | Sets one key. On a yc500 board a base-layer key has to be on the profile the keyboard is on: switch first. True when the board needed its whole layer rewritten. |
+| `set_key_layer` | write | `profile`: number, `sublayer`: number, `slot`: number, `value`: array of 4 numbers, `fnLayer`: boolean | boolean | Sets one key on a sub-layer, under the same rule. True when the board needed its whole layer rewritten. |
 | `get_settings` | read | none | DeviceSettings | Debounce, sleep times, options, firmware revision and edge lighting. |
 | `set_debounce` | write | `value`: number | null | Sets debounce, 1 to 10. |
 | `set_sleep` | write | `sleep`: SleepTimes | null | Sets the sleep times. |
@@ -151,7 +153,7 @@ The crate lives in `app/core` and is not published separately.
 | `travel_read` | read | none | array of numbers | The latest travel of every key while the stream is on. |
 | `export_config` | read | `path`: string | string | Saves keys, settings and lighting to a file. |
 | `export_text` | read | none | string | The same, as the file's contents. |
-| `import_config` | flash | `path`: string | string | Restores a file made by `export_config` on the same model of board. |
+| `import_config` | flash | `path`: string | string | Restores a file made by `export_config` on the same model of board. On a yc500 board the keys of profiles the keyboard is not on are left, and the answer names them. |
 | `import_text` | flash | `text`: string | string | Restores from the contents of such a file. |
 | `contribution_bundle` | read | `path`: string or null | string | The read-only report a board's owner pastes into an issue. `path` reaches a found board the registry does not know. |
 
