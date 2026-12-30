@@ -513,56 +513,62 @@ pub async fn hall_answers<W: Wire>(w: &W, f: hall::Columns) -> Result<bool, Wire
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::wire::{block_on, Node};
-    use std::cell::RefCell;
 
-    /// A board that stages a reply for the opcodes it has and leaves the
-    /// last one in place for the rest, as the 1724 `v104` image does.
-    struct Board {
-        has: &'static [u8],
-        reply: RefCell<[u8; REPORT_LEN]>,
-    }
+    /// The executor is the desktop's; the browser build has its own.
+    #[cfg(not(target_arch = "wasm32"))]
+    mod switch_read {
+        use super::*;
+        use crate::wire::{block_on, Node};
+        use std::cell::RefCell;
 
-    impl Node for Board {
-        fn relay(&self) -> bool {
-            false
+        /// A board that stages a reply for the opcodes it has and leaves the
+        /// last one in place for the rest, as the 1724 `v104` image does.
+        struct Board {
+            has: &'static [u8],
+            reply: RefCell<[u8; REPORT_LEN]>,
         }
-        fn set_relay(&self, _: bool) {}
-        fn selected(&self) -> bool {
-            false
-        }
-        fn set_selected(&self, _: bool) {}
-        fn now_ms(&self) -> f64 {
-            0.0
-        }
-        async fn sleep_ms(&self, _: u64) {}
-        async fn raw_send(&self, buf: &[u8; REPORT_LEN]) -> Result<(), WireError> {
-            if self.has.contains(&buf[0]) {
-                let mut reply = [0u8; REPORT_LEN];
-                match buf[0] {
-                    hall::GET => reply.fill(15),
-                    op => reply[..3].copy_from_slice(&[op, 0xbc, 0x06]),
-                }
-                *self.reply.borrow_mut() = reply;
+
+        impl Node for Board {
+            fn relay(&self) -> bool {
+                false
             }
-            Ok(())
+            fn set_relay(&self, _: bool) {}
+            fn selected(&self) -> bool {
+                false
+            }
+            fn set_selected(&self, _: bool) {}
+            fn now_ms(&self) -> f64 {
+                0.0
+            }
+            async fn sleep_ms(&self, _: u64) {}
+            async fn raw_send(&self, buf: &[u8; REPORT_LEN]) -> Result<(), WireError> {
+                if self.has.contains(&buf[0]) {
+                    let mut reply = [0u8; REPORT_LEN];
+                    match buf[0] {
+                        hall::GET => reply.fill(15),
+                        op => reply[..3].copy_from_slice(&[op, 0xbc, 0x06]),
+                    }
+                    *self.reply.borrow_mut() = reply;
+                }
+                Ok(())
+            }
+            async fn raw_read(&self) -> Result<[u8; REPORT_LEN], WireError> {
+                Ok(*self.reply.borrow())
+            }
         }
-        async fn raw_read(&self) -> Result<[u8; REPORT_LEN], WireError> {
-            Ok(*self.reply.borrow())
-        }
-    }
 
-    #[test]
-    fn a_board_without_switch_columns_does_not_answer_the_read() {
-        let f = hall::Columns::for_board("yc500", Some(0x0301)).unwrap();
-        let board = |has| Board {
-            has,
-            reply: RefCell::new([0; REPORT_LEN]),
-        };
-        let plain = board(&[cmd::GET_USB_VERSION]);
-        assert!(!block_on(hall_answers(&plain, f)).unwrap());
-        let magnetic = board(&[cmd::GET_USB_VERSION, hall::GET]);
-        assert!(block_on(hall_answers(&magnetic, f)).unwrap());
+        #[test]
+        fn a_board_without_switch_columns_does_not_answer_the_read() {
+            let f = hall::Columns::for_board("yc500", Some(0x0301)).unwrap();
+            let board = |has| Board {
+                has,
+                reply: RefCell::new([0; REPORT_LEN]),
+            };
+            let plain = board(&[cmd::GET_USB_VERSION]);
+            assert!(!block_on(hall_answers(&plain, f)).unwrap());
+            let magnetic = board(&[cmd::GET_USB_VERSION, hall::GET]);
+            assert!(block_on(hall_answers(&magnetic, f)).unwrap());
+        }
     }
 
     /// X87 Ultra (3438) bundle: `0x80` answers zeros, identify carries v814.
