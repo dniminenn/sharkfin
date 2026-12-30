@@ -14825,7 +14825,7 @@
     "bulkKeymap": true
   },
   {
-    "_evidence": "https://github.com/dniminenn/sharkfin/issues/139, reviewed 2026-12-11. USB 3151:4015, identify 1055. Read sweep has a yc500 0x89 keymap and all-FF 0x8A. Owner confirms Common81_Red75, all 81 entries matched, six keys pressed. Four profiles switched and read back. Display 0xAD answers a distinct version. Static lighting tested, rainbow flag 8 confirmed. Driver Darmoshark_setup_2.1.66(WIN20240723).exe from https://darmoshark.cn/uploads/DarmosharkK8.zip: device 1055 is yc500_k72_1_soc, otherSetting Ry. LED kbW/kbH 128/128, isRgb 16, five layers. Its K8 class inherits the display methods of the RT100 class, whose firmware 1379 v108 parses the same 0xA5 and 0x25 packets. The sharkfin builder matches the driver's stream for all five slots (protocol/fixtures/k8-driver.json). https://github.com/dniminenn/sharkfin/issues/161, reviewed 2026-12-27: an owner's board answered the announce, took 586 pages into slot 1 and shows pictures. Animation: the driver sends one announce and then every frame's pages (protocol/fixtures/k8-driver-gif.json); the RT100 keyboard and display chip images 1379 v108_oledv104 parse that sequence, see PROTOCOL.md.",
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/139, reviewed 2026-12-11. USB 3151:4015, identify 1055. Read sweep has a yc500 0x89 keymap and all-FF 0x8A. Owner confirms Common81_Red75, all 81 entries matched, six keys pressed. Four profiles switched and read back. Display 0xAD answers a distinct version. Static lighting tested, rainbow flag 8 confirmed. Driver Darmoshark_setup_2.1.66(WIN20240723).exe from https://darmoshark.cn/uploads/DarmosharkK8.zip: device 1055 is yc500_k72_1_soc, otherSetting Ry. LED kbW/kbH 128/128, isRgb 16, five layers. Its K8 class inherits the display methods of the RT100 class, whose firmware 1379 v108 parses the same 0xA5 and 0x25 packets. The sharkfin builder matches the driver's stream for all five slots (protocol/fixtures/k8-driver.json). https://github.com/dniminenn/sharkfin/issues/161, reviewed 2026-12-27: an owner's board answered the announce, took 586 pages into slot 1 and shows pictures. Animation: the driver sends one announce and then every frame's pages (protocol/fixtures/k8-driver-gif.json); the RT100 keyboard and display chip images 1379 v108_oledv104 parse that sequence, see PROTOCOL.md. https://github.com/dniminenn/sharkfin/issues/178, reviewed 2026-12-30: an owner's board (setup passed, four profiles switched and read back, 6 of 6 keys pressed) took an animation of 116 frames, 67976 pages.",
     "id": 1055,
     "name": "darmoshark_k8",
     "displayName": "K8",
@@ -14855,7 +14855,7 @@
       "mode": "16",
       "layers": 5
     },
-    "_unknown": "No firmware is published for 1055. No remap round trip. No K8 has played an animation from sharkfin: that path rests on the RT100 images and the K8 driver, and the frame cap assumes 7 MiB of display flash."
+    "_unknown": "No firmware is published for 1055. No remap round trip. The frame cap assumes 7 MiB of display flash. The driver's clear screen is 0xAC, which sharkfin does not send."
   },
   {
     "_evidence": "OEM catalog inspected 2026-12-06: https://gearhub.top/v4/js/index.3c3a761d.js. Transcribed with tools/extract_vendor_data.py; light tables matched by content, brand-only tables retained with an explicit source prefix. No firmware published for this ID and no hardware write round-trip. Family stays unknown for runtime detection and Setup consent; display uploads, if present, stay read-only. Vendor classifier: yc500.",
@@ -15870,6 +15870,61 @@
       "sleep24": false,
       "sleepBT": false,
       "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "_why": "Reported in issue #179. Not in the current vendor catalogues, so an extraction alone will not add it. The vendor's older driver table names id 495 yc300_gm081, GM081, Miller, on 05ac:024f with its settings on the keyboard collection, four layers, debounce and sleep, and no switch settings.",
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/179, reviewed 2026-12-30. Read sweep from the owner's board (0.13.8, macOS). USB 05ac:024f, collection usage 6. identify 0x8F returns 0x01EF = 495. 0x89 returns a yc500 keymap, 0x8A returns all 0xFF and 0x92 answers four u16 (120, 120, 1800, 1800) at bytes 1..8. Debounce 0x91 answers 1 at byte 2. Local81_Miller_GM081 is Common81_DK82US_v2 baked against that keymap, 84 of 84; the owner called the picture right.",
+    "_unknown": "Setup ran with the board marked magnetic, which 0.13.8 allowed on a plain yc500 board, so its profile, remap and switch results are not evidence. Four profiles come from the vendor table. Single-slot writes are not evidenced; a miss falls to the whole-layer upload. No keys pressed against the picture. Rainbow flag not tested. Slots 10 and 75 are unfitted ISO positions. No firmware is published for 495. No photo.",
+    "id": 495,
+    "name": "miller_gm081",
+    "displayName": "GM081",
+    "company": "Miller",
+    "vendor": "Miller",
+    "vendorId": 1452,
+    "productId": 591,
+    "internalName": "miller_gm081",
+    "keyLayout": "Local81_Miller_GM081",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "features": {
+      "knob": [],
+      "debounce": true,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "_evidence": "https://github.com/dniminenn/sharkfin/issues/184, reviewed 2026-12-30. Read sweep and setup from the owner's board (0.13.8, browser, cable). USB 3151:5030, collection usage 2, identify 0x097F = 2431, firmware 0302. 0x8A returns a gen2 keymap and 0x89 its own echo; 0x91 answers sleep values (180, 180, 1620, 1620) from byte 8. Local68_CAROTMAS_Mars68_PRO is Common68_K80AWQ68 baked against that keymap, 68 of 68, and no other slot is populated; the owner confirmed the picture and pressed 6 of 6. Setup switched four profiles and read them back, saw 8 paint the rainbow with Static tested, and remapped Caps to Esc with read-back and a keypress before undoing it. The owner read the 0xE5 columns: travel 20 and release 20 on the 68 keys, bottom dead zone 30, rapid trigger and mode 0, and 0 on every other slot.",
+    "_unknown": "No firmware or vendor catalogue record for 2431, so switch writes wait for the owner's felt trial in setup. No edge light per the owner. Wireless links not reported. No photo.",
+    "id": 2431,
+    "name": "carotmas_mars68_pro",
+    "displayName": "Mars68 PRO Wireless",
+    "company": "CAROTMAS",
+    "vendor": "CAROTMAS",
+    "vendorId": 12625,
+    "productId": 20528,
+    "internalName": "carotmas_mars68_pro",
+    "keyLayout": "Local68_CAROTMAS_Mars68_PRO",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "gen2",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": true,
       "screen": false,
       "sideLight": false
     }

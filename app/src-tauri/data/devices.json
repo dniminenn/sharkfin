@@ -64443,5 +64443,55 @@
       "screen": false,
       "sideLight": false
     }
+  },
+  {
+    "id": 495,
+    "name": "miller_gm081",
+    "displayName": "GM081",
+    "company": "Miller",
+    "vendor": "Miller",
+    "vendorId": 1452,
+    "productId": 591,
+    "internalName": "miller_gm081",
+    "keyLayout": "Local81_Miller_GM081",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": false,
+    "family": "yc500",
+    "features": {
+      "knob": [],
+      "debounce": true,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": false,
+      "screen": false,
+      "sideLight": false
+    }
+  },
+  {
+    "id": 2431,
+    "name": "carotmas_mars68_pro",
+    "displayName": "Mars68 PRO Wireless",
+    "company": "CAROTMAS",
+    "vendor": "CAROTMAS",
+    "vendorId": 12625,
+    "productId": 20528,
+    "internalName": "carotmas_mars68_pro",
+    "keyLayout": "Local68_CAROTMAS_Mars68_PRO",
+    "lightLayout": "",
+    "sideLightLayout": "",
+    "profiles": 4,
+    "magnetic": true,
+    "family": "gen2",
+    "features": {
+      "knob": [],
+      "debounce": false,
+      "sleep24": true,
+      "sleepBT": true,
+      "magneticSwitches": true,
+      "screen": false,
+      "sideLight": false
+    }
   }
 ]

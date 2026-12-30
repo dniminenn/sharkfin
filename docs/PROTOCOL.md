@@ -1113,7 +1113,8 @@ driver would use 8 MiB. Records of other 128×128 boards say 7, so the K8
 is counted against 7. Its driver class shares the RT100's display
 methods, and `tools/k8-driver-probe.cjs --animation` runs them for three
 frames: `protocol/fixtures/k8-driver-gif.json`. The Rust builder matches
-all 1758 pages. No K8 has played an animation from sharkfin.
+all 1758 pages. An owner's K8 took an animation of 116 frames, 67976 pages
+(issue #178). **[HW]**
 
 sharkfin sends animations to these two boards, full panel, by cable, at
 the still-picture pace. Every other board is refused in the backend.

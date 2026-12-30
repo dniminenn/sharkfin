@@ -1036,6 +1036,14 @@ mod tests {
                 include_str!("../../src/lib/layouts/vendor/Local67_GamaKay_LK67.json"),
             ),
             (
+                "Local81_Miller_GM081",
+                include_str!("../../src/lib/layouts/vendor/Local81_Miller_GM081.json"),
+            ),
+            (
+                "Local68_CAROTMAS_Mars68_PRO",
+                include_str!("../../src/lib/layouts/vendor/Local68_CAROTMAS_Mars68_PRO.json"),
+            ),
+            (
                 "Local98_1stPlayer_T98",
                 include_str!("../../src/lib/layouts/vendor/Local98_1stPlayer_T98.json"),
             ),
