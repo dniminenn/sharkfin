@@ -114,7 +114,7 @@ export default function App() {
     const key = `${device.spec.id}:${device.path}`;
     if (applied.current === key) return;
     applied.current = key;
-    const record = loadOwner(device.spec.id);
+    const record = loadOwner(device.spec.id, device.spec.family);
     if (!record) return;
     applyOwnerRecord(record)
       .then(() => doScan())

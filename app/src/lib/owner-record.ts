@@ -9,21 +9,31 @@ import type { OwnerRecord } from "@/lib/backend";
 const STORE = "sharkfin.owner";
 
 export function emptyRecord(): OwnerRecord {
-  return { allowed: false, magnetic: false, sideLight: null, switchWrites: false, profiles: null };
+  return {
+    allowed: false, magnetic: false, sideLight: null, switchWrites: false, profiles: null, switchesRead: false,
+  };
 }
 
-export function loadOwner(id: number): OwnerRecord | null {
+/** `family`: the board's. A yc500 board that is told it is magnetic has its
+ *  profiles addressed differently, and up to 0.13.8 a plain one could pass
+ *  the check. So on yc500 a stored yes stands only with the column read
+ *  that now backs it; without it the question is open again. */
+export function loadOwner(id: number, family?: string | null): OwnerRecord | null {
   try {
     const raw = localStorage.getItem(`${STORE}.${id}`);
     if (!raw) return null;
     const r = JSON.parse(raw);
     if (typeof r?.allowed !== "boolean") return null;
+    const switchesRead = r.switchesRead === true;
+    const dropped = r.magnetic === true && family === "yc500" && !switchesRead;
+    const magnetic = r.magnetic === true && !dropped;
     return {
       allowed: r.allowed,
-      magnetic: r.magnetic === true,
+      magnetic,
       sideLight: typeof r.sideLight === "boolean" ? r.sideLight : null,
-      switchWrites: r.switchWrites === true,
+      switchWrites: r.switchWrites === true && !dropped,
       profiles: typeof r.profiles === "number" ? r.profiles : null,
+      switchesRead,
     };
   } catch {
     return null;

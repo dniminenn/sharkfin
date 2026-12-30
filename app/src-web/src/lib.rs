@@ -1270,6 +1270,9 @@ pub async fn get_switches() -> Result<JsValue, JsValue> {
     let (t, spec) = get_open(false)?;
     let (revision, _) = open_switches()?;
     let f = ops::hall_format(&spec, revision)?;
+    if !ops::hall_answers(&*t, f).await.map_err(fail)? {
+        return Err("the board did not answer the switch read".into());
+    }
     async fn column(t: &Transport, f: hall::Columns, subop: u8) -> Result<Vec<u8>, JsValue> {
         let mut out = Vec::with_capacity(256);
         for page in 0..f.get_pages(subop) {

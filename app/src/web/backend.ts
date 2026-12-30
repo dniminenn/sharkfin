@@ -158,6 +158,8 @@ export interface OwnerRecord {
   sideLight: boolean | null;
   switchWrites: boolean;
   profiles: number | null;
+  /** The yes to `magnetic` came with switch columns the board answered. */
+  switchesRead: boolean;
 }
 
 /** One key's magnetic-switch settings, millimetres. */

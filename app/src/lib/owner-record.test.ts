@@ -27,10 +27,22 @@ describe("the owner record", () => {
 
   it("takes only well-formed fields and falls back on the rest", () => {
     store.set("sharkfin.owner.5", JSON.stringify({ allowed: true, magnetic: "yes", sideLight: 1, profiles: "4" }));
-    expect(loadOwner(5)).toEqual({ allowed: true, magnetic: false, sideLight: null, switchWrites: false, profiles: null });
+    expect(loadOwner(5)).toEqual({
+      allowed: true, magnetic: false, sideLight: null, switchWrites: false, profiles: null, switchesRead: false,
+    });
     store.set("sharkfin.owner.6", "not json");
     expect(loadOwner(6)).toBeNull();
     store.set("sharkfin.owner.7", JSON.stringify({ magnetic: true }));
     expect(loadOwner(7)).toBeNull();
+  });
+
+  it("drops a yc500 board's magnetic yes that no column read backs", () => {
+    // Issue #179: 0.13.8 took a plain yc500 board's leftover reply for columns.
+    const old = { allowed: true, magnetic: true, sideLight: null, switchWrites: true, profiles: 4 };
+    store.set("sharkfin.owner.495", JSON.stringify(old));
+    expect(loadOwner(495, "yc500")).toMatchObject({ allowed: true, magnetic: false, switchWrites: false, profiles: 4 });
+    expect(loadOwner(495, "gen2")).toMatchObject({ magnetic: true, switchWrites: true });
+    saveOwner(495, { ...old, switchesRead: true });
+    expect(loadOwner(495, "yc500")).toMatchObject({ magnetic: true, switchWrites: true });
   });
 });

@@ -1192,6 +1192,11 @@ pub fn get_switches(state: tauri::State<AppState>) -> Result<hall::SwitchSetting
     let f = hall_format(&state)?;
     let cols = hall::read_columns(switch_type_listed(&state, None));
     with_open(&state, |t, _| {
+        if !block_on(ops::hall_answers(t, f))? {
+            return Err(HidError::Protocol(
+                "the board did not answer the switch read".into(),
+            ));
+        }
         let column = |subop: u8| -> Result<Vec<u8>, HidError> {
             let mut out = Vec::with_capacity(256);
             for page in 0..f.get_pages(subop) {

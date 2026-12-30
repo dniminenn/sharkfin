@@ -282,14 +282,20 @@ export function judgePress(target: PressTarget, code: string): { ok: boolean; se
 }
 
 /** The switch columns of a board that has magnetic switches read as travel
- *  values: most plain keys between the unit and 5 mm. A board at its
- *  factory settings reads one number on every slot, so sameness proves
- *  nothing. A board without the switches answers the read with its own
- *  echo, which puts a travel on two or three slots at most. */
-export function switchesLookReal(s: SwitchSettings): boolean {
-  const plain = s.keys.filter((k) => k.kind === 0);
+ *  values: most plain keys between the unit and 5 mm. A board fills the
+ *  columns for the keys it has and leaves the other slots at zero, so only
+ *  slots that hold a key count. A board at its factory settings reads one
+ *  number on every key, so sameness proves nothing. A board without the
+ *  switches answers the read with its own echo or with an older reply,
+ *  which puts a travel on a few slots or on half of them. The yc500 format
+ *  stores travel less one unit, so its zero byte reads as one unit and is
+ *  no reading. */
+export function switchesLookReal(s: SwitchSettings, entries?: Map<number, number[]>): boolean {
+  const keyed = (slot: number) => !entries?.size || (entries.get(slot)?.some((b) => b !== 0) ?? false);
+  const plain = s.keys.filter((k) => k.kind === 0 && keyed(k.slot));
   if (plain.length < 8) return false;
-  const sane = plain.filter((k) => k.travel >= s.unitMm && k.travel <= 5);
+  const least = s.format === "yc500" ? s.unitMm * 1.5 : s.unitMm;
+  const sane = plain.filter((k) => k.travel >= least && k.travel <= 5);
   return sane.length >= plain.length * 0.8;
 }
 

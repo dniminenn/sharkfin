@@ -670,6 +670,12 @@ Settings are columns, one per sub-op, indexed like the keymap.
 | write one `0x65` | `[subop, 0, slot, last]`, Bit7, value at 8 (lo) and 9 (hi) |
 | write all `0x65` | `[subop, 1, page, last]`, Bit7, 56 bytes at 8: 28 u16 a page over pages 0..4 (page 4 holds 16), or 56 bytes over pages 0..2 (page 2 holds 16 on gen2, 14 on yc500) |
 
+A yc500 image without the columns stages no reply for `0xE5`: 1724 `v104`
+returns its previous reply, and a keymap page left there decodes as travel
+on most slots. Read a reply that is no column first (`0x8F`); a board that
+returns it for `0xE5` has no columns. It also stores `0x05` unchecked, so
+`profile * 4` sent to it leaves it on a profile it does not have. **[FW]**
+
 | sub-op | column | gen2 | yc500 (1618 offset from `0x20c9c`) |
 |---|---|---|---|
 | 0 | actuation travel | u16 | `0x82d` |

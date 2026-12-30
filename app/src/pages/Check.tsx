@@ -161,7 +161,7 @@ export default function CheckPage({
     if (id === undefined || pending) return;
     clearWizard(id);
     // A trial opened for a test that was abandoned goes back to what is saved.
-    applyOwnerRecord(loadOwner(id) ?? emptyRecord()).catch(() => {});
+    applyOwnerRecord(loadOwner(id, device?.spec.family) ?? emptyRecord()).catch(() => {});
     setSwitchTrial(null).catch(() => {});
     lay.reopen();
     setError(null);
@@ -247,7 +247,7 @@ export default function CheckPage({
   // Owner record: saved by device id, applied now and on every connect.
   // Applying sends nothing.
   const commitOwner: Commit = async (p) => {
-    const record = { ...(loadOwner(spec.id) ?? emptyRecord()), ...p };
+    const record = { ...(loadOwner(spec.id, spec.family) ?? emptyRecord()), ...p };
     saveOwner(spec.id, record);
     await applyOwnerRecord(record);
     onRescan();
@@ -255,7 +255,7 @@ export default function CheckPage({
   };
   // Applied for the length of a test, never saved.
   const trialOwner: Commit = async (p) => {
-    const record = { ...(loadOwner(spec.id) ?? emptyRecord()), ...p };
+    const record = { ...(loadOwner(spec.id, spec.family) ?? emptyRecord()), ...p };
     await applyOwnerRecord(record);
     onRescan();
     return record;
@@ -440,14 +440,23 @@ export default function CheckPage({
                         // keymap pages, so it is checked before it is kept:
                         // a board with the switches answers the columns read
                         // with travel values, a board without does not.
+                        // Which slots hold a key, read before the answer
+                        // changes any addressing: profile 1's base layer
+                        // has the same address either way.
+                        let keys: Map<number, number[]> | undefined;
+                        try {
+                          keys = sliceEntries(await readKeymap(0));
+                        } catch {
+                          keys = undefined;
+                        }
                         await trialOwner({ magnetic: true });
                         let real = false;
                         try {
-                          real = switchesLookReal(await getSwitches());
+                          real = switchesLookReal(await getSwitches(), keys);
                         } catch {
                           real = false;
                         }
-                        await commitOwner({ magnetic: real });
+                        await commitOwner({ magnetic: real, switchesRead: real });
                         patch({ magnetic: "yes", magneticVerified: real });
                       })
                     }
@@ -557,7 +566,7 @@ export default function CheckPage({
           <ProfilesStep
             device={device}
             result={state.profiles}
-            probe={!!spec.unregistered && loadOwner(spec.id)?.profiles == null}
+            probe={!!spec.unregistered && loadOwner(spec.id, spec.family)?.profiles == null}
             busy={busy}
             grant={grant}
             run={run}

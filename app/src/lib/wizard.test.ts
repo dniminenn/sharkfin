@@ -221,6 +221,25 @@ describe("the switch test", () => {
     expect(switchesLookReal({ format: "gen2", unitMm: 0.01, keys: echo })).toBe(false);
   });
 
+  it("counts the switch columns of the slots that hold a key", () => {
+    // Mars68 PRO (2431, issue #184): 68 keys read 0.20 mm, the other 60 slots read 0.
+    const keys = Array.from({ length: 128 }, (_, i) => ({ ...key(i), travel: i < 68 ? 0.2 : 0 }));
+    const entries = new Map(keys.map((k) => [k.slot, k.slot < 68 ? [0, 0, 4 + k.slot, 0] : [0, 0, 0, 0]]));
+    expect(switchesLookReal({ format: "gen2", unitMm: 0.01, keys })).toBe(false);
+    expect(switchesLookReal({ format: "gen2", unitMm: 0.01, keys }, entries)).toBe(true);
+    // A keymap page left in the reply buffer puts a usage on every other value.
+    const stale = keys.map((k) => ({ ...k, travel: k.slot % 2 ? 0.2 : 0 }));
+    expect(switchesLookReal({ format: "gen2", unitMm: 0.01, keys: stale }, entries)).toBe(false);
+  });
+
+  it("takes a zero byte from a yc500 board as no reading", () => {
+    // 1724 v104 has no columns: the read returns the last reply, mostly zero bytes.
+    const keys = Array.from({ length: 126 }, (_, i) => ({ ...key(i), travel: 0.1 }));
+    expect(switchesLookReal({ format: "yc500", unitMm: 0.1, keys })).toBe(false);
+    const factory = keys.map((k) => ({ ...k, travel: 1.6 }));
+    expect(switchesLookReal({ format: "yc500", unitMm: 0.1, keys: factory })).toBe(true);
+  });
+
   it("compares travel to the board's unit", () => {
     expect(sameTravel(0.1, 0.1, 0.01)).toBe(true);
     expect(sameTravel(0.1, 0.104, 0.01)).toBe(true);
