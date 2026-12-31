@@ -1,5 +1,12 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.13.9
+
+- Setup no longer takes a keyboard without magnetic switches for one that has them. On some boards a wrong yes changed how profiles were addressed, and key changes stopped taking (issue #179). A yes stored by an earlier version is dropped on those boards. Run Setup again if the board does have magnetic switches.
+- Setup's switch check counts only the slots that hold a key, so a 68-key magnetic board passes it (issue #184).
+- Add Miller GM081 device 495 from issue #179, with its key picture and four profiles.
+- Add CAROTMAS Mars68 PRO Wireless device 2431 from issue #184, with its key picture, four profiles and rainbow lighting. Setup's switch check unlocks switch settings.
+
 ## What changed in 0.13.8
 
 - The Macros page has an "all delays" field that sets every delay in a macro at once, including to 0 (issue #160).
