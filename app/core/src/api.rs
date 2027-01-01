@@ -260,6 +260,8 @@ methods! {
     Flash write_screen_image(rgb: Vec<u8>, slot: u8) -> ();
     /// Sends an animation to the display: `frames` pictures end to end.
     Flash write_screen_animation(rgb: Vec<u8>, frames: usize, delay: u8) -> ();
+    /// Erases every picture and the animation the display stores. About a minute. By cable only.
+    Flash clear_screen() -> ();
 
     /// A macro slot's events.
     Read read_macro(slot: u8) -> Macro;

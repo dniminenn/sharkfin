@@ -373,6 +373,26 @@ impl DeviceSpec {
     }
 }
 
+impl DeviceSpec {
+    /// Whether the display's stored pictures can be erased on request.
+    ///
+    /// RT100 (1379, `v108_oledv104`): the keyboard answers `0xAC` with
+    /// `AA AA 55 55` and passes the display chip `0x25`. The chip sends its
+    /// picture flash the chip erase and waits for it to end
+    /// (docs/PROTOCOL.md). The vendor's driver runs the K8 on the same
+    /// display class and sends it the same report, and an owner's K8 took
+    /// stills and an animation built from the RT100's rules (issue #178).
+    /// The update service has no K8 image.
+    ///
+    /// Every other board is refused. The opcode is not sent on the word of
+    /// a family.
+    pub fn screen_clear(&self) -> bool {
+        self.family == "yc500"
+            && matches!(self.id, 1379 | 1055)
+            && self.screen.as_ref().is_some_and(|s| !s.read_only)
+    }
+}
+
 const ANIM_BLOCK: usize = 4096;
 const ANIM_STILLS: usize = 5;
 /// The vendor's ceiling. The frame index is one byte.
@@ -835,6 +855,17 @@ mod tests {
         assert!(other.screen_draw().is_none());
         assert!(by_id(333).unwrap().bulk_keymap);
         assert_eq!(by_id(938).unwrap().screen.unwrap().w, 96);
+    }
+
+    #[test]
+    fn only_the_two_evidenced_displays_are_cleared() {
+        for id in [1379, 1055] {
+            assert!(by_id(id).expect("present").screen_clear(), "{id}");
+        }
+        // A display that draws is not thereby one that is erased.
+        for id in [1195, 2895, 2454, 1724] {
+            assert!(!by_id(id).expect("present").screen_clear(), "{id}");
+        }
     }
 
     #[test]

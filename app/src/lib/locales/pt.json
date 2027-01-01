@@ -375,5 +375,14 @@
  "Swap them": "Trocar os dois",
  "Swapped for this board.": "Trocado para este teclado.",
  "This keyboard rewrites its whole keymap for each change, so each one takes a few seconds.": "Este teclado regrava todo o mapa de teclas a cada alteração, por isso cada uma leva alguns segundos.",
- "This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.": "Este dispositivo não respondeu. Se já estiver conectado por cabo, colete um pacote para informar os detalhes USB. Ele pode usar um protocolo que o sharkfin não suporta."
+ "This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.": "Este dispositivo não respondeu. Se já estiver conectado por cabo, colete um pacote para informar os detalhes USB. Ele pode usar um protocolo que o sharkfin não suporta.",
+ "Clear display": "Limpar o display",
+ "Connect the keyboard by cable to clear the display.": "Conecte o teclado por cabo para limpar o display.",
+ "Erases every picture and the animation stored on the display.": "Apaga todas as imagens e a animação guardadas no display.",
+ "Clear this display?": "Limpar este display?",
+ "Every picture and the animation stored on the display are erased. One picture cannot be erased alone. It takes about a minute and cannot be undone.": "Todas as imagens e a animação guardadas no display são apagadas. Não é possível apagar só uma imagem. Leva cerca de um minuto e não pode ser desfeito.",
+ "Erase everything": "Apagar tudo",
+ "Clearing the display, about a minute. Leave the keyboard plugged in.": "Limpando o display, cerca de um minuto. Deixe o teclado conectado.",
+ "Display cleared.": "Display limpo.",
+ "Could not clear the display: {e}": "Não foi possível limpar o display: {e}"
 }

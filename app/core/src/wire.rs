@@ -201,11 +201,17 @@ pub trait Wire: Node {
         pkt: &[u8; REPORT_LEN],
     ) -> Result<[u8; REPORT_LEN], WireError> {
         self.send(pkt).await?;
+        self.reply_to(pkt[0]).await
+    }
+
+    /// The reply to a report already sent, for a caller that has to tell a
+    /// report that never left from an answer that never came.
+    async fn reply_to(&self, opcode: u8) -> Result<[u8; REPORT_LEN], WireError> {
         for attempt in 0..REPLY_TRIES {
             self.sleep_ms(self.settle_ms() * u64::from(attempt + 1))
                 .await;
             let reply = self.read().await?;
-            if reply[0] == pkt[0] {
+            if reply[0] == opcode {
                 return Ok(reply);
             }
         }

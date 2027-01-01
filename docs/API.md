@@ -137,6 +137,7 @@ The crate lives in `app/core` and is not published separately.
 | `get_screen_version` | read | none | number or null | The display's firmware version, or null with no display. |
 | `write_screen_image` | flash | `rgb`: array of numbers, `slot`: number | null | Sends one picture to the display: RGB bytes at the display's size. |
 | `write_screen_animation` | flash | `rgb`: array of numbers, `frames`: number, `delay`: number | null | Sends an animation to the display: `frames` pictures end to end. |
+| `clear_screen` | flash | none | null | Erases every picture and the animation the display stores. About a minute. By cable only. |
 | `read_macro` | read | `slot`: number | Macro | A macro slot's events. |
 | `write_macro` | flash | `slot`: number, `data`: Macro | null | Stores a macro in a slot. |
 | `get_switches` | read | none | SwitchSettings | Every key's magnetic switch settings. |

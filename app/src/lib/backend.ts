@@ -319,6 +319,8 @@ export const writeScreenImage = (rgb: number[], slot: number) =>
 /** Send an animation. `rgb` is every frame end to end, `delay` the hold in ms. */
 export const writeScreenAnimation = (rgb: Uint8Array, frames: number, delay: number) =>
   call<void>("write_screen_animation", { rgb: Array.from(rgb), frames, delay });
+/** Erase every picture and the animation the display stores. About a minute. */
+export const clearScreen = () => call<void>("clear_screen");
 export const setProfile = (profile: number) =>
   call<void>("set_profile", { profile });
 export const readKeymap = (profile: number) =>

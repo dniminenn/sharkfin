@@ -649,5 +649,14 @@
  "{n}, keyboard left on another profile": "{n}，键盘停在了另一个配置上",
  "{n}, switch and back read back": "{n}，切换和切回都已读回确认",
  "{n}, switch did not read back": "{n}，切换后没有读回结果",
- "This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.": "此设备没有响应。如果已经通过数据线连接，请收集数据包以报告其 USB 信息。它可能使用 sharkfin 不支持的协议。"
+ "This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.": "此设备没有响应。如果已经通过数据线连接，请收集数据包以报告其 USB 信息。它可能使用 sharkfin 不支持的协议。",
+ "Clear display": "清空屏幕",
+ "Connect the keyboard by cable to clear the display.": "请用数据线连接键盘，再清空屏幕。",
+ "Erases every picture and the animation stored on the display.": "清除屏幕中保存的所有图片和动画。",
+ "Clear this display?": "要清空这块屏幕吗？",
+ "Every picture and the animation stored on the display are erased. One picture cannot be erased alone. It takes about a minute and cannot be undone.": "屏幕中保存的所有图片和动画都会被清除，无法只清除其中一张。整个过程约一分钟，且无法撤销。",
+ "Erase everything": "全部清除",
+ "Clearing the display, about a minute. Leave the keyboard plugged in.": "正在清空屏幕，约需一分钟，请不要拔掉键盘。",
+ "Display cleared.": "屏幕已清空。",
+ "Could not clear the display: {e}": "清空屏幕失败：{e}"
 }
