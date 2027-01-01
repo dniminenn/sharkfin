@@ -660,6 +660,8 @@ Uploads land in flash. Repeated uploads stall the control endpoint:
 | 2 uploads / 10 s, pages 100 ms apart, 2 s settle, no redundant mode switch | survives |
 | a restore with 3 profile switches in 8 s, a key write 1 s after each | stalled within a second of the third switch, which had taken effect |
 | 3 profile switches, each 4.8 s or more after a key write and 7 s or more before the next | survives |
+| key write, options write 0.9 s later, debounce write 400 ms after that | the debounce write timed out after 5 s and the endpoint stalled |
+| key write, then options, debounce, sleep and lighting writes: the first 2.2 s after the key, the rest 1 s apart | survives, three restores in a row |
 
 A stalled endpoint fails every report (`ioctl (SFEATURE): Protocol
 error`) and does not recover on reopen. The device needs USB

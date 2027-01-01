@@ -51,6 +51,8 @@ struct Model {
     erases: bool,
     /// The board takes reports and answers nothing.
     mute: bool,
+    sleep: [u8; 8],
+    led: [u8; 7],
     reply: Vec<u8>,
     /// When each report arrived, and its first three bytes.
     log: Vec<(Duration, [u8; 3])>,
@@ -137,6 +139,16 @@ impl Node for Board {
                 buf.to_vec()
             }
             cmd::SCREEN_ERASE if m.erases => vec![cmd::SCREEN_ERASE, 0xAA, 0xAA, 0x55, 0x55],
+            cmd::GET_SLEEPTIME => [&[cmd::GET_SLEEPTIME][..], &m.sleep].concat(),
+            cmd::SET_SLEEPTIME => {
+                m.sleep.copy_from_slice(&buf[8..16]);
+                buf.to_vec()
+            }
+            cmd::GET_LEDPARAM => [&[cmd::GET_LEDPARAM][..], &m.led].concat(),
+            cmd::SET_LEDPARAM => {
+                m.led.copy_from_slice(&buf[1..8]);
+                buf.to_vec()
+            }
             _ => buf.to_vec(),
         };
         if m.mute {
@@ -426,6 +438,34 @@ fn a_restore_with_nothing_to_change_says_only_that() {
     );
     assert!(board.sent(cmd::SET_PROFILE).is_empty());
     assert!(board.sent(cmd::SET_KEY_ONE).is_empty());
+}
+
+#[test]
+fn a_restore_writes_the_settings_that_differ_a_second_apart() {
+    let (state, board) = bench();
+    let file = saved(&vec![vec![0u8; 512]; 3]);
+    block_on(import_text(&state, file.clone())).unwrap();
+    let settings = [cmd::SET_DEBOUNCE, cmd::SET_SLEEPTIME, cmd::SET_LEDPARAM];
+    let first = {
+        let m = board.model.borrow();
+        let first = m.log.iter().position(|(_, h)| settings.contains(&h[0]));
+        let written = &m.log[first.expect("the file differs from the board")..];
+        assert_eq!(
+            written.iter().map(|(_, h)| h[0]).collect::<Vec<_>>(),
+            settings,
+            "each once, and no read after a write"
+        );
+        for pair in written.windows(2) {
+            assert!(pair[1].0 - pair[0].0 >= SETTING_GAP);
+        }
+        m.log.len()
+    };
+    // The board now holds what the file holds.
+    block_on(import_text(&state, file)).unwrap();
+    let m = board.model.borrow();
+    assert!(m.log[first..]
+        .iter()
+        .all(|(_, h)| !settings.contains(&h[0])));
 }
 
 #[test]
