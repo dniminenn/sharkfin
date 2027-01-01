@@ -13,8 +13,8 @@ blank is a plain grid of key slots. All three work the same.
 | | count |
 |---|---:|
 | total | 1541 |
-| writable | 1346 |
-| drawn | 415 |
+| writable | 1347 |
+| drawn | 416 |
 | drawn after confirmation | 886 |
 
 | board | id | usb | family | write | draw |
@@ -234,7 +234,7 @@ blank is a plain grid of key slots. All three work the same.
 | akko MOD68 ISO | 3378 | 38ee:0009 | gen2 | yes | auto |
 | akko MU01 | 1588 | 3151:4015 | yc500 | yes | auto |
 | akko MU01 | 1798 | 3151:4015 | yc500 | yes | yes |
-| akko MU02 | 1991 | 3151:4015 | unknown |  |  |
+| akko MU02 | 1991 | 3151:4015 | yc500 | yes | yes |
 | akko PC75B Plus | 413 | 0461:4003 | unknown |  |  |
 | akko PC75B Plus | 1374 | 05ac:024f | yc500 | yes |  |
 | akko PC75B Plus+ | 594 | 3151:4003 | yc500 | yes | auto |

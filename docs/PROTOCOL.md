@@ -218,6 +218,10 @@ upload for the session when a single-slot write does not read back after
 three looks; the switch is inferred from the miss, not evidenced per board.
 Magnetic boards, sub-layers and slots 126..127 are refused instead.
 
+`1991_v103` (Akko MU02) has them: its dispatcher (`0x1c77e`) goes through a
+23-entry table for `0x00..0x16`, where `0x13` reaches `0x1c386` and `0x15`
+reaches `0x1c310`. **[FW]**
+
 The Akko 3098B (69, firmware 2.11) ignores both single-slot writes.
 Base and Fn bulk uploads changed slot 101 to F24 and read back, then
 restored the original layers. All four profiles' base and Fn tables
