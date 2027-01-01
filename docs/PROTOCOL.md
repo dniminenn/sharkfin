@@ -1213,16 +1213,51 @@ vendor uploader spaces pages; that gap is not otherwise evidenced. **[JS]**
 Other gen2 lineages (`ry6602`, `ry6609`, `pan1086`): no keyboard image
 was read. A shared family is not evidence that they parse these packets.
 
-### `0xAC` and `0x2C`
+### `0xAC` and `0x2C` [FW]
 
 Treat `0xAC` as flash-chip erase in both families. On gen2 it erases
 every picture and takes about 55 seconds.
 
-RT100: `0x2C` and `0xAC` set the same flag (bit `0x20` at `0x2050C+2`).
-The routine that consumes the flag sends the display chip `0x25` for
-both. `0xAC` additionally preloads an `AA AA 55 55` reply. Dynatab75X:
-one flag, bit `0x80` at `+4`, set by both handlers. Neither opcode may be
-sent blind.
+RT100 (1379, `v108_oledv104`), keyboard image. Both opcodes set one flag,
+bit `0x20` at `0x2050C+2`.
+
+| address | does |
+|---|---|
+| `0x239C2`, `0xAC` | writes `AA AA 55 55` to reply bytes 1 to 4, sets the flag. Reads no payload |
+| `0x23F08`, `0x2C` | sets the flag, prepares no reply |
+| `0x25CA0` | with the flag set: sends the display chip `0x25`, length 2, clears the flag |
+
+Display chip image:
+
+| address | does |
+|---|---|
+| `0x120E0`, `0x25` | acknowledges, sets a flag of its own |
+| `0x14204` | with that flag set: write enable, then `0xC7` to the picture flash, which is chip erase, then polls the flash's status until it is no longer busy |
+
+The erase takes the five slots and the animation together. There is no
+erase of one slot. The chip reads nothing from the keyboard until the
+erase ends.
+
+Dynatab75X: one flag, bit `0x80` at `+4`, set by both handlers.
+
+The vendor's driver **[JS]**:
+
+| | |
+|---|---|
+| report | `0xAC`, no payload, Bit7 |
+| reply expected | `AC AA AA 55 55` |
+| progress bar | 55 s, 100 steps of 550 ms |
+| K8 (1055) | its class inherits this from the driver's common keyboard class. The K8's record does not set `isNoClearScreen` |
+
+sharkfin sends `0xAC` to the RT100 and the K8 when the owner asks for the
+display to be cleared: once, by cable, at the flash pace. It holds the
+keyboard for 55 seconds after the answer, and as long when no answer
+comes. Any other reply is reported and nothing is sent again. Every other
+board is refused in the backend. Neither opcode may be sent blind.
+
+The K8 has no firmware evidence of its own for this opcode. Its display
+took stills and an animation built from the RT100's rules (issue #178).
+**[HW]**
 
 yc500-only in the vendor table, no gen2 entry: `0x20`/`0xA0` picture
 index, `0x21`/`0xA1` picture data, `0x24`/`0xA4` animation data,

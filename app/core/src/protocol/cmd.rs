@@ -35,6 +35,10 @@ pub const GET_REVISION: u8 = 0x80; // (reply[2] << 8) | reply[1]
 /// answers has a display; an echo means none.
 pub const GET_OLED_VERSION: u8 = 0xAD;
 
+/// Erases the display's picture flash. Answered `AA AA 55 55`. Sent only
+/// where `DeviceSpec::screen_clear` says so, and never in a sweep.
+pub const SCREEN_ERASE: u8 = 0xAC;
+
 /// Second-chip version the vendor's gen2 driver reads on every connect,
 /// `(reply[2] << 8) | reply[1]`, zero for none. Read in the sweep only.
 pub const GET_MLED_VERSION: u8 = 0xAE;

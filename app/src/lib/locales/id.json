@@ -375,5 +375,14 @@
  "Swap them": "Tukar keduanya",
  "Swapped for this board.": "Ditukar untuk keyboard ini.",
  "This keyboard rewrites its whole keymap for each change, so each one takes a few seconds.": "Keyboard ini menulis ulang seluruh peta tombol untuk setiap perubahan, jadi tiap perubahan memakan beberapa detik.",
- "This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.": "Perangkat ini tidak menjawab. Jika sudah terhubung lewat kabel, kumpulkan bundel untuk melaporkan detail USB-nya. Perangkat mungkin memakai protokol yang belum didukung sharkfin."
+ "This device did not answer. If it is already connected by cable, collect a bundle to report its USB details. It may use a protocol sharkfin does not support.": "Perangkat ini tidak menjawab. Jika sudah terhubung lewat kabel, kumpulkan bundel untuk melaporkan detail USB-nya. Perangkat mungkin memakai protokol yang belum didukung sharkfin.",
+ "Clear display": "Kosongkan layar",
+ "Connect the keyboard by cable to clear the display.": "Hubungkan keyboard lewat kabel untuk mengosongkan layar.",
+ "Erases every picture and the animation stored on the display.": "Menghapus semua gambar dan animasi yang tersimpan di layar.",
+ "Clear this display?": "Kosongkan layar ini?",
+ "Every picture and the animation stored on the display are erased. One picture cannot be erased alone. It takes about a minute and cannot be undone.": "Semua gambar dan animasi yang tersimpan di layar dihapus. Satu gambar saja tidak bisa dihapus. Prosesnya sekitar satu menit dan tidak bisa dibatalkan.",
+ "Erase everything": "Hapus semuanya",
+ "Clearing the display, about a minute. Leave the keyboard plugged in.": "Mengosongkan layar, sekitar satu menit. Biarkan keyboard tetap tercolok.",
+ "Display cleared.": "Layar sudah dikosongkan.",
+ "Could not clear the display: {e}": "Tidak bisa mengosongkan layar: {e}"
 }

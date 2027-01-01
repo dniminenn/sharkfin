@@ -47,6 +47,10 @@ struct Model {
     base: Vec<Vec<u8>>,
     fn_layers: Vec<Vec<u8>>,
     debounce: u8,
+    /// Whether the board answers the display erase.
+    erases: bool,
+    /// The board takes reports and answers nothing.
+    mute: bool,
     reply: Vec<u8>,
     /// When each report arrived, and its first three bytes.
     log: Vec<(Duration, [u8; 3])>,
@@ -128,8 +132,12 @@ impl Node for Board {
                 m.debounce = buf[2];
                 buf.to_vec()
             }
+            cmd::SCREEN_ERASE if m.erases => vec![cmd::SCREEN_ERASE, 0xAA, 0xAA, 0x55, 0x55],
             _ => buf.to_vec(),
         };
+        if m.mute {
+            m.reply.clear();
+        }
         m.reply.resize(REPORT_LEN, 0);
         Ok(())
     }
@@ -184,10 +192,14 @@ impl Host for Sim {
 }
 
 /// An X85PRO on the bench: three profiles, yc500, in the registry.
-/// Connects a board the way a scan does.
 fn plug(state: &State<Sim>, board: &Board) {
     let spec = registry::by_id(1724).expect("the X85PRO is in the registry");
     assert_eq!((spec.family.as_str(), spec.profiles), ("yc500", 3));
+    plug_as(state, board, spec);
+}
+
+/// Connects a board the way a scan does.
+fn plug_as(state: &State<Sim>, board: &Board, spec: registry::DeviceSpec) {
     let found = Found {
         path: "sim".into(),
         vendor_id: spec.vendor_id,
@@ -247,6 +259,62 @@ fn saved(profiles: &[Vec<u8>]) -> String {
         "options": null,
     })
     .to_string()
+}
+
+/// An RT100 on the bench, the board whose firmware evidences the erase.
+fn bench_with_a_display(erases: bool) -> (State<Sim>, Board) {
+    let board = Board::new();
+    board.model.borrow_mut().erases = erases;
+    let state = State::<Sim>::default();
+    plug_as(&state, &board, registry::by_id(1379).expect("the RT100"));
+    (state, board)
+}
+
+#[test]
+fn a_display_is_erased_once_and_left_alone_while_it_erases() {
+    let (state, board) = bench_with_a_display(true);
+    // What the board had been sent by the time the erase was over.
+    let clear = async {
+        let out = clear_screen(&state).await;
+        (out, board.model.borrow().log.len())
+    };
+    let ((cleared, sent_by_then), read) = block_on(both(clear, get_profile(&state)));
+    cleared.unwrap();
+    read.unwrap();
+    let erase = board.sent(cmd::SCREEN_ERASE);
+    assert_eq!(erase.len(), 1);
+    assert_eq!(erase[0].1, [cmd::SCREEN_ERASE, 0, 0]);
+    // The read waited for the erase to be over, not only for the clock.
+    assert_eq!(sent_by_then, 1);
+    let read = board.sent(cmd::GET_PROFILE)[0].0;
+    assert!(read - erase[0].0 >= SCREEN_CLEAR_HOLD);
+}
+
+#[test]
+fn an_erase_with_no_answer_is_waited_out_all_the_same() {
+    let (state, board) = bench_with_a_display(true);
+    board.model.borrow_mut().mute = true;
+    block_on(clear_screen(&state)).unwrap_err();
+    let erase = board.sent(cmd::SCREEN_ERASE);
+    assert_eq!(erase.len(), 1);
+    assert!(now() - erase[0].0 >= SCREEN_CLEAR_HOLD);
+}
+
+#[test]
+fn an_erase_the_board_does_not_answer_is_not_repeated() {
+    let (state, board) = bench_with_a_display(false);
+    let refused = block_on(clear_screen(&state)).unwrap_err();
+    assert!(refused.contains("did not accept the erase"), "{refused}");
+    assert_eq!(board.sent(cmd::SCREEN_ERASE).len(), 1);
+}
+
+#[test]
+fn a_display_without_evidence_is_not_erased() {
+    let (state, board) = bench();
+    board.model.borrow_mut().erases = true;
+    let refused = block_on(clear_screen(&state)).unwrap_err();
+    assert!(refused.contains("cannot clear"), "{refused}");
+    assert!(board.model.borrow().log.is_empty());
 }
 
 #[test]

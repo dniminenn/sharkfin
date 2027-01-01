@@ -1162,6 +1162,42 @@ pub async fn write_screen_animation<H: Host>(
     screen_upload(state, &announce, &pages, outcome).await
 }
 
+/// How long the display is left alone once the keyboard has taken the
+/// erase. The display chip sits in its flash's chip erase and reads nothing
+/// until that ends. The vendor's progress bar runs this long.
+const SCREEN_CLEAR_HOLD: Duration = Duration::from_secs(55);
+const SCREEN_CLEAR_ACK: [u8; 4] = [0xAA, 0xAA, 0x55, 0x55];
+
+/// Erases everything the display stores: every picture slot and the
+/// animation. The display has no erase of one slot. Sent once and never
+/// repeated. Which boards is `DeviceSpec::screen_clear`.
+pub async fn clear_screen<H: Host>(state: &State<H>) -> Result<(), String> {
+    require_cable(state)?;
+    {
+        let inner = state.inner.lock();
+        let spec = &inner.open.as_ref().ok_or("no keyboard connected")?.spec;
+        if !spec.screen_clear() {
+            return Err("sharkfin cannot clear this board's display yet".into());
+        }
+    }
+    with_writable(state, Pace::Flash, async |t, _| {
+        let erase = crate::protocol::packet(cmd::SCREEN_ERASE, &[], Checksum::Bit7);
+        t.send(&erase).await?;
+        // The board has the report from here on. Only an answer that is
+        // not the acknowledgement says it is not erasing: an answer that
+        // never comes is waited out like one that does.
+        let answer = t.reply_to(cmd::SCREEN_ERASE).await;
+        if matches!(&answer, Ok(reply) if reply[1..5] != SCREEN_CLEAR_ACK) {
+            return Err(HidError::Protocol(
+                "the keyboard did not accept the erase".into(),
+            ));
+        }
+        H::sleep(SCREEN_CLEAR_HOLD).await;
+        answer.map(|_| ())
+    })
+    .await
+}
+
 /// The wire half of a display upload: cooldown, announce, pages, settle.
 /// Flash, so the cooldown applies. Poll the announce until ready; abandon
 /// the pages if it never is, so a half-written frame does not go out. The

@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/dialog";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import {
+  clearScreen,
   exportConfig,
   factoryReset,
   getScreenVersion,
@@ -79,6 +80,16 @@ function animFrames(spec: DeviceSpec): number {
   if (mode !== "16" || readOnly) return 0;
   const stride = (Math.floor((w * h * 2) / 4096) + 1) * 4096;
   return Math.min(250, Math.max(0, Math.floor((flash * 1048576 - 4096) / stride) - 5));
+}
+
+// Which displays can be erased. The evidence is screen_clear in registry.rs.
+function canClear(spec: DeviceSpec): boolean {
+  return (
+    spec.family === "yc500" &&
+    (spec.id === 1379 || spec.id === 1055) &&
+    !!spec.screen &&
+    !spec.screen.readOnly
+  );
 }
 
 function canDraw(spec: DeviceSpec): boolean {
@@ -258,6 +269,28 @@ export default function DevicePage({
       );
     } catch (e) {
       toast.error(t("Could not draw the picture: {e}", { e: String(e) }));
+    } finally {
+      setDrawing(false);
+      setDrawingNote(null);
+    }
+  };
+
+  // The display erases everything it stores or nothing, and is busy for
+  // about a minute. The backend holds the keyboard for that long.
+  const [clearOpen, setClearOpen] = useState(false);
+  // The confirmation is for the board it was opened on.
+  useEffect(() => setClearOpen(false), [board]);
+  const doClearScreen = async () => {
+    setClearOpen(false);
+    setDrawing(true);
+    setDrawingNote(
+      t("Clearing the display, about a minute. Leave the keyboard plugged in."),
+    );
+    try {
+      await clearScreen();
+      toast.success(t("Display cleared."));
+    } catch (e) {
+      toast.error(t("Could not clear the display: {e}", { e: String(e) }));
     } finally {
       setDrawing(false);
       setDrawingNote(null);
@@ -499,6 +532,43 @@ export default function DevicePage({
               <p className="text-xs text-muted-foreground">
                 {t("sharkfin reads this display but cannot draw on it: its size is not recorded.")}
               </p>
+            )}
+            {canClear(device.spec) && (
+              <div className="pt-2">
+                <Row
+                  label={t("Clear display")}
+                  hint={
+                    device.link === "receiver"
+                      ? t("Connect the keyboard by cable to clear the display.")
+                      : t("Erases every picture and the animation stored on the display.")
+                  }
+                >
+                  <Dialog open={clearOpen} onOpenChange={setClearOpen}>
+                    <DialogTrigger asChild>
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        disabled={drawing || device.link === "receiver"}
+                      >
+                        {t("Clear")}
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle>{t("Clear this display?")}</DialogTitle>
+                        <DialogDescription>
+                          {t("Every picture and the animation stored on the display are erased. One picture cannot be erased alone. It takes about a minute and cannot be undone.")}
+                        </DialogDescription>
+                      </DialogHeader>
+                      <DialogFooter>
+                        <Button variant="destructive" onClick={doClearScreen}>
+                          {t("Erase everything")}
+                        </Button>
+                      </DialogFooter>
+                    </DialogContent>
+                  </Dialog>
+                </Row>
+              </div>
             )}
             <div className="pt-2">
               <Row
