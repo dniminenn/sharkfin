@@ -592,7 +592,9 @@ def svg_to_ui(js_text):
     if not default:
         return None
     scene = default.group(0)
-    size = re.match(r'<svg [^>]*width="(\d+)" height="(\d+)"', svg)
+    # The scene's own size, not the wrapper's: one wrapper (100_AJ100) is
+    # padded by a fractional margin around the same pixel grid.
+    size = re.match(r'<svg [^>]*width="(\d+)" height="(\d+)"', scene)
     if not size:
         return None
     layout = {}
