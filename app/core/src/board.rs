@@ -1679,7 +1679,7 @@ pub async fn export_config<H: Host>(state: &State<H>, path: String) -> Result<St
 }
 
 /// Applies a saved config: only slots that differ are written, then the
-/// settings and lighting. Refuses configs from a different board model,
+/// settings and lighting that differ. Refuses configs from a different board model,
 /// slot meanings follow the board's matrix.
 pub async fn import_config<H: Host>(state: &State<H>, path: String) -> Result<String, String> {
     import_text(state, H::load(&path)?).await
@@ -1837,35 +1837,68 @@ pub async fn import_text<H: Host>(state: &State<H>, text: String) -> Result<Stri
                 }
             }
         }
+        // Settings and lighting are flash too. What the board holds is read
+        // first, all of it, so no read follows a write. What differs is
+        // written a second after the write before it, and the turn is kept
+        // for a second after the last. X86: debounce 400 ms after the
+        // options write timed out and stalled the board.
+        let mut writes: Vec<[u8; crate::protocol::REPORT_LEN]> = Vec::new();
         if let (Some(opts), Some((set, get))) = (cfg.options, fc.kboption) {
             let cur = t.roundtrip(get, &[0], Checksum::Bit7).await?;
-            t.send(&opts.to_packet_as(set, cur[2], cur[3], cur[4]))
-                .await?;
-            H::sleep(KEY_GAP).await;
+            let want = opts.to_packet_as(set, cur[2], cur[3], cur[4]);
+            let held = KbOptions::from_reply_expecting(&cur, get)
+                .map(|held| held.to_packet_as(set, cur[2], cur[3], cur[4]));
+            if held != Some(want) {
+                writes.push(want);
+            }
         }
         let deb = cfg.debounce.clamp(1, 10);
-        let deb_payload: &[u8] = if fc.debounce_at == 1 {
-            &[deb]
-        } else {
-            &[0, deb]
-        };
-        // Each of these is a settings write in its own right, and they land
-        // right after a batch of up to 1024 key writes, so they get the same
-        // spacing the command-level floors would have given them.
-        t.send(&crate::protocol::packet(
-            fc.set_debounce,
-            deb_payload,
-            Checksum::Bit7,
-        ))
-        .await?;
-        H::sleep(KEY_GAP).await;
-        t.send(&cfg.sleep.to_packet_as(fc.set_sleeptime)).await?;
-        H::sleep(KEY_GAP).await;
-        if let (Some(sled), true, Some(_)) = (cfg.side_light, spec.features.side_light, fc.sled) {
-            t.send(&sled.to_packet_on(wire.swapped)).await?;
-            H::sleep(KEY_GAP).await;
+        let cur = t.roundtrip(fc.get_debounce, &[], Checksum::Bit7).await?;
+        if cur[fc.debounce_at] != deb {
+            let payload: &[u8] = if fc.debounce_at == 1 {
+                &[deb]
+            } else {
+                &[0, deb]
+            };
+            writes.push(crate::protocol::packet(
+                fc.set_debounce,
+                payload,
+                Checksum::Bit7,
+            ));
         }
-        t.send(&cfg.led.to_packet_for(wire)).await?;
+        let cur = t.roundtrip(fc.get_sleeptime, &[], Checksum::Bit7).await?;
+        let held = SleepTimes::from_reply_expecting(&cur, fc.get_sleeptime, fc.sleep_reply_at);
+        if held != Some(cfg.sleep) {
+            writes.push(cfg.sleep.to_packet_as(fc.set_sleeptime));
+        }
+        if let (Some(sled), true, Some((_, get))) =
+            (cfg.side_light, spec.features.side_light, fc.sled)
+        {
+            let cur = t.roundtrip(get, &[], Checksum::Bit7).await?;
+            let want = sled.to_packet_on(wire.swapped);
+            let held = SledParam::from_reply_on(&cur, wire.swapped)
+                .map(|held| held.to_packet_on(wire.swapped));
+            if held != Some(want) {
+                writes.push(want);
+            }
+        }
+        let cur = t.roundtrip(cmd::GET_LEDPARAM, &[], Checksum::Bit7).await?;
+        let want = cfg.led.to_packet_for(wire);
+        let held = LedParam::from_reply_for(&cur, wire).map(|held| held.to_packet_for(wire));
+        if held != Some(want) {
+            writes.push(want);
+        }
+        let mut wrote = keys_written > 0;
+        for report in &writes {
+            if wrote {
+                H::sleep(SETTING_GAP).await;
+            }
+            t.send(report).await?;
+            wrote = true;
+        }
+        if !writes.is_empty() {
+            H::sleep(SETTING_GAP).await;
+        }
         Ok(format!(
             "restored {keys_written} keys, settings and lighting from {}{}",
             cfg.board,
