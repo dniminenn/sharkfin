@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 [package]
 name = "sharkfin-cli"
-version = "0.13.9"
+version = "0.14.0"
 description = "sharkfin from a shell: commands for people, every method for scripts, and a JSON mode another program can drive"
 authors = ["dniminenn"]
 edition = "2021"

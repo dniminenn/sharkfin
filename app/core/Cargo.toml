@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 [package]
 name = "sharkfin-core"
-version = "0.13.9"
+version = "0.14.0"
 description = "Everything sharkfin knows about ROYUAN keyboards: finding one, what it may be asked, and asking it"
 authors = ["dniminenn"]
 edition = "2021"

@@ -1,11 +1,20 @@
 Beta. Back up from the Device tab before you rely on it.
 
-## What changed in 0.13.9
+## What changed in 0.14.0
 
+- sharkfin runs from a shell. `sharkfin info`, `sharkfin lighting --effect wave --color ff8800`, `sharkfin profile 2`, `sharkfin export board.json` and `sharkfin import board.json` do what the window does, and `sharkfin call` runs any other operation: keys, macros, paint, displays, switches. On Windows the program is `sharkfin-cli.exe`, in the folder the app was installed to.
+- `sharkfin serve` stays open and takes one request per line, for a program that wants to drive a keyboard. `docs/API.md` lists every operation. The window, the browser build and the shell use the same ones, with the same rules and the same pauses between changes.
+- One sharkfin program talks to a keyboard at a time. A second one says the keyboard is in use.
+- A restore writes only the keys and settings that differ from the file, with settings a second apart. A restore could leave a keyboard unresponsive until it was unplugged.
+- On boards that write a key to the profile they are on, a restore changes that profile only and names the other profiles that differ from the file. Switch to each and restore again. Before, keys meant for other profiles could land in the active one.
+- A key change for a profile the keyboard is not on is refused on those boards.
+- Clear the display of the Darmoshark K8 and the Epomaker RT100 from the Device page (issue #178). It erases every picture and the animation, and takes about a minute. The display cannot erase one picture alone.
 - Setup no longer takes a keyboard without magnetic switches for one that has them. On some boards a wrong yes changed how profiles were addressed, and key changes stopped taking (issue #179). A yes stored by an earlier version is dropped on those boards. Run Setup again if the board does have magnetic switches.
 - Setup's switch check counts only the slots that hold a key, so a 68-key magnetic board passes it (issue #184).
 - Add Miller GM081 device 495 from issue #179, with its key picture and four profiles.
 - Add CAROTMAS Mars68 PRO Wireless device 2431 from issue #184, with its key picture, four profiles and rainbow lighting. Setup's switch check unlocks switch settings.
+- Add seven boards from the latest vendor catalogues, bringing the registry to 1541 boards: YUNZII C100, B75 PRO ISO-ES and C21, XinMeng Beat75, Oniverse Maegnus, OUSAID CN61T-US and Epomaker HE75V2 RU.
+- Eight boards that were listed read-only accept changes: Keydous NJ68 PRO and NJ98-V2, OG87, CNC60, SG9077, VGN Neon75 Turbo, Hawkgaming HK560 and TIGO Muninn.
 
 ## What changed in 0.13.8
 
