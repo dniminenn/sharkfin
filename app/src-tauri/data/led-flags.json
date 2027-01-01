@@ -545,6 +545,13 @@
   "shape": "thumb2",
   "sites": 1
  },
+ "2451": {
+  "board": "NJ68 PRO",
+  "firmware": "v106_oledv102",
+  "rainbow": 8,
+  "shape": "thumb1",
+  "sites": 1
+ },
  "2454": {
   "board": "NJ81-CP",
   "firmware": "v413_oledv111",

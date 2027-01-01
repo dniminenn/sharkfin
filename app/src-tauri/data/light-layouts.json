@@ -1,5 +1,5 @@
 {
- "GH": {
+ "t$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -16,7 +16,7 @@
    }
   ]
  },
- "qn": {
+ "cr": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -45,7 +45,7 @@
    }
   ]
  },
- "Gc": {
+ "R_": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -69,7 +69,7 @@
    }
   ]
  },
- "N2": {
+ "q6": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -88,7 +88,7 @@
    }
   ]
  },
- "O2": {
+ "Z6": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -107,7 +107,7 @@
    }
   ]
  },
- "dr": {
+ "Ba": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -136,7 +136,7 @@
    }
   ]
  },
- "YH": {
+ "a$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -156,7 +156,7 @@
    }
   ]
  },
- "XH": {
+ "r$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -175,7 +175,7 @@
    }
   ]
  },
- "K": {
+ "b": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -291,7 +291,7 @@
    }
   ]
  },
- "Zi": {
+ "nn": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -407,7 +407,7 @@
    }
   ]
  },
- "$H": {
+ "o$": {
   "rgb": false,
   "brightnessMax": 4,
   "effects": [
@@ -523,7 +523,7 @@
    }
   ]
  },
- "qH": {
+ "s$": {
   "rgb": false,
   "brightnessMax": 9,
   "effects": [
@@ -532,7 +532,7 @@
    }
   ]
  },
- "je": {
+ "ze": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -648,7 +648,7 @@
    }
   ]
  },
- "pe": {
+ "ue": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -764,7 +764,7 @@
    }
   ]
  },
- "Tt": {
+ "Mt": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -889,7 +889,7 @@
    }
   ]
  },
- "B2": {
+ "J6": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1014,7 +1014,7 @@
    }
   ]
  },
- "ZH": {
+ "l$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1139,7 +1139,7 @@
    }
   ]
  },
- "Tu": {
+ "op": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1255,7 +1255,7 @@
    }
   ]
  },
- "Qd": {
+ "Ku": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1371,7 +1371,7 @@
    }
   ]
  },
- "Lr": {
+ "Ur": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1487,7 +1487,7 @@
    }
   ]
  },
- "eu": {
+ "Su": {
   "rgb": true,
   "brightnessMax": 7,
   "effects": [
@@ -1603,7 +1603,7 @@
    }
   ]
  },
- "JH": {
+ "d$": {
   "rgb": true,
   "brightnessMax": 6,
   "effects": [
@@ -1703,7 +1703,7 @@
    }
   ]
  },
- "Mt": {
+ "Pt": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1756,7 +1756,7 @@
    }
   ]
  },
- "ii": {
+ "ti": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1785,7 +1785,31 @@
    }
   ]
  },
- "bo": {
+ "u$": {
+  "rgb": true,
+  "brightnessMax": 4,
+  "effects": [
+   {
+    "mode": 4,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 1,
+    "rgb": true
+   },
+   {
+    "mode": 2,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 3,
+    "speedMax": 4
+   }
+  ]
+ },
+ "Fo": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1818,7 +1842,40 @@
    }
   ]
  },
- "Kh": {
+ "Q6": {
+  "rgb": true,
+  "brightnessMax": 4,
+  "effects": [
+   {
+    "mode": 4,
+    "speedMax": 4
+   },
+   {
+    "mode": 6,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 7,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 1,
+    "rgb": true
+   },
+   {
+    "mode": 2,
+    "speedMax": 4,
+    "rgb": true
+   },
+   {
+    "mode": 3,
+    "speedMax": 4
+   }
+  ]
+ },
+ "kg": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1847,7 +1904,7 @@
    }
   ]
  },
- "QH": {
+ "p$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1876,7 +1933,7 @@
    }
   ]
  },
- "Eu": {
+ "ul": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1905,7 +1962,7 @@
    }
   ]
  },
- "eY": {
+ "c$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1928,7 +1985,7 @@
    }
   ]
  },
- "tY": {
+ "m$": {
   "rgb": true,
   "brightnessMax": 5,
   "effects": [
@@ -1951,7 +2008,7 @@
    }
   ]
  },
- "Fo": {
+ "Zo": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1975,7 +2032,7 @@
    }
   ]
  },
- "ei": {
+ "$t": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -1994,7 +2051,7 @@
    }
   ]
  },
- "iY": {
+ "_$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -2017,7 +2074,7 @@
    }
   ]
  },
- "aY": {
+ "y$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -2031,7 +2088,7 @@
    }
   ]
  },
- "zr": {
+ "no": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -2055,7 +2112,7 @@
    }
   ]
  },
- "Wc": {
+ "E_": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -2076,7 +2133,7 @@
    }
   ]
  },
- "V2": {
+ "e8": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -2101,7 +2158,7 @@
    }
   ]
  },
- "U2": {
+ "h$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -2197,7 +2254,7 @@
    }
   ]
  },
- "nY": {
+ "g$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -2221,7 +2278,30 @@
    }
   ]
  },
- "z2": {
+ "f$": {
+  "rgb": true,
+  "brightnessMax": 4,
+  "effects": [
+   {
+    "mode": 4,
+    "speedMax": 4
+   },
+   {
+    "mode": 3,
+    "speedMax": 4
+   },
+   {
+    "mode": 1,
+    "rgb": true
+   },
+   {
+    "mode": 2,
+    "speedMax": 4,
+    "rgb": true
+   }
+  ]
+ },
+ "k$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -2245,7 +2325,7 @@
    }
   ]
  },
- "rY": {
+ "w$": {
   "rgb": true,
   "brightnessMax": 4,
   "effects": [
@@ -2260,290 +2340,6 @@
    {
     "mode": 1,
     "rgb": true
-   }
-  ]
- },
- "akko_20261206_Rn": {
-  "rgb": true,
-  "brightnessMax": 4,
-  "effects": [
-   {
-    "mode": 1,
-    "speedMax": 0,
-    "rgb": true
-   },
-   {
-    "mode": 18,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 2,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 5,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 8,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 7,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     "Zigzag",
-     "Spiral"
-    ]
-   },
-   {
-    "mode": 6,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 3,
-    "speedMax": 4
-   },
-   {
-    "mode": 4,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     null,
-     null,
-     "Down",
-     "Up"
-    ]
-   },
-   {
-    "mode": 24,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     "Right",
-     "Left"
-    ]
-   },
-   {
-    "mode": 11,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     "Outward",
-     "Inward"
-    ]
-   },
-   {
-    "mode": 15,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     "CCW",
-     "CW"
-    ]
-   },
-   {
-    "mode": 12,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 23,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 10,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 17,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 16,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 19,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 9,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 14,
-    "speedMax": 4,
-    "rgb": true
-   }
-  ]
- },
- "akko_20261206_fe": {
-  "rgb": true,
-  "brightnessMax": 4,
-  "effects": [
-   {
-    "mode": 1,
-    "speedMax": 0,
-    "rgb": true
-   },
-   {
-    "mode": 2,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 18,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 5,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 23,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 17,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 9,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 7,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     "Zigzag",
-     "Spiral"
-    ]
-   },
-   {
-    "mode": 3,
-    "speedMax": 4
-   },
-   {
-    "mode": 4,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     null,
-     null,
-     "Down",
-     "Up"
-    ]
-   },
-   {
-    "mode": 6,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 8,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 10,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 11,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     "Outward",
-     "Inward"
-    ]
-   },
-   {
-    "mode": 12,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 14,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 15,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     "CCW",
-     "CW"
-    ]
-   },
-   {
-    "mode": 16,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 19,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 24,
-    "speedMax": 4,
-    "rgb": true,
-    "options": [
-     "Right",
-     "Left"
-    ]
-   }
-  ]
- },
- "akko_20261206_Ys": {
-  "rgb": true,
-  "brightnessMax": 4,
-  "effects": [
-   {
-    "mode": 4,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 7,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 1,
-    "speedMax": 0,
-    "rgb": true
-   },
-   {
-    "mode": 2,
-    "speedMax": 4,
-    "rgb": true
-   },
-   {
-    "mode": 3,
-    "speedMax": 4
    }
   ]
  }

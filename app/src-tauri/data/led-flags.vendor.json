@@ -1043,6 +1043,12 @@
   "fixed": 7,
   "source": "gearhub-20261122/ec5fa0fb.js"
  },
+ "2451": {
+  "board": "NJ68 PRO",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261206/e31f359f.js"
+ },
  "2453": {
   "board": "MOD007 V5 HE",
   "rainbow": 7,
@@ -1847,6 +1853,12 @@
   "fixed": 7,
   "source": "gearhub-20261122/ec5fa0fb.js"
  },
+ "2778": {
+  "board": "OG87",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261206/7c9a6860.js"
+ },
  "2780": {
   "board": "N-J100",
   "rainbow": 8,
@@ -2554,6 +2566,12 @@
   "rainbow": 8,
   "fixed": 7,
   "source": "gearhub-20261122/ec5fa0fb.js"
+ },
+ "2956": {
+  "board": "NJ98-V2",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261206/e31f359f.js"
  },
  "2957": {
   "board": "Radiant",
@@ -7607,6 +7625,12 @@
   "fixed": 7,
   "source": "gearhub-20261122/ec5fa0fb.js"
  },
+ "4476": {
+  "board": "CNC60",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261015/2afbe09a.js"
+ },
  "4478": {
   "board": "HTK3181EU",
   "rainbow": 8,
@@ -7630,5 +7654,71 @@
   "rainbow": 8,
   "fixed": 7,
   "source": "hator-20261122/4aa56803.js"
+ },
+ "4485": {
+  "board": "SG9077",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261015/2afbe09a.js"
+ },
+ "4492": {
+  "board": "YUNZII C100 Keyboard",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261231/27e769ed.js"
+ },
+ "4494": {
+  "board": "VGN Neon75 Turbo",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261015/2afbe09a.js"
+ },
+ "4518": {
+  "board": "HK560",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261206/e31f359f.js"
+ },
+ "4521": {
+  "board": "TIGO Muninn",
+  "rainbow": 7,
+  "fixed": 8,
+  "source": "gearhub-20261206/081d4792.js"
+ },
+ "4545": {
+  "board": "YUNZII B75 PRO ISO-ES",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261015/138c3362.js"
+ },
+ "4561": {
+  "board": "Beat75",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261231/27e769ed.js"
+ },
+ "4562": {
+  "board": "Maegnus Magnetic Keyboard",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261015/2afbe09a.js"
+ },
+ "4567": {
+  "board": "CN61T-US",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261231/27e769ed.js"
+ },
+ "4572": {
+  "board": "Epomaker HE75V2 RU",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261015/2afbe09a.js"
+ },
+ "4582": {
+  "board": "YUNZII C21 Keyboard",
+  "rainbow": 8,
+  "fixed": 7,
+  "source": "gearhub-20261231/27e769ed.js"
  }
 }
