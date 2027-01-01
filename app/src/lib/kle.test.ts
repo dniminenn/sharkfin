@@ -43,6 +43,8 @@ const TOLERATED = new Set([
   "'*",
   // An owner's drawing of a UK board.
   "#", "\\ |",
+  // The Russian slash key, engraved with the comma and period it types there.
+  "?/,.",
 ]);
 
 function tolerated(label: string): boolean {

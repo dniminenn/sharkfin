@@ -268,7 +268,7 @@ Opcode shared. Packet **[HW]**.
   and MonsGeek but also the AttackShark X65HE and the Keydous AJ68-CP; they
   are listed in `data/led-flags.json`. **[FW]** The vendor driver carries
   the same fact as a constant pair on each board's class (`DAZZLE`,
-  `NORMAL`); `data/led-flags.vendor.json` lists it for 1074 boards and it
+  `NORMAL`); `data/led-flags.vendor.json` lists it for 1287 boards and it
   agrees with every firmware verdict but the X65HE's. Boards without
   published firmware take it from there. **[JS]**
 - A third reading, on the oldest lineage (the vendor's `yzw` records):
