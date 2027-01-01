@@ -15,7 +15,7 @@ blank is a plain grid of key slots. All three work the same.
 | total | 1541 |
 | writable | 1347 |
 | drawn | 416 |
-| drawn after confirmation | 886 |
+| drawn after confirmation | 887 |
 
 | board | id | usb | family | write | draw |
 |---|---|---|---|---|---|
@@ -700,7 +700,7 @@ blank is a plain grid of key slots. All three work the same.
 | KeyCool K20 | 2615 | 3151:5025 | gen2 | yes | auto |
 | Keydous 98CP（1030） | 1863 | 3151:4015 | unknown |  |  |
 | Keydous AJ100 | 3583 | 3151:504c | gen2 | yes | auto |
-| Keydous AJ100 | 4142 | 3151:5056 | gen2 | yes |  |
+| Keydous AJ100 | 4142 | 3151:5056 | gen2 | yes | auto |
 | Keydous AJ68 | 3522 | 3151:504c | gen2 | yes | auto |
 | Keydous AJ68-CP | 2288 | 3151:5029 | unknown |  |  |
 | Keydous NJ68 PRO | 2451 | 3151:5025 | gen2 | yes | yes |
