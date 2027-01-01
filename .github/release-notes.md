@@ -1,5 +1,10 @@
 Beta. Back up from the Device tab before you rely on it.
 
+## What changed in 0.14.1
+
+- Add Akko MU02 device 1991 from issue #185, with its key picture, four profiles, debounce and sleep settings. It connected as a board sharkfin had no entry for.
+- The Keydous AJ100 (device 4142) has its picture back. 0.14.0 showed it as a plain grid.
+
 ## What changed in 0.14.0
 
 - sharkfin runs from a shell. `sharkfin info`, `sharkfin lighting --effect wave --color ff8800`, `sharkfin profile 2`, `sharkfin export board.json` and `sharkfin import board.json` do what the window does, and `sharkfin call` runs any other operation: keys, macros, paint, displays, switches. On Windows the program is `sharkfin-cli.exe`, in the folder the app was installed to.

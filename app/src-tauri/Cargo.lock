@@ -3086,7 +3086,7 @@ dependencies = [
 
 [[package]]
 name = "sharkfin"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "log",
  "serde",
@@ -3104,7 +3104,7 @@ dependencies = [
 
 [[package]]
 name = "sharkfin-cli"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -3113,7 +3113,7 @@ dependencies = [
 
 [[package]]
 name = "sharkfin-core"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "hidapi",
  "log",
